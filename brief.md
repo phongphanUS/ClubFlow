@@ -120,6 +120,36 @@ English explanation: the assistant initially interpreted this as continuing a se
 
 English explanation: resume the agreed numbered implementation stages. The assistant corrected its interpretation and started stage 2, campaign setup. The UI/UX guidance remains a review aid within the existing HTML/CSS plan, not authorization for a separate redesign.
 
+### 16. Ask about wide-screen margins
+
+> Sao nó lại có 2 khoảng trắng 2 bên?
+
+English explanation: the user attached a screenshot and asked about the side gutters. The assistant read the maximum-width/centering rules and explained the choice. No layout change was requested or applied.
+
+### 17. Ask how to test responsive layouts
+
+> cách chỉnh chiều rộng màn hình các kiểu khác nhau để test, mà đây có phải là responsive chưa vậy?
+
+English explanation: explain viewport/device-toolbar testing and the actual responsive results for the campaign page. The assistant distinguished localhost results from outstanding direct-file verification.
+
+### 18. Accept the current visual direction
+
+> Oke vậy ổn rồi
+
+English explanation: retain the current responsive layout and palette. This acceptance does not establish that the user performed a direct-file browser test.
+
+### 19. Authorize the next implementation stage
+
+> Chặng tiếp
+
+English explanation: proceed with stage 3, Application Review, within the existing step-by-step workflow.
+
+### 20. Ask about test design during the stage
+
+> ủa có thiết kế test chưa nhỉ
+
+English explanation: check whether tests have been designed. The assistant acknowledged the existing spec/checklist framework and the absence of a review-specific test table, then wrote checks/review-test-plan.md with 22 initially unrun cases before authoring review.html. Actual outcomes were recorded separately after execution.
+
 ## Current implementation brief derived from the reviewed change
 
 This is an assistant-authored consolidation of the accepted plan, not a retrospective replacement for the original prompts. The authoritative details and acceptance scenarios are the OpenSpec artifacts.

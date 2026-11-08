@@ -1,0 +1,30 @@
+[
+  {
+    "check": "review to campaign",
+    "hash": "#campaign-form",
+    "path": "/index.html",
+    "title": "Create Recruitment Campaign | ClubFlow"
+  },
+  {
+    "check": "Applications link",
+    "count": 6,
+    "hash": "#applications-list",
+    "path": "/review.html"
+  },
+  {
+    "campaign": "Mosaic Creative Club — Fall Recruitment 2026",
+    "check": "valid Publish submission",
+    "count": 6,
+    "hash": "#applications-list",
+    "path": "/review.html",
+    "statuses": [
+      "Shortlisted",
+      "Shortlisted",
+      "Shortlisted",
+      "Shortlisted",
+      "Pending",
+      "Rejected"
+    ],
+    "title": "Application Review | ClubFlow"
+  }
+]

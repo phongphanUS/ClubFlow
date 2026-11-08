@@ -1,0 +1,30 @@
+W3C Nu HTML Checker — actual file-upload result
+URL: https://validator.w3.org/nu/#file
+Date: 8 November 2026 (Asia/Saigon)
+
+Nu Html Checker
+
+This tool is an ongoing experiment in better HTML checking, and its behavior remains subject to change
+
+Showing results for review.html (checked with vnu 26.11.5)
+Checker Input
+
+Show
+source
+outline
+image report
+errors & warnings only
+
+Check by
+address
+file upload
+text input
+Uploaded files with .xhtml or .xht extensions are parsed using the XML parser.
+
+Document checking completed. No errors or warnings to show.
+
+Used the HTML parser.
+
+Total execution time 12 milliseconds.
+
+About this checker • Report an issue

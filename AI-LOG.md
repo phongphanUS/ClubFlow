@@ -101,8 +101,29 @@ This log is initialized during foundation before stylesheet/page authoring. Earl
 - An attempted DOM FileList inspection was unsupported by the read-only browser wrapper and was not used as upload evidence. The checker result naming index.html verified the upload. PowerShell quoting errors in supplemental local assertions were corrected using literal here-strings; those failures were not reported as page defects.
 - Browser JavaScript/viewport/scrollbar emulation overrides were restored after the checks. Only local page testing and the explicitly planned W3C validation upload were performed; no public deployment or Classroom submission occurred.
 
-## Remaining page and delivery work
+## Stage-2 historical handoff
 
 Campaign handoff: commit `ac92991` records the campaign page, shared-style additions, documentation and actual preview/W3C evidence. Tasks 2.1 and 2.2 were individually verified by OpenSpec at 6/30 and 7/30 complete. Task 2.4 is completed after the descriptive page commit. Task 2.3 is intentionally left open for the blocked direct-file inspection; stage 3 has not started. The next user review should distinguish this explicit verification limit from the completed implementation.
 
-The campaign page is implemented and checked on localhost; direct-file verification remains open. Review and scheduling pages, their screenshots/validator results, the integrated responsive pass, self-assessment and submission ZIP are still pending. Source-PDF renders remain reference material, never interface evidence.
+At that handoff review and scheduling were still pending. Later work is recorded below; the stage-2 verification limit was not erased.
+
+## 9. Application Review - test design and implementation
+
+- Tool: Codex; OpenSpec apply, ui-ux-pro-max guidance, local static HTML/CSS/CSV authoring, native browser accessibility actions and DevTools measurements, actual CSV download and W3C file upload.
+- Request: "Chặng tiếp"; during the stage the user asked "ủa có thiết kế test chưa nhỉ". Earlier questions about margins/responsive testing were explanatory; the user accepted retaining the current design.
+- Changed: Wrote checks/review-test-plan.md with 22 initial NOT RUN cases before authoring review.html. Added six fictional applications/five students, counts 4/1/1, correct review identity/date, labelled sample controls, six in-flow detail/CV panels, distinct internal notes, 12 per-application outcome destinations and the matching local CSV. Reused the existing palette/shell. A05 opens by default; native fragment navigation reveals other application disclosures. Added review-specific CSS without changing the campaign layout.
+- Rejected: Script-based filtering, persistence, shared decisions for a student's two applications, overlay drawers, fake verification claims and a dummy scheduling page. A generic UI/UX search result suggested overflow hiding; that snippet was rejected in favor of flexible wrapping cards under the project rules.
+- Checks: Six detail/CV cases and 12 native decision actions passed with scripts disabled; every outcome preserved all six baseline ID/status pairs. Pending filter selection survived detail/back navigation. Sample filter returned only A01/A02, sample sorting showed A06 through A01 in actual timestamp order, and group links reached A01/A04. An actual native CSV download exactly matched the asset and the source records. Exact 360/768/1280 CSS widths had equal scrollWidth, no protruding elements/undersized visible targets, 16px body and labelled controls. Layout stacked at 360/768 and was side by side at 1280 with A05 open. Keyboard skip and CV toggles worked; eight computed color pairs passed 4.5:1. Actual W3C file upload identified review.html, vnu 26.11.5, and reported no errors or warnings. Saved three full-page PNGs and raw action/browser/navigation evidence.
+- Navigation: Native Back to Campaign opened index.html#campaign-form; Applications and valid Publish submission opened review.html#applications-list with six unchanged records. schedule.html#draft-schedule is a correct planned target but remains untested until stage 4.
+- Limitations: Direct-folder verification remains open under the previously observed file:// policy restriction; it was not retried via a workaround. The user's visual acceptance was not relabelled as a manual file-opening test. Browser checks are assistant-performed, not student-performed.
+
+### Stage-3 verification notes
+
+- The test design is preserved with its initial NOT RUN column; actual outcomes are in checks/review-checks.md. RV14 waits for scheduling, and RV22 waits for the descriptive page commit at this entry's creation.
+- The browser DOM wrapper returned null for a time property during one probe; that was not accepted as sorting evidence. The actual expanded accessibility output showed the six IDs/timestamps in order, verified against source/export data. A transient CDP evaluation timeout was followed by a fresh accessible state before continuing. Neither issue was fabricated as a page defect.
+- Browser script/device-metric overrides were restored after the tests. No runtime script, external font, deployment or Classroom submission was added. Full-page images are distinct from the separate desktop/phone overview crops.
+- OpenSpec verified task 3.1 at 9/30, 3.2 at 10/30 and 3.3 at 11/30 complete. Documentation/commit handoff is the remaining stage-3 task. The previously open task 2.3 remains open.
+
+## Remaining page and delivery work
+
+Campaign and review are implemented and checked on localhost. Scheduling, direct-file verification, the integrated final pass, team/template inputs, self-assessment and submission ZIP remain pending. Source-PDF renders remain reference material, never interface evidence.

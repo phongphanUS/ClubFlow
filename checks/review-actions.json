@@ -1,0 +1,495 @@
+{
+  "applications": [
+    {
+      "detail": {
+        "hash": "#application-A01",
+        "id": "A01",
+        "name": "Nguyễn Thị Hoàng Anh Phương",
+        "open": true
+      },
+      "cvPointer": true,
+      "cvKeyboardStates": [
+        false,
+        true,
+        false
+      ],
+      "outcomes": [
+        {
+          "baseline": [
+            {
+              "id": "A01",
+              "status": "Shortlisted"
+            },
+            {
+              "id": "A02",
+              "status": "Shortlisted"
+            },
+            {
+              "id": "A03",
+              "status": "Shortlisted"
+            },
+            {
+              "id": "A04",
+              "status": "Shortlisted"
+            },
+            {
+              "id": "A05",
+              "status": "Pending"
+            },
+            {
+              "id": "A06",
+              "status": "Rejected"
+            }
+          ],
+          "expected": "#decision-A01-shortlisted",
+          "hash": "#decision-A01-shortlisted",
+          "heading": "A01 · Shortlisted example",
+          "visible": true
+        },
+        {
+          "baseline": [
+            {
+              "id": "A01",
+              "status": "Shortlisted"
+            },
+            {
+              "id": "A02",
+              "status": "Shortlisted"
+            },
+            {
+              "id": "A03",
+              "status": "Shortlisted"
+            },
+            {
+              "id": "A04",
+              "status": "Shortlisted"
+            },
+            {
+              "id": "A05",
+              "status": "Pending"
+            },
+            {
+              "id": "A06",
+              "status": "Rejected"
+            }
+          ],
+          "expected": "#decision-A01-rejected",
+          "hash": "#decision-A01-rejected",
+          "heading": "A01 · Rejected example",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "detail": {
+        "hash": "#application-A02",
+        "id": "A02",
+        "name": "Nguyễn Thị Hoàng Anh Phương",
+        "open": true
+      },
+      "cvPointer": true,
+      "cvKeyboardStates": [
+        false,
+        true,
+        false
+      ],
+      "outcomes": [
+        {
+          "baseline": [
+            {
+              "id": "A01",
+              "status": "Shortlisted"
+            },
+            {
+              "id": "A02",
+              "status": "Shortlisted"
+            },
+            {
+              "id": "A03",
+              "status": "Shortlisted"
+            },
+            {
+              "id": "A04",
+              "status": "Shortlisted"
+            },
+            {
+              "id": "A05",
+              "status": "Pending"
+            },
+            {
+              "id": "A06",
+              "status": "Rejected"
+            }
+          ],
+          "expected": "#decision-A02-shortlisted",
+          "hash": "#decision-A02-shortlisted",
+          "heading": "A02 · Shortlisted example",
+          "visible": true
+        },
+        {
+          "baseline": [
+            {
+              "id": "A01",
+              "status": "Shortlisted"
+            },
+            {
+              "id": "A02",
+              "status": "Shortlisted"
+            },
+            {
+              "id": "A03",
+              "status": "Shortlisted"
+            },
+            {
+              "id": "A04",
+              "status": "Shortlisted"
+            },
+            {
+              "id": "A05",
+              "status": "Pending"
+            },
+            {
+              "id": "A06",
+              "status": "Rejected"
+            }
+          ],
+          "expected": "#decision-A02-rejected",
+          "hash": "#decision-A02-rejected",
+          "heading": "A02 · Rejected example",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "detail": {
+        "hash": "#application-A03",
+        "id": "A03",
+        "name": "Trần Minh Khoa",
+        "open": true
+      },
+      "cvPointer": true,
+      "cvKeyboardStates": [
+        false,
+        true,
+        false
+      ],
+      "outcomes": [
+        {
+          "baseline": [
+            {
+              "id": "A01",
+              "status": "Shortlisted"
+            },
+            {
+              "id": "A02",
+              "status": "Shortlisted"
+            },
+            {
+              "id": "A03",
+              "status": "Shortlisted"
+            },
+            {
+              "id": "A04",
+              "status": "Shortlisted"
+            },
+            {
+              "id": "A05",
+              "status": "Pending"
+            },
+            {
+              "id": "A06",
+              "status": "Rejected"
+            }
+          ],
+          "expected": "#decision-A03-shortlisted",
+          "hash": "#decision-A03-shortlisted",
+          "heading": "A03 · Shortlisted example",
+          "visible": true
+        },
+        {
+          "baseline": [
+            {
+              "id": "A01",
+              "status": "Shortlisted"
+            },
+            {
+              "id": "A02",
+              "status": "Shortlisted"
+            },
+            {
+              "id": "A03",
+              "status": "Shortlisted"
+            },
+            {
+              "id": "A04",
+              "status": "Shortlisted"
+            },
+            {
+              "id": "A05",
+              "status": "Pending"
+            },
+            {
+              "id": "A06",
+              "status": "Rejected"
+            }
+          ],
+          "expected": "#decision-A03-rejected",
+          "hash": "#decision-A03-rejected",
+          "heading": "A03 · Rejected example",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "detail": {
+        "hash": "#application-A04",
+        "id": "A04",
+        "name": "Lê Bảo Ngọc",
+        "open": true
+      },
+      "cvPointer": true,
+      "cvKeyboardStates": [
+        false,
+        true,
+        false
+      ],
+      "outcomes": [
+        {
+          "baseline": [
+            {
+              "id": "A01",
+              "status": "Shortlisted"
+            },
+            {
+              "id": "A02",
+              "status": "Shortlisted"
+            },
+            {
+              "id": "A03",
+              "status": "Shortlisted"
+            },
+            {
+              "id": "A04",
+              "status": "Shortlisted"
+            },
+            {
+              "id": "A05",
+              "status": "Pending"
+            },
+            {
+              "id": "A06",
+              "status": "Rejected"
+            }
+          ],
+          "expected": "#decision-A04-shortlisted",
+          "hash": "#decision-A04-shortlisted",
+          "heading": "A04 · Shortlisted example",
+          "visible": true
+        },
+        {
+          "baseline": [
+            {
+              "id": "A01",
+              "status": "Shortlisted"
+            },
+            {
+              "id": "A02",
+              "status": "Shortlisted"
+            },
+            {
+              "id": "A03",
+              "status": "Shortlisted"
+            },
+            {
+              "id": "A04",
+              "status": "Shortlisted"
+            },
+            {
+              "id": "A05",
+              "status": "Pending"
+            },
+            {
+              "id": "A06",
+              "status": "Rejected"
+            }
+          ],
+          "expected": "#decision-A04-rejected",
+          "hash": "#decision-A04-rejected",
+          "heading": "A04 · Rejected example",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "detail": {
+        "hash": "#application-A05",
+        "id": "A05",
+        "name": "Phạm Gia Hân",
+        "open": true
+      },
+      "cvPointer": true,
+      "cvKeyboardStates": [
+        false,
+        true,
+        false
+      ],
+      "outcomes": [
+        {
+          "baseline": [
+            {
+              "id": "A01",
+              "status": "Shortlisted"
+            },
+            {
+              "id": "A02",
+              "status": "Shortlisted"
+            },
+            {
+              "id": "A03",
+              "status": "Shortlisted"
+            },
+            {
+              "id": "A04",
+              "status": "Shortlisted"
+            },
+            {
+              "id": "A05",
+              "status": "Pending"
+            },
+            {
+              "id": "A06",
+              "status": "Rejected"
+            }
+          ],
+          "expected": "#decision-A05-shortlisted",
+          "hash": "#decision-A05-shortlisted",
+          "heading": "A05 · Shortlisted example",
+          "visible": true
+        },
+        {
+          "baseline": [
+            {
+              "id": "A01",
+              "status": "Shortlisted"
+            },
+            {
+              "id": "A02",
+              "status": "Shortlisted"
+            },
+            {
+              "id": "A03",
+              "status": "Shortlisted"
+            },
+            {
+              "id": "A04",
+              "status": "Shortlisted"
+            },
+            {
+              "id": "A05",
+              "status": "Pending"
+            },
+            {
+              "id": "A06",
+              "status": "Rejected"
+            }
+          ],
+          "expected": "#decision-A05-rejected",
+          "hash": "#decision-A05-rejected",
+          "heading": "A05 · Rejected example",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "detail": {
+        "hash": "#application-A06",
+        "id": "A06",
+        "name": "Võ Đức Anh",
+        "open": true
+      },
+      "cvPointer": true,
+      "cvKeyboardStates": [
+        false,
+        true,
+        false
+      ],
+      "outcomes": [
+        {
+          "baseline": [
+            {
+              "id": "A01",
+              "status": "Shortlisted"
+            },
+            {
+              "id": "A02",
+              "status": "Shortlisted"
+            },
+            {
+              "id": "A03",
+              "status": "Shortlisted"
+            },
+            {
+              "id": "A04",
+              "status": "Shortlisted"
+            },
+            {
+              "id": "A05",
+              "status": "Pending"
+            },
+            {
+              "id": "A06",
+              "status": "Rejected"
+            }
+          ],
+          "expected": "#decision-A06-shortlisted",
+          "hash": "#decision-A06-shortlisted",
+          "heading": "A06 · Shortlisted example",
+          "visible": true
+        },
+        {
+          "baseline": [
+            {
+              "id": "A01",
+              "status": "Shortlisted"
+            },
+            {
+              "id": "A02",
+              "status": "Shortlisted"
+            },
+            {
+              "id": "A03",
+              "status": "Shortlisted"
+            },
+            {
+              "id": "A04",
+              "status": "Shortlisted"
+            },
+            {
+              "id": "A05",
+              "status": "Pending"
+            },
+            {
+              "id": "A06",
+              "status": "Rejected"
+            }
+          ],
+          "expected": "#decision-A06-rejected",
+          "hash": "#decision-A06-rejected",
+          "heading": "A06 · Rejected example",
+          "visible": true
+        }
+      ]
+    }
+  ],
+  "filterRetention": "Pending retained after Review A02 and Back to list",
+  "sampleFilter": "S01 result contained A01/A02 only; baseline total remained 6",
+  "sortObservation": "button (expanded) Sample sort result · newest first, Secondary Actions: Collapse\n\t\t\t\t\t286 text Sample sort result · newest first\n\t\t\t\t287 container sort-example\n\t\t\t\t\t288 heading All 6 applications · newest first, Value: 3\n\t\t\t\t\t\t289 text All 6 applications · newest first\n\t\t\t\t\t290 text Predefined order by submission time; no baseline record or screening decision is changed.\n\t\t\t\t\t291 content list\n\t\t\t\t\t\t292 container\n\t\t\t\t\t\t\t293 AXListMarker 1. \n\t\t\t\t\t\t\t294 link Description: A06 · Võ Đức Anh, Value: 127.0.0.1:8765/review.html?search=S01&position=all&status=all#application-A06\n\t\t\t\t\t\t\t295 text Events · \n\t\t\t\t\t\t\t296 text 4 Nov 2026 · 19:10\n\t\t\t\t\t\t297 container\n\t\t\t\t\t\t\t298 AXListMarker 2. \n\t\t\t\t\t\t\t299 link Description: A05 · Phạm Gia Hân, Value: 127.0.0.1:8765/review.html?search=S01&position=all&status=all#application-A05\n\t\t\t\t\t\t\t300 text Communications · \n\t\t\t\t\t\t\t301 text 2 Nov 2026 · 10:40\n\t\t\t\t\t\t302 container\n\t\t\t\t\t\t\t303 AXListMarker 3. \n\t\t\t\t\t\t\t304 link Description: A04 · Lê Bảo Ngọc, Value: 127.0.0.1:8765/review.html?search=S01&position=all&status=all#application-A04\n\t\t\t\t\t\t\t305 text Content · \n\t\t\t\t\t\t\t306 text 29 Oct 2026 · 16:05\n\t\t\t\t\t\t307 container\n\t\t\t\t\t\t\t308 AXListMarker 4. \n\t\t\t\t\t\t\t309 link Description: A03 · Trần Minh Khoa, Value: 127.0.0.1:8765/review.html?search=S01&position=all&status=all#application-A03\n\t\t\t\t\t\t\t310 text Events · \n\t\t\t\t\t\t\t311 text 27 Oct 2026 · 14:20\n\t\t\t\t\t\t312 container\n\t\t\t\t\t\t\t313 AXListMarker 5. \n\t\t\t\t\t\t\t314 link Description: A02 · Nguyễn Thị Hoàng Anh Phương, Value: 127.0.0.1:8765/review.html?search=S01&position=all&status=all#application-A02\n\t\t\t\t\t\t\t315 text Communications · \n\t\t\t\t\t\t\t316 text 24 Oct 2026 · 09:28\n\t\t\t\t\t\t317 container\n\t\t\t\t\t\t\t318 AXListMarker 6. \n\t\t\t\t\t\t\t319 link Description: A01 · Nguyễn Thị Hoàng Anh Phương, Value: 127.0.0.1:8765/review.html?search=S01&position=all&status=all#application-A01\n\t\t\t\t\t\t\t320 text Content · \n\t\t\t\t\t\t\t321 text 24 Oct 2026 · 09:15\n\t\t\t\t\t322 link Description: Back to all applications, Value: 127.0.0.1:8765/review.html?search=S01&position=all&status=all#applications-list\n\t323 container\n\t\t324 text ClubFlow · Mosaic Creative Club One campaign, from setup to confirmed interviews.\n\nThe focused UI element is 0 AXWebArea Application Review | ClubFlow, URL: 127.0.0.1:8765/review.html?search=S01&position=all&status=all#application-A04",
+  "groupNavigation": [
+    "#application-A01",
+    "#application-A04"
+  ],
+  "csv": {
+    "downloadObserved": true,
+    "matchesAsset": true
+  }
+}

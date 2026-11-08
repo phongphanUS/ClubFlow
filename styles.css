@@ -575,6 +575,35 @@ details[open] > summary { border-block-end: 1px solid var(--color-border); }
 .preview-positions { display: grid; gap: var(--space-3); }
 .preview-positions > li + li { margin-block-start: 0; }
 
+/* Application review: in-flow details and native, script-free disclosures. */
+.sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  border: 0;
+  clip-path: inset(50%);
+}
+.review-stats { margin-block-end: var(--space-6); }
+.review-stats .card { gap: var(--space-2); }
+.review-workspace { align-items: start; }
+.review-workspace .card-header { margin-block-end: 0; }
+.review-filters { padding-block-end: var(--space-4); border-block-end: 1px solid var(--color-border); }
+.review-filters .form-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+.application-record { display: grid; grid-template-columns: minmax(0, 1fr); }
+.application-record .stack { gap: var(--space-2); }
+.application-record .badge { align-self: flex-start; }
+.application-record .button { justify-self: start; }
+.review-details { min-inline-size: 0; }
+.review-role { padding: var(--space-4); border-radius: var(--radius-control); background: var(--color-surface-muted); }
+.review-role > * + * { margin-block-start: var(--space-2); }
+.motivation { margin: 0; padding: var(--space-4); border-inline-start: var(--space-1) solid var(--color-primary); background: var(--color-primary-soft); }
+.application-disclosure summary { overflow-wrap: anywhere; }
+.application-disclosure:has(:target) { border-color: var(--color-primary); }
+.review-next { margin-block-start: var(--space-8); }
+.review-details .sample-state h4 { margin: 0; font-size: var(--text-lead); }
+
 @media (min-width: 48rem) {
   .sidebar,
   .topbar { padding-inline: var(--space-8); }
@@ -584,6 +613,7 @@ details[open] > summary { border-block-end: 1px solid var(--color-border); }
   .detail-list,
   .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .field--full { grid-column: 1 / -1; }
+  .review-filters .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .page-footer { padding-inline: var(--space-8); }
 }
 

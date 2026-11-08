@@ -2,23 +2,23 @@
 
 Prepared on 8 November 2026 before stylesheet/page authoring. Source of expected behavior: the reviewed change's design.md, decision 2. This checklist defines future browser checks; it is not a passing browser-test report.
 
-Run each applicable check with JavaScript disabled at 360, 768 and 1280 CSS pixels, directly from the folder. Check pointer and keyboard activation, exact record/campaign identity, visible results and local destinations. Stage 2 has actual localhost campaign results below; direct-file inspection is blocked by the browser tool's URL policy and remains outstanding. See index-checks.md and index-browser.json. Other-screen results remain NOT RUN.
+Run each applicable check with JavaScript disabled at 360, 768 and 1280 CSS pixels, directly from the folder. Check pointer and keyboard activation, exact record/campaign identity, visible results and local destinations. Stages 2 and 3 have actual localhost campaign/review results below; direct-file inspection is blocked by the browser tool's URL policy and remains outstanding. See index-checks.md and index-browser.json. Scheduling results remain NOT RUN. Review-specific cases/results are in review-test-plan.md and review-checks.md.
 
 | ID | Control / activation | Required local target | Expected visible result | Verification / result |
 | --- | --- | --- | --- | --- |
 | C01 | Preview Campaign, anchor | index.html: #campaign-preview | Student-facing baseline campaign preview | PASS on script-disabled localhost: reached the matching sample section. Direct-file check pending. |
 | C02 | Save as Draft, native GET submit with draft validation bypass | index.html#draft-example | Predefined draft summary, identified as a sample, with form return | PASS on script-disabled localhost: blank required name did not block the draft example; no persistence claimed. Direct-file check pending. |
-| C03 | Publish Campaign, validated native GET submit | review.html#applications-list | Same campaign's predefined received applications | PASS for required-field blocking/focus/retention on localhost. Successful valid submission awaits review.html; direct-file check pending. |
-| C04 | Applications, relative anchor | review.html#applications-list | Six baseline records | No navigation-created applicants or approvals. NOT RUN. |
+| C03 | Publish Campaign, validated native GET submit | review.html#applications-list | Same campaign's predefined received applications | PASS on script-disabled localhost: required-field blocking and valid Publish submission to six unchanged review records. Direct-file check pending. |
+| C04 | Applications, relative anchor | review.html#applications-list | Six baseline records | PASS on script-disabled localhost: Applications opened review.html#applications-list with unchanged baseline records. |
 | C05 | View date-error example, anchor | index.html: #campaign-errors | Specific sample date-order error and correction | PASS on script-disabled localhost: reached the explicitly illustrative date-order error section. Direct-file check pending. |
-| C06 | Review, one anchor per application | review.html: #application-A01 through #application-A06 | Exact application's position, CV, statement and note | Check all six IDs; list and details remain readable. NOT RUN. |
-| C07 | Close / Back to list, same-document anchor | review.html: #applications-list | List reached without page reload | Set native filter, visit details, return and compare selection. NOT RUN. |
-| C08 | View CV, native disclosure | CV disclosure within each application detail | Fictional CV for that application | Open/close by keyboard and offline; no verification claim. NOT RUN. |
-| C09 | Search / Apply Filters, sample GET form | review.html#filter-example | Labelled S01 sample with A01/A02 only | Activate, compare rows and retain explicit static-query boundary. NOT RUN. |
-| C10 | Sort example, anchor | review.html: #sort-example | Six records in a labelled predefined order | Compare the actual sample timestamps with that order. NOT RUN. |
-| C11 | Sample record-group navigation, anchors | review.html: #application-A01 and #application-A04 | First/second group of three records | Verify group labels and 6-record total; no fetched-page claim. NOT RUN. |
-| C12 | Shortlist / Reject, per-application native submit buttons | review.html#decision-A01-shortlisted / #decision-A01-rejected, similarly A02-A06 | Named hypothetical outcome for the exact application | Expand this check to 12 activations; preserve baseline totals and other applications. NOT RUN. |
-| C13 | Continue to Interview Scheduling, relative anchor | schedule.html#draft-schedule | A01-A04 baseline draft | Compare baseline Shortlisted IDs; no Pending/Rejected candidate. NOT RUN. |
+| C06 | Review, one anchor per application | review.html: #application-A01 through #application-A06 | Exact application's position, CV, statement and note | PASS on localhost: all six Review links revealed the correct readable in-flow details with scripts disabled. |
+| C07 | Close / Back to list, same-document anchor | review.html: #applications-list | List reached without page reload | PASS on localhost: Pending filter selection survived Review A02 and Back to list without reload. |
+| C08 | View CV, native disclosure | CV disclosure within each application detail | Fictional CV for that application | PASS on localhost: all six local CVs opened by pointer and closed/opened/closed by keyboard; no remote CV resource. |
+| C09 | Search / Apply Filters, sample GET form | review.html#filter-example | Labelled S01 sample with A01/A02 only | PASS on localhost: native sample filter opened S01 result with exactly A01/A02; baseline total stayed 6. |
+| C10 | Sort example, anchor | review.html: #sort-example | Six records in a labelled predefined order | PASS on localhost: visible newest-first result showed A06/A05/A04/A03/A02/A01 in matching timestamp order. |
+| C11 | Sample record-group navigation, anchors | review.html: #application-A01 and #application-A04 | First/second group of three records | PASS on localhost: group links reached A01/A04; both labelled groups account for all six baseline records. |
+| C12 | Shortlist / Reject, per-application native submit buttons | review.html#decision-A01-shortlisted / #decision-A01-rejected, similarly A02-A06 | Named hypothetical outcome for the exact application | PASS on localhost: all 12 ID/outcome activations matched; each retained the full baseline ID/status set. |
+| C13 | Continue to Interview Scheduling, relative anchor | schedule.html#draft-schedule | A01-A04 baseline draft | Source/handoff verified as A01-A04 only; actual schedule.html navigation remains pending stage 4. |
 | C14 | Generate Draft Schedule, native GET submit | schedule.html#draft-schedule | Labelled predefined draft and its own settings | Compare date, window and duration; no arbitrary computation claim. NOT RUN. |
 | C15 | Edit A02 / Resolve A01-A02, anchors | schedule.html: #edit-A02 / #resolve-A01-A02 | Assignment inputs and before/after example | Check IDs, S01 overlap and valid non-overlapping repair. NOT RUN. |
 | C16 | Assign Slot for A04, anchor | schedule.html: #assign-A04 | Inputs and need to extend the window | Check S03/I01 availability and room against sample assignment. NOT RUN. |
@@ -26,8 +26,8 @@ Run each applicable check with JavaScript disabled at 360, 768 and 1280 CSS pixe
 | C18 | Approve and Confirm in default draft, disabled button | No enabled submission | Visible Conflict/Unassigned/Pending blockers | Pointer/keyboard must not confirm the baseline draft. NOT RUN. |
 | C19 | View ready-to-confirm sample, anchor | schedule.html: #confirmation-summary | Separate valid summary and consequences | Account for all reviews/eligible IDs; no baseline bypass. NOT RUN. |
 | C20 | Confirm sample schedule, native GET submit in valid example only | schedule.html#confirmed-example | Matching read-only Confirmed example | Verify IDs/times/resources; editing/regeneration disabled. NOT RUN. |
-| C21 | Export Applications / Timetable, relative asset links | assets/applications-sample.csv / assets/timetable-draft.csv | Fixed baseline exports | Compare all rows/counts/dates/statuses, offline. NOT RUN. |
-| C22 | Previous screen, relative anchors | index.html#campaign-form / review.html#applications-list | Preceding screen | Traverse full forward/backward flow directly from the folder. NOT RUN. |
+| C21 | Export Applications / Timetable, relative asset links | assets/applications-sample.csv / assets/timetable-draft.csv | Fixed baseline exports | Application CSV: PASS, actual native download matched the six-row local asset and HTML. Timetable export pending stage 4. |
+| C22 | Previous screen, relative anchors | index.html#campaign-form / review.html#applications-list | Preceding screen | Campaign/review forward and return paths PASS on script-disabled localhost. Direct-file and scheduling paths pending. |
 
 ## Conflict examples and shared guards
 

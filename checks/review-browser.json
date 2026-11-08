@@ -1,0 +1,636 @@
+{
+  "javascript": "disabled before reload",
+  "transport": "localhost HTTP; prior file:// policy restriction remains outstanding",
+  "widths": [
+    {
+      "arrangement": "side-by-side",
+      "bodyFont": "16px",
+      "defaultDetail": true,
+      "h1": 1,
+      "landmarks": {
+        "footer": 1,
+        "header": 1,
+        "main": 1,
+        "nav": 2
+      },
+      "missingLabels": [],
+      "overflow": [],
+      "ready": "complete",
+      "records": [
+        {
+          "id": "A01",
+          "status": "Shortlisted",
+          "student": "S01"
+        },
+        {
+          "id": "A02",
+          "status": "Shortlisted",
+          "student": "S01"
+        },
+        {
+          "id": "A03",
+          "status": "Shortlisted",
+          "student": "S02"
+        },
+        {
+          "id": "A04",
+          "status": "Shortlisted",
+          "student": "S03"
+        },
+        {
+          "id": "A05",
+          "status": "Pending",
+          "student": "S04"
+        },
+        {
+          "id": "A06",
+          "status": "Rejected",
+          "student": "S05"
+        }
+      ],
+      "scrollWidth": 1280,
+      "smallTargets": [],
+      "width": 1280
+    },
+    {
+      "arrangement": "stacked",
+      "bodyFont": "16px",
+      "defaultDetail": true,
+      "h1": 1,
+      "landmarks": {
+        "footer": 1,
+        "header": 1,
+        "main": 1,
+        "nav": 2
+      },
+      "missingLabels": [],
+      "overflow": [],
+      "ready": "complete",
+      "records": [
+        {
+          "id": "A01",
+          "status": "Shortlisted",
+          "student": "S01"
+        },
+        {
+          "id": "A02",
+          "status": "Shortlisted",
+          "student": "S01"
+        },
+        {
+          "id": "A03",
+          "status": "Shortlisted",
+          "student": "S02"
+        },
+        {
+          "id": "A04",
+          "status": "Shortlisted",
+          "student": "S03"
+        },
+        {
+          "id": "A05",
+          "status": "Pending",
+          "student": "S04"
+        },
+        {
+          "id": "A06",
+          "status": "Rejected",
+          "student": "S05"
+        }
+      ],
+      "scrollWidth": 768,
+      "smallTargets": [],
+      "width": 768
+    },
+    {
+      "arrangement": "stacked",
+      "bodyFont": "16px",
+      "defaultDetail": true,
+      "h1": 1,
+      "landmarks": {
+        "footer": 1,
+        "header": 1,
+        "main": 1,
+        "nav": 2
+      },
+      "missingLabels": [],
+      "overflow": [],
+      "ready": "complete",
+      "records": [
+        {
+          "id": "A01",
+          "status": "Shortlisted",
+          "student": "S01"
+        },
+        {
+          "id": "A02",
+          "status": "Shortlisted",
+          "student": "S01"
+        },
+        {
+          "id": "A03",
+          "status": "Shortlisted",
+          "student": "S02"
+        },
+        {
+          "id": "A04",
+          "status": "Shortlisted",
+          "student": "S03"
+        },
+        {
+          "id": "A05",
+          "status": "Pending",
+          "student": "S04"
+        },
+        {
+          "id": "A06",
+          "status": "Rejected",
+          "student": "S05"
+        }
+      ],
+      "scrollWidth": 360,
+      "smallTargets": [],
+      "width": 360
+    }
+  ],
+  "keyboard": {
+    "focus": {
+      "height": 48,
+      "outline": "solid",
+      "text": "Skip to main content"
+    },
+    "skipHash": "#main-content"
+  },
+  "renderedColors": [
+    {
+      "background": "rgb(245, 247, 244)",
+      "foreground": "rgb(24, 51, 47)",
+      "name": "body",
+      "ratio": 12.548560356803472
+    },
+    {
+      "background": "rgb(245, 247, 244)",
+      "foreground": "rgb(80, 99, 92)",
+      "name": "muted lead",
+      "ratio": 5.942353866471356
+    },
+    {
+      "background": "rgb(229, 243, 236)",
+      "foreground": "rgb(19, 99, 79)",
+      "name": "shortlisted",
+      "ratio": 6.2772668586947376
+    },
+    {
+      "background": "rgb(255, 242, 220)",
+      "foreground": "rgb(128, 80, 24)",
+      "name": "pending",
+      "ratio": 6.167405712719559
+    },
+    {
+      "background": "rgb(251, 236, 238)",
+      "foreground": "rgb(156, 48, 54)",
+      "name": "rejected",
+      "ratio": 6.344969992569183
+    },
+    {
+      "background": "rgb(19, 99, 79)",
+      "foreground": "rgb(255, 255, 255)",
+      "name": "primary button",
+      "ratio": 7.178681877338149
+    },
+    {
+      "background": "rgb(255, 255, 255)",
+      "foreground": "rgb(19, 99, 79)",
+      "name": "secondary button",
+      "ratio": 7.178681877338149
+    },
+    {
+      "background": "rgb(237, 242, 238)",
+      "foreground": "rgb(24, 51, 47)",
+      "name": "application role",
+      "ratio": 11.932649705609505
+    }
+  ],
+  "accessibility": [
+    {
+      "role": "banner",
+      "name": "",
+      "properties": []
+    },
+    {
+      "role": "main",
+      "name": "",
+      "properties": []
+    },
+    {
+      "role": "contentinfo",
+      "name": "",
+      "properties": []
+    },
+    {
+      "role": "navigation",
+      "name": "Recruitment workflow",
+      "properties": []
+    },
+    {
+      "role": "heading",
+      "name": "Application review",
+      "properties": [
+        {
+          "name": "level",
+          "value": {
+            "type": "integer",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "role": "heading",
+      "name": "All applications",
+      "properties": [
+        {
+          "name": "level",
+          "value": {
+            "type": "integer",
+            "value": 2
+          }
+        }
+      ]
+    },
+    {
+      "role": "heading",
+      "name": "Applications 1–3 of 6",
+      "properties": [
+        {
+          "name": "level",
+          "value": {
+            "type": "integer",
+            "value": 3
+          }
+        }
+      ]
+    },
+    {
+      "role": "heading",
+      "name": "Applications 4–6 of 6",
+      "properties": [
+        {
+          "name": "level",
+          "value": {
+            "type": "integer",
+            "value": 3
+          }
+        }
+      ]
+    },
+    {
+      "role": "navigation",
+      "name": "Sample record groups",
+      "properties": []
+    },
+    {
+      "role": "heading",
+      "name": "Application details",
+      "properties": [
+        {
+          "name": "level",
+          "value": {
+            "type": "integer",
+            "value": 2
+          }
+        }
+      ]
+    },
+    {
+      "role": "heading",
+      "name": "4 applications ready for scheduling",
+      "properties": [
+        {
+          "name": "level",
+          "value": {
+            "type": "integer",
+            "value": 2
+          }
+        }
+      ]
+    },
+    {
+      "role": "heading",
+      "name": "List examples",
+      "properties": [
+        {
+          "name": "level",
+          "value": {
+            "type": "integer",
+            "value": 2
+          }
+        }
+      ]
+    },
+    {
+      "role": "searchbox",
+      "name": "Search applicant",
+      "properties": [
+        {
+          "name": "invalid",
+          "value": {
+            "type": "token",
+            "value": "false"
+          }
+        },
+        {
+          "name": "focusable",
+          "value": {
+            "type": "booleanOrUndefined",
+            "value": true
+          }
+        },
+        {
+          "name": "editable",
+          "value": {
+            "type": "token",
+            "value": "plaintext"
+          }
+        },
+        {
+          "name": "settable",
+          "value": {
+            "type": "booleanOrUndefined",
+            "value": true
+          }
+        },
+        {
+          "name": "describedby",
+          "value": {
+            "relatedNodes": [
+              {
+                "backendDOMNodeId": 16365,
+                "idref": "filter-help"
+              }
+            ],
+            "type": "idrefList",
+            "value": "filter-help"
+          }
+        },
+        {
+          "name": "labelledby",
+          "value": {
+            "relatedNodes": [
+              {
+                "backendDOMNodeId": 16319,
+                "text": "Search applicant"
+              }
+            ],
+            "type": "nodeList"
+          }
+        }
+      ]
+    },
+    {
+      "role": "combobox",
+      "name": "Position",
+      "properties": [
+        {
+          "name": "invalid",
+          "value": {
+            "type": "token",
+            "value": "false"
+          }
+        },
+        {
+          "name": "focusable",
+          "value": {
+            "type": "booleanOrUndefined",
+            "value": true
+          }
+        },
+        {
+          "name": "hasPopup",
+          "value": {
+            "type": "token",
+            "value": "menu"
+          }
+        },
+        {
+          "name": "expanded",
+          "value": {
+            "type": "booleanOrUndefined",
+            "value": false
+          }
+        },
+        {
+          "name": "labelledby",
+          "value": {
+            "relatedNodes": [
+              {
+                "backendDOMNodeId": 16326,
+                "text": "Position"
+              }
+            ],
+            "type": "nodeList"
+          }
+        }
+      ]
+    },
+    {
+      "role": "combobox",
+      "name": "Screening status",
+      "properties": [
+        {
+          "name": "invalid",
+          "value": {
+            "type": "token",
+            "value": "false"
+          }
+        },
+        {
+          "name": "focusable",
+          "value": {
+            "type": "booleanOrUndefined",
+            "value": true
+          }
+        },
+        {
+          "name": "hasPopup",
+          "value": {
+            "type": "token",
+            "value": "menu"
+          }
+        },
+        {
+          "name": "expanded",
+          "value": {
+            "type": "booleanOrUndefined",
+            "value": false
+          }
+        },
+        {
+          "name": "labelledby",
+          "value": {
+            "relatedNodes": [
+              {
+                "backendDOMNodeId": 16346,
+                "text": "Screening status"
+              }
+            ],
+            "type": "nodeList"
+          }
+        }
+      ]
+    },
+    {
+      "role": "button",
+      "name": "Apply Filters",
+      "properties": [
+        {
+          "name": "invalid",
+          "value": {
+            "type": "token",
+            "value": "false"
+          }
+        },
+        {
+          "name": "focusable",
+          "value": {
+            "type": "booleanOrUndefined",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "role": "heading",
+      "name": "Phạm Gia Hân",
+      "properties": [
+        {
+          "name": "level",
+          "value": {
+            "type": "integer",
+            "value": 3
+          }
+        }
+      ]
+    },
+    {
+      "role": "textbox",
+      "name": "Internal note · A05",
+      "properties": [
+        {
+          "name": "invalid",
+          "value": {
+            "type": "token",
+            "value": "false"
+          }
+        },
+        {
+          "name": "focusable",
+          "value": {
+            "type": "booleanOrUndefined",
+            "value": true
+          }
+        },
+        {
+          "name": "editable",
+          "value": {
+            "type": "token",
+            "value": "plaintext"
+          }
+        },
+        {
+          "name": "settable",
+          "value": {
+            "type": "booleanOrUndefined",
+            "value": true
+          }
+        },
+        {
+          "name": "multiline",
+          "value": {
+            "type": "boolean",
+            "value": true
+          }
+        },
+        {
+          "name": "readonly",
+          "value": {
+            "type": "boolean",
+            "value": false
+          }
+        },
+        {
+          "name": "required",
+          "value": {
+            "type": "boolean",
+            "value": false
+          }
+        },
+        {
+          "name": "describedby",
+          "value": {
+            "relatedNodes": [
+              {
+                "backendDOMNodeId": 16496,
+                "idref": "note-help-A05"
+              }
+            ],
+            "type": "idrefList",
+            "value": "note-help-A05"
+          }
+        },
+        {
+          "name": "labelledby",
+          "value": {
+            "relatedNodes": [
+              {
+                "backendDOMNodeId": 16494,
+                "text": "Internal note · A05"
+              }
+            ],
+            "type": "nodeList"
+          }
+        }
+      ]
+    },
+    {
+      "role": "button",
+      "name": "Shortlist Candidate A05",
+      "properties": [
+        {
+          "name": "invalid",
+          "value": {
+            "type": "token",
+            "value": "false"
+          }
+        },
+        {
+          "name": "focusable",
+          "value": {
+            "type": "booleanOrUndefined",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "role": "button",
+      "name": "Reject A05",
+      "properties": [
+        {
+          "name": "invalid",
+          "value": {
+            "type": "token",
+            "value": "false"
+          }
+        },
+        {
+          "name": "focusable",
+          "value": {
+            "type": "booleanOrUndefined",
+            "value": true
+          }
+        }
+      ]
+    }
+  ]
+}

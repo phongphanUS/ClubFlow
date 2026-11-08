@@ -75,3 +75,7 @@ The saved actual visible result text is checks/validator-index.txt. Basic local 
 - Full forward/backward navigation after review.html and schedule.html exist.
 - Remaining page screenshots, validator results and integrated nine-case pass.
 - Student/team review, actual team details, assessment template and final self-assessment/package.
+
+## Stage-3 follow-up
+
+After review.html was implemented, the native Applications link, valid Publish submission and return-to-campaign navigation passed on the script-disabled localhost preview. The six baseline records and their 4/1/1 statuses were unchanged. See review-navigation.json and review-checks.md. This closes the earlier campaign-to-review dependency, not the outstanding direct-file or scheduling checks. Review-specific stylesheet additions retain the campaign palette/layout; the source hashes above identify the original stage-2 snapshot.
