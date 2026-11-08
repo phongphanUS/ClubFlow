@@ -1,0 +1,56 @@
+[
+  {
+    "background": "rgb(245, 247, 244)",
+    "foreground": "rgb(24, 51, 47)",
+    "selector": "body",
+    "ratio": 12.55
+  },
+  {
+    "background": "rgb(245, 247, 244)",
+    "foreground": "rgb(80, 99, 92)",
+    "selector": "main .muted",
+    "ratio": 5.94
+  },
+  {
+    "background": "rgb(255, 255, 255)",
+    "foreground": "rgb(19, 99, 79)",
+    "selector": "main .button",
+    "ratio": 7.18
+  },
+  {
+    "background": "rgb(255, 255, 255)",
+    "foreground": "rgb(19, 99, 79)",
+    "selector": "main .button--secondary",
+    "ratio": 7.18
+  },
+  {
+    "background": "rgb(255, 242, 220)",
+    "foreground": "rgb(128, 80, 24)",
+    "selector": "main .badge--warning",
+    "ratio": 6.17
+  },
+  {
+    "background": "rgb(251, 236, 238)",
+    "foreground": "rgb(156, 48, 54)",
+    "selector": "main .badge--danger",
+    "ratio": 6.34
+  },
+  {
+    "background": "rgb(229, 243, 236)",
+    "foreground": "rgb(19, 99, 79)",
+    "selector": "main .badge--success",
+    "ratio": 6.28
+  },
+  {
+    "background": "rgb(229, 243, 236)",
+    "foreground": "rgb(19, 99, 79)",
+    "selector": "main .notice--success",
+    "ratio": 6.28
+  },
+  {
+    "background": "rgb(232, 237, 232)",
+    "foreground": "rgb(88, 102, 94)",
+    "selector": "main button:disabled",
+    "ratio": 5.09
+  }
+]

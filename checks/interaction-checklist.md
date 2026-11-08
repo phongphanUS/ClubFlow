@@ -18,16 +18,16 @@ Run each applicable check with JavaScript disabled at 360, 768 and 1280 CSS pixe
 | C10 | Sort example, anchor | review.html: #sort-example | Six records in a labelled predefined order | PASS on localhost: visible newest-first result showed A06/A05/A04/A03/A02/A01 in matching timestamp order. |
 | C11 | Sample record-group navigation, anchors | review.html: #application-A01 and #application-A04 | First/second group of three records | PASS on localhost: group links reached A01/A04; both labelled groups account for all six baseline records. |
 | C12 | Shortlist / Reject, per-application native submit buttons | review.html#decision-A01-shortlisted / #decision-A01-rejected, similarly A02-A06 | Named hypothetical outcome for the exact application | PASS on localhost: all 12 ID/outcome activations matched; each retained the full baseline ID/status set. |
-| C13 | Continue to Interview Scheduling, relative anchor | schedule.html#draft-schedule | A01-A04 baseline draft | Source/handoff verified as A01-A04 only; actual schedule.html navigation remains pending stage 4. |
-| C14 | Generate Draft Schedule, native GET submit | schedule.html#draft-schedule | Labelled predefined draft and its own settings | Compare date, window and duration; no arbitrary computation claim. NOT RUN. |
-| C15 | Edit A02 / Resolve A01-A02, anchors | schedule.html: #edit-A02 / #resolve-A01-A02 | Assignment inputs and before/after example | Check IDs, S01 overlap and valid non-overlapping repair. NOT RUN. |
-| C16 | Assign Slot for A04, anchor | schedule.html: #assign-A04 | Inputs and need to extend the window | Check S03/I01 availability and room against sample assignment. NOT RUN. |
-| C17 | Save Changes, sample native GET submit | schedule.html#corrected-draft | Four-row corrected unconfirmed example | Verify all assignments, A05 completed review and separate baseline counts. NOT RUN. |
-| C18 | Approve and Confirm in default draft, disabled button | No enabled submission | Visible Conflict/Unassigned/Pending blockers | Pointer/keyboard must not confirm the baseline draft. NOT RUN. |
-| C19 | View ready-to-confirm sample, anchor | schedule.html: #confirmation-summary | Separate valid summary and consequences | Account for all reviews/eligible IDs; no baseline bypass. NOT RUN. |
-| C20 | Confirm sample schedule, native GET submit in valid example only | schedule.html#confirmed-example | Matching read-only Confirmed example | Verify IDs/times/resources; editing/regeneration disabled. NOT RUN. |
-| C21 | Export Applications / Timetable, relative asset links | assets/applications-sample.csv / assets/timetable-draft.csv | Fixed baseline exports | Application CSV: PASS, actual native download matched the six-row local asset and HTML. Timetable export pending stage 4. |
-| C22 | Previous screen, relative anchors | index.html#campaign-form / review.html#applications-list | Preceding screen | Campaign/review forward and return paths PASS on script-disabled localhost. Direct-file and scheduling paths pending. |
+| C13 | Continue to Interview Scheduling, relative anchor | schedule.html#draft-schedule | A01-A04 baseline draft | PASS on script-disabled localhost: review Continue opened the four-row schedule draft. |
+| C14 | Generate Draft Schedule, native GET submit | schedule.html#draft-schedule | Labelled predefined draft and its own settings | PASS: native Generate reached the fixed draft with actual date/window/duration. |
+| C15 | Edit A02 / Resolve A01-A02, anchors | schedule.html: #edit-A02 / #resolve-A01-A02 | Assignment inputs and before/after example | PASS: Edit/Resolve/Open A02 reached labelled fields and the valid before/after example. |
+| C16 | Assign Slot for A04, anchor | schedule.html: #assign-A04 | Inputs and need to extend the window | PASS: Assign reached A04 fields and S03/I01/room/window explanation. |
+| C17 | Save Changes, sample native GET submit | schedule.html#corrected-draft | Four-row corrected unconfirmed example | PASS: both native Save buttons reached the separate four-Proposed draft with A05 review explicitly complete. |
+| C18 | Approve and Confirm in default draft, disabled button | No enabled submission | Visible Conflict/Unassigned/Pending blockers | PASS: browser exposes native disabled approval and visible A01/A02, A04, A05 blockers. |
+| C19 | View ready-to-confirm sample, anchor | schedule.html: #confirmation-summary | Separate valid summary and consequences | PASS: both summary links reached the valid separate sample and consequences. |
+| C20 | Confirm sample schedule, native GET submit in valid example only | schedule.html#confirmed-example | Matching read-only Confirmed example | PASS: native Confirm reached matching four-row Confirmed example; editing/regeneration natively disabled. |
+| C21 | Export Applications / Timetable, relative asset links | assets/applications-sample.csv / assets/timetable-draft.csv | Fixed baseline exports | PASS on localhost: actual native application and timetable downloads matched their respective fixed local assets. |
+| C22 | Previous screen, relative anchors | index.html#campaign-form / review.html#applications-list | Preceding screen | PASS on localhost: complete three-screen forward/back links. Direct-file verification remains pending. |
 
 ## Conflict examples and shared guards
 
@@ -41,3 +41,5 @@ These are planned checks, not extra baseline draft rows:
 - Page content exists before any navigation; no inert enabled control, bare #, missing target, clipped list/detail, false verification label or unsupported success claim. NOT RUN.
 
 Required final evidence additionally includes the nine viewport captures, real overflow/target/contrast/accessibility observations and three genuine W3C results. This file alone does not satisfy those requirements.
+
+Stage-4 conflict audit: PASS in expanded browser examples and source interval checks for shared S01, I01 and A101. Corrected rows have no overlaps; adjacency is valid. No baseline counts changed. See schedule-checks.md and schedule-source.json. Historical NOT RUN statements above describe the original pre-implementation guards; final integrated stage-5 audit remains outstanding.

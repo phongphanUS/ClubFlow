@@ -150,6 +150,12 @@ English explanation: proceed with stage 3, Application Review, within the existi
 
 English explanation: check whether tests have been designed. The assistant acknowledged the existing spec/checklist framework and the absence of a review-specific test table, then wrote checks/review-test-plan.md with 22 initially unrun cases before authoring review.html. Actual outcomes were recorded separately after execution.
 
+### 21. Continue after the review test handoff
+
+> Làm tiếp đi
+
+English explanation: proceed to stage 4, Interview Scheduling, using the accepted static HTML/CSS plan. Write its test design before authoring the page; finish and present this stage before the integrated pass.
+
 ## Current implementation brief derived from the reviewed change
 
 This is an assistant-authored consolidation of the accepted plan, not a retrospective replacement for the original prompts. The authoritative details and acceptance scenarios are the OpenSpec artifacts.

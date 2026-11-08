@@ -28,7 +28,7 @@ Scope: script-disabled localhost preview, independent page loads, native browser
 | RV11 - local CSV | PASS | Actual native download event observed; downloaded content exactly matched the UTF-8 asset; six exported rows matched the HTML baseline |
 | RV12 - campaign links | PASS on localhost | Back to Campaign reached index.html#campaign-form; Applications reached review.html#applications-list. review-navigation.json |
 | RV13 - valid Publish | PASS on localhost | Native valid submission reached review.html#applications-list with campaign name, six unchanged records and the correct 4/1/1 statuses |
-| RV14 - scheduling handoff | WAITING FOR STAGE 4 | Relative target is schedule.html#draft-schedule; handoff names A01-A04. The file is not yet authored, so actual navigation was not falsely passed |
+| RV14 - scheduling handoff | PASS on localhost in stage 4 | Native Continue opened schedule.html#draft-schedule; four baseline IDs A01-A04 agree with review shortlist. See schedule-actions.json |
 | RV15 - responsive layout | PASS on localhost | Exact CSS widths 360/768/1280; scrollWidth equals width, no protruding elements; selected A05 detail open. Stacked at 360/768 and side by side at 1280 |
 | RV16 - targets/keyboard | PASS | No visible standalone target below 44px; Tab exposed a 48px skip link with solid outline and Enter reached #main-content; CV controls operated by keyboard |
 | RV17 - semantics/labels | PASS | One h1, appropriate header/nav/main/footer, sequential heading outline and no unlabelled field; browser accessibility inspection recorded 20 selected visible-role nodes |
@@ -64,3 +64,5 @@ Direct-folder verification, scheduling-page navigation and the integrated final 
 ## Stage-3 handoff
 
 21 of 22 planned cases passed within the stated localhost/static scope. RV14 remains waiting for stage 4. Commit `90fc254` contains the descriptive review-page implementation and evidence; task 3.4 is completed after that commit. Direct-folder testing remains separately outstanding.
+
+Stage-4 follow-up: RV14 now passed by actual native navigation; all 22 review cases are satisfied within their stated localhost scope. The earlier stage-3 count is historical. Direct-file testing remains outstanding.

@@ -1,0 +1,5 @@
+﻿campaign_id,date,application_id,student_id,applicant_name,position,start,end,interviewer_id,room,status
+CF-2026,2026-11-10,A01,S01,Nguyễn Thị Hoàng Anh Phương,Content — Editorial Storytelling and Bilingual Campus Communications Coordinator,09:00,09:20,I01,A101,Conflict
+CF-2026,2026-11-10,A02,S01,Nguyễn Thị Hoàng Anh Phương,Communications,09:00,09:20,I02,A102,Conflict
+CF-2026,2026-11-10,A03,S02,Trần Minh Khoa,Events,09:20,09:40,I03,A101,Proposed
+CF-2026,2026-11-10,A04,S03,Lê Bảo Ngọc,Content — Editorial Storytelling and Bilingual Campus Communications Coordinator,,,,,Unassigned

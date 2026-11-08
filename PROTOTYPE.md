@@ -1,6 +1,6 @@
 # ClubFlow PA2 - Prototype guide
 
-Status: campaign setup and application review are implemented; scheduling remains planned. Both delivered pages have passed script-disabled localhost checks at 360/768/1280 and actual W3C file-upload validation with no errors or warnings. Native Publish/Applications/return navigation between them has also been checked. Direct-file browser verification remains outstanding under the browser tool's HTTP/HTTPS-only URL policy; preview checks do not prove direct-file opening.
+Status: all three screens are implemented. All three delivered pages have passed script-disabled localhost checks at 360/768/1280 and actual W3C file-upload validation with no errors or warnings. Native Publish/Applications/return navigation and the three-screen forward/back flow have been checked on localhost. Direct-file browser verification remains outstanding under the browser tool's HTTP/HTTPS-only URL policy; preview checks do not prove direct-file opening.
 
 ## 1. Team
 
@@ -15,22 +15,22 @@ After the page stages are complete, open `index.html` directly from the reposito
 - No installation, build step, web server or network connection is planned.
 - The shared CSS, sample exports and any attachments will be local; typography uses a system font stack.
 - The static prototype is marked with JavaScript disabled. All main content and native interactions must remain available in that mode.
-- index.html and review.html exist and can be inspected independently on the local HTTP preview. Direct-folder opening still needs separate verification. schedule.html does not exist yet, so scheduling navigation remains pending stage 4.
+- All three HTML files exist and were inspected independently on the local HTTP preview. Direct-folder opening still needs separate verification.
 - The development preview at http://127.0.0.1:8765/index.html was used for current browser checks. The final static submission does not require this server.
 
 The interface represents one Executive's campaign at successive phases. Received applications are fictional submissions from the campaign's application period; moving to review does not create or approve them.
 
 ## 3. Screens
 
-Campaign and review are implemented at the repository root. Native campaign-to-review submission/navigation and the return link passed on localhost with JavaScript disabled. Scheduling is not authored yet.
+All three screens are implemented at the repository root. Native campaign-to-review submission and forward/back navigation through scheduling passed on localhost with JavaScript disabled.
 
 | File | ClubFlow source screen | What the Executive will do or inspect | Planned main-flow destinations |
 | --- | --- | --- | --- |
 | `index.html` (implemented) | Create Recruitment Campaign | Campaign details, application dates/instructions, three positions, quotas, requirements, preview and draft/publication examples | Publish / Applications open `review.html#applications-list`; preview/draft/error links remain on index.html |
-| `review.html` (implemented) | Application Review | Six records/five applicants, statistics, sample filter/sort/group controls, six detailed profiles, local fictional CV disclosures, notes, 12 outcome previews and a matching CSV export | Campaign opens `index.html#campaign-form`; Continue targets `schedule.html#draft-schedule` (pending); details/outcomes stay on review.html |
-| `schedule.html` | Interview Scheduling | Shortlist-only draft, resources/availability, genuine conflicts, unassigned reason, adjustment examples, timetable export, blocked approval and valid confirmed example | Applications -> `review.html#applications-list`; edit/resolve/assign/confirmation examples remain on schedule.html |
+| `review.html` (implemented) | Application Review | Six records/five applicants, statistics, sample filter/sort/group controls, six detailed profiles, local fictional CV disclosures, notes, 12 outcome previews and a matching CSV export | Campaign opens `index.html#campaign-form`; Continue targets `schedule.html#draft-schedule`; details/outcomes stay on review.html |
+| `schedule.html` (implemented) | Interview Scheduling | Shortlist-only draft, resources/availability, genuine conflicts, unassigned reason, adjustment examples, timetable export, blocked approval and valid confirmed example | Applications -> `review.html#applications-list`; edit/resolve/assign/confirmation examples remain on schedule.html |
 
-The complete control contract is in [the design](openspec/changes/clubflow-pa2-prototype/design.md). [The interaction checklist](checks/interaction-checklist.md) distinguishes achieved localhost results from pending direct-file/scheduling checks. The [review test design](checks/review-test-plan.md) was written before its page; [actual results](checks/review-checks.md) are separate.
+The complete control contract is in [the design](openspec/changes/clubflow-pa2-prototype/design.md). [The interaction checklist](checks/interaction-checklist.md) distinguishes achieved localhost results from pending direct-file/final integrated checks. The [review test design](checks/review-test-plan.md) was written before its page; [actual results](checks/review-checks.md) are separate.
 
 Planned baseline fixture: campaign CF-2026; applications 20 October-5 November 2026; review reference date 8 November; interviews 10 November. Six applications represent five students, with four Shortlisted, one Pending and one Rejected. A01/A02 belong to the same student in different positions. Scheduling uses only A01-A04, with one Proposed, two Conflict and one Unassigned row. Corrected/confirmed examples and interviewer/room conflict-check examples are explicitly separate states, not additional rows counted in the baseline.
 
@@ -43,11 +43,11 @@ Planned baseline fixture: campaign CF-2026; applications 20 October-5 November 2
 - Distinguish baseline, hypothetical screening, corrected and Confirmed states. Keep counts, IDs and exports tied to the state they label.
 - Use native local links, forms and disclosures for observable interactions with scripts disabled. All sample outputs remain clearly labelled; the prototype does not pretend to publish, save or notify in a real system.
 
-Campaign and review have been checked at all three widths on localhost without horizontal overflow. Six full-page script-disabled screenshots are in screenshots/. Review's selected A05 is open by default; other details/CVs/outcome examples use native disclosures and fragments. Layout is stacked at 360/768 and side by side at 1280. Scheduling is still not implemented or checked.
+All three screens have been checked at all three widths on localhost without horizontal overflow. Nine full-page script-disabled screenshots are in screenshots/. Review's selected A05 is open by default; other details/CVs/outcome examples use native disclosures and fragments. Layout is stacked at 360/768 and side by side at 1280. Scheduling uses wrapping assignment cards. Resources and both alternate conflict checks were expanded during its three captures.
 
 ## 5. Not wired yet
 
-Campaign and review controls are implemented and checked on the local preview, including real native inter-page navigation, all six CV disclosures and all twelve application-specific outcome previews. schedule.html remains the sole future main-screen target. Authentication, account settings, logout, applicant submission/results and interviewer assessments remain outside these three Executive screens; no misleading placeholder routes are planned for them.
+Campaign and review controls are implemented and checked on the local preview, including real native inter-page navigation, all six CV disclosures and all twelve application-specific outcome previews. Scheduling controls now reach the predefined draft, adjustments, corrected draft, summary and read-only Confirmed example; its native timetable download matches the baseline CSV. Authentication, account settings, logout, applicant submission/results and interviewer assessments remain outside these three Executive screens; no misleading placeholder routes are planned for them.
 
 Every core control requires real native activation to its documented local destination as its page is delivered. The following static limits must not be disguised as working data processing:
 
@@ -89,7 +89,9 @@ Foundation color calculation: 19 opaque text/button token pairs passed 4.5:1, wi
 - [W3C file-upload validation for index.html](checks/validator-index.txt): no errors or warnings. This is a genuine checker response, not a local source-check substitute.
 - Review checked: exact three-width layout with details open, no short visible targets or protruding elements, nine labelled controls, keyboard skip/CV operation and the browser accessibility tree. All six details, 12 decision previews, sample list controls and the byte-matching native CSV download were exercised. See [review results](checks/review-checks.md).
 - [W3C file-upload validation for review.html](checks/validator-review.txt): no errors or warnings; three full-page review captures are present. Eight computed review color pairs passed 4.5:1.
-- Outstanding: direct-file opening, scheduling implementation/navigation/evidence, and the final integrated nine-case pass. Task 2.3 remains open specifically for the unverified direct-file condition.
+- Outstanding: direct-file opening and the final integrated nine-case pass. Task 2.3 remains open specifically for the unverified direct-file condition.
 - Source-PDF renders `checks/brief-page-*.png` are reference material, not screenshots of the prototype or validator evidence.
 - Preserve the initial rules commit; make real descriptive page commits and a responsive-pass commit as those stages finish. The rubric does not require a commit from every member.
 - Final English SELF_ASSESSMENT_REPORT.md and the repository ZIP (including hidden .git, excluding node_modules) are future stage-6 outputs. Classroom submission is left to the user.
+
+Scheduling evidence: [22-case test design](checks/schedule-test-plan.md), [execution results](checks/schedule-checks.md), [raw actions](checks/schedule-actions.json) and [actual W3C file-upload result](checks/validator-schedule.txt). Draft contains four Shortlisted applications with 1 Proposed, 2 Conflict and 1 Unassigned. Corrected/ready examples complete A05 review as Rejected, extend the window to 10:40, move A02 and assign A04; Confirmed shows the same four assignments with editing/regeneration disabled. Separate interviewer and room checks do not change baseline counts.

@@ -1,0 +1,342 @@
+Browser tab: 6, Title: "Interview Scheduling | ClubFlow", URL: "http://127.0.0.1:8765/schedule.html?A04-start=10%3A00&A04-end=10%3A20&interviewer=I01&room=A101#confirmation-summary".
+1 AXWebArea Interview Scheduling | ClubFlow, URL: 127.0.0.1:8765/schedule.html?A04-start=10%3A00&A04-end=10%3A20&interviewer=I01&room=A101#confirmation-summary
+	2 link Description: Skip to main content, Value: 127.0.0.1:8765/schedule.html?A04-start=10%3A00&A04-end=10%3A20&interviewer=I01&room=A101#main-content
+	3 container Club workspace
+		4 link Description: ClubFlow campaign setup, Value: 127.0.0.1:8765/index.html
+		5 container
+			6 text Mosaic Creative Club
+			7 text Recruitment workspace
+		8 container Recruitment workflow
+			9 link Description: Campaign setup, Value: 127.0.0.1:8765/index.html#campaign-form
+			10 link Description: Application review, Value: 127.0.0.1:8765/review.html#applications-list
+			11 link Description: Interview scheduling, Value: 127.0.0.1:8765/schedule.html#draft-schedule
+		12 text ONE CAMPAIGN. ONE TEAM.
+		13 text From the first application to a schedule everyone can trust.
+	14 container
+		15 text Executive workspace
+		16 text Fall recruitment 2026 Mosaic Creative Club
+		17 text Recruitment lead
+	18 container main-content
+		19 text CAMPAIGN CF-2026 / STEP 03 OF 03
+		20 text Draft · needs attention
+		21 heading Interview scheduling, Value: 1
+			22 text Interview scheduling
+		23 text Make room for every conversation. Inspect the shortlist, resolve clashes, and review the complete plan before confirming.
+		24 container
+			25 text Fall recruitment 2026 · Mosaic Creative Club
+			26 text Applications closed  5 November 2026  · Interviews  10 November 2026
+		27 link Description: Back to Applications, Value: 127.0.0.1:8765/review.html#applications-list
+		28 link Description: Export Timetable — baseline draft, Value: 127.0.0.1:8765/assets/timetable-draft.csv
+		29 container Schedule settings
+			30 text 01 / PLAN THE DAY
+			31 heading Schedule settings, Value: 2, ID: settings-title
+				32 text Schedule settings
+			33 container
+				34 text Interview date
+				35 date field (settable) Interview date, Value: 2026-11-10, ID: interview-date
+					36 container
+						37 stepper
+						38 stepper
+						39 stepper
+					40 pop up button Show date picker Show date picker
+				41 text Window starts
+				42 time field (settable) Window starts, Value: 09:00, ID: window-start
+					43 container
+						44 stepper
+						45 stepper
+						46 stepper
+					47 pop up button Show time picker Show time picker
+				48 text Window ends
+				49 time field (settable) Window ends, Value: 10:00, ID: window-end
+					50 container
+						51 stepper
+						52 stepper
+						53 stepper
+					54 pop up button Show time picker Show time picker
+				55 text Uniform duration
+				56 pop up button (collapsed, settable) Uniform duration, Value: 20 minutes, ID: duration, Secondary Actions: Expand
+					57 menu
+						58 15 minutes
+						59 (selected) 20 minutes
+						60 30 minutes
+				61 text Generate opens the fixed 10 November, 09:00–10:00, 20-minute draft below. This prototype does not compute assignments from arbitrary settings.
+				62 button Generate Draft Schedule
+		308 container
+			309 button (expanded) People, qualifications and available rooms, Secondary Actions: Collapse
+				310 text People, qualifications and available rooms
+			311 heading Scheduling resources, Value: 2
+				312 text Scheduling resources
+			313 heading Shortlisted applicants, Value: 3
+				314 text Shortlisted applicants
+			315 text S01 · Nguyễn Thị Hoàng Anh Phương · A01 Content / A02 Communications · 09:00–10:00
+			316 text S02 · Trần Minh Khoa · A03 Events · 09:00–10:00
+			317 text S03 · Lê Bảo Ngọc · A04 Content · 10:00–10:40
+			318 heading Qualified interviewers, Value: 3
+				319 text Qualified interviewers
+			320 text I01 · Đặng Minh Tâm · Content · 09:00–10:40
+			321 text I02 · Bùi Thanh Hà · Communications · 09:00–10:00
+			322 text I03 · Lâm Quốc Huy · Events · 09:00–10:00
+			323 heading Existing rooms, Value: 3
+				324 text Existing rooms
+			325 text A101 and A102 · both available 09:00–10:40
+			326 text All times are on 10 November 2026. Interviewers and applicants are distinct fictional people. Each assignment uses one qualified interviewer and one room.
+		65 container Four applications. Three next steps., ID: draft-schedule
+			66 text 02 / BASELINE DRAFT
+			67 heading Four applications. Three next steps., Value: 2, ID: draft-title
+				68 text Four applications. Three next steps.
+			69 text 10 November 2026 · 09:00–10:00 · 20 minutes each
+			70 text Unconfirmed
+			71 definition list
+				72 container Shortlisted
+					73 text Shortlisted
+				74 text 4
+				75 container Proposed
+					76 text Proposed
+				77 text 1
+				78 container Conflict
+					79 text Conflict
+				80 text 2
+				81 container Unassigned
+					82 text Unassigned
+				83 text 1
+			84 text Eligible baseline: A01–A04 only. A05 Pending and A06 Rejected are excluded. Conflict counts are per application, so 1 + 2 + 1 = 4.
+			85 content list
+				86 container draft-A01
+					87 heading A01 · Nguyễn Thị Hoàng Anh Phương, Value: 3
+						88 text A01 · Nguyễn Thị Hoàng Anh Phương
+					89 text Conflict
+					90 text S01 · Content — Editorial Storytelling and Bilingual Campus Communications Coordinator
+					91 container
+						92 text 09:00–09:20  · I01 · A101
+					93 text Shared applicant S01 overlaps A01/A02 at 09:00–09:20.
+					94 link Description: Resolve A01/A02, Value: 127.0.0.1:8765/schedule.html?A04-start=10%3A00&A04-end=10%3A20&interviewer=I01&room=A101#resolve-A01-A02
+				95 container draft-A02
+					96 heading A02 · Nguyễn Thị Hoàng Anh Phương, Value: 3
+						97 text A02 · Nguyễn Thị Hoàng Anh Phương
+					98 text Conflict
+					99 text S01 · Communications
+					100 container
+						101 text 09:00–09:20  · I02 · A102
+					102 text Shared applicant S01 overlaps A01/A02 at 09:00–09:20.
+					103 link Description: Edit A02, Value: 127.0.0.1:8765/schedule.html?A04-start=10%3A00&A04-end=10%3A20&interviewer=I01&room=A101#edit-A02
+				104 container draft-A03
+					105 heading A03 · Trần Minh Khoa, Value: 3
+						106 text A03 · Trần Minh Khoa
+					107 text Proposed
+					108 text S02 · Events
+					109 container
+						110 text 09:20–09:40  · I03 · A101
+					111 text Qualified interviewer; applicant, interviewer and room available.
+				112 container draft-A04
+					113 heading A04 · Lê Bảo Ngọc, Value: 3
+						114 text A04 · Lê Bảo Ngọc
+					115 text Unassigned
+					116 text S03 · Content — Editorial Storytelling and Bilingual Campus Communications Coordinator
+					117 container
+						118 text Not assigned  · No interviewer · No room
+					119 text S03 is available 10:00–10:40, outside the draft window. Remains Shortlisted.
+					120 link Description: Assign Slot for A04, Value: 127.0.0.1:8765/schedule.html?A04-start=10%3A00&A04-end=10%3A20&interviewer=I01&room=A101#assign-A04
+			121 heading Resolve before confirmation, Value: 3
+				122 text Resolve before confirmation
+			123 content list
+				124 container
+					125 AXListMarker • 
+					126 text A01/A02: the same applicant S01 cannot attend two interviews at 09:00.
+				127 container
+					128 AXListMarker • 
+					129 text A04: no available slot inside the 09:00–10:00 window.
+				130 container
+					131 AXListMarker • 
+					132 text A05: screening is still Pending in the baseline review.
+			133 button (disabled) Approve and Confirm — blocked
+			134 link Description: View ready-to-confirm sample, Value: 127.0.0.1:8765/schedule.html?A04-start=10%3A00&A04-end=10%3A20&interviewer=I01&room=A101#confirmation-summary
+		135 container Resolve the applicant conflict, ID: resolve-A01-A02
+			136 heading Resolve the applicant conflict, Value: 2, ID: resolve-title
+				137 text Resolve the applicant conflict
+			138 text Before: A01 and A02 both occupy 09:00–09:20 for S01, even though their interviewers and rooms differ. After: retain A01 at 09:00–09:20 with I01/A101; move A02 to 09:20–09:40 with I02/A102. Both fit S01 and I02 availability. No other assignment moves.
+			139 link Description: Open A02 assignment, Value: 127.0.0.1:8765/schedule.html?A04-start=10%3A00&A04-end=10%3A20&interviewer=I01&room=A101#edit-A02
+		140 container Edit A02 · Communications, ID: edit-A02
+			141 heading Edit A02 · Communications, Value: 2, ID: edit-title
+				142 text Edit A02 · Communications
+			143 container A02 assignment example
+				144 text Start time
+				145 time field (settable) Start time, Value: 09:20, ID: A02-start
+					146 container
+						147 stepper
+						148 stepper
+						149 stepper
+					150 pop up button Show time picker Show time picker
+				151 text End time
+				152 time field (settable) End time, Value: 09:40, ID: A02-end
+					153 container
+						154 stepper
+						155 stepper
+						156 stepper
+					157 pop up button Show time picker Show time picker
+				158 text Qualified interviewer
+				159 pop up button (collapsed, settable) Qualified interviewer, Value: I02, ID: A02-interviewer, Secondary Actions: Expand
+					160 menu
+						161 (selected) I02
+				162 text Existing room
+				163 pop up button (collapsed, settable) Existing room, Value: A102, ID: A02-room, Secondary Actions: Expand
+					164 menu
+						165 (selected) A102
+				166 text S01 available 09:00–10:00; I02 qualified for Communications and available 09:00–10:00. Save opens the predefined corrected example; arbitrary edits are not computed or saved.
+				167 button Save Changes — A02
+		168 container Assign A04 · Content, ID: assign-A04
+			169 heading Assign A04 · Content, Value: 2, ID: assign-title
+				170 text Assign A04 · Content
+			171 text Extend the example window from 10:00 to 10:40. S03 is available 10:00–10:40; I01 and A101 are available until 10:40. A04 remains Shortlisted.
+			172 container A04 assignment example
+				173 text Start time
+				174 time field (settable) Start time, Value: 10:00, ID: A04-start
+					175 container
+						176 stepper
+						177 stepper
+						178 stepper
+					179 pop up button Show time picker Show time picker
+				180 text End time
+				181 time field (settable) End time, Value: 10:20, ID: A04-end
+					182 container
+						183 stepper
+						184 stepper
+						185 stepper
+					186 pop up button Show time picker Show time picker
+				187 text Qualified interviewer
+				188 pop up button (collapsed, settable) Qualified interviewer, Value: I01, ID: A04-interviewer, Secondary Actions: Expand
+					189 menu
+						190 (selected) I01
+				191 text Existing room
+				192 pop up button (collapsed, settable) Existing room, Value: A101, ID: A04-room, Secondary Actions: Expand
+					193 menu
+						194 (selected) A101
+				195 text Valid sample interval is 10:00–10:20, within S03/I01/A101 availability. Save opens the predefined corrected example; arbitrary edits are not computed or saved.
+				196 button Save Changes — A04
+		327 container
+			328 button (expanded) Inspect separate interviewer and room conflict checks, Secondary Actions: Collapse
+				329 text Inspect separate interviewer and room conflict checks
+			330 container interviewer-check
+				331 heading Interviewer overlap · alternate check, Value: 2
+					332 text Interviewer overlap · alternate check
+				333 text Starting from the corrected fixture only: A01/S01 with I01/A101 and A04/S03 with I01/A102 both at 09:00–09:20. In this hypothetical check only, S03 is available 09:00–10:40. Different applicants and rooms do not remove I01’s overlap. A01 and A04 are Conflict.
+				334 button (disabled) Confirm interviewer-check sample — blocked
+				335 text Repair: restore S03 availability to 10:00–10:40 and A04 to 10:00–10:20 with I01/A101.
+				336 link Description: Inspect repaired four-row draft, Value: 127.0.0.1:8765/schedule.html?A04-start=10%3A00&A04-end=10%3A20&interviewer=I01&room=A101#corrected-draft
+			337 container room-check
+				338 heading Room overlap · alternate check, Value: 2
+					339 text Room overlap · alternate check
+				340 text Starting from the corrected fixture only: move A02/S01 with I02 to A101 at 09:20–09:40, where A03/S02 with I03 is already assigned. A02 and A03 are Conflict because A101 overlaps, despite different students and qualified available interviewers.
+				341 button (disabled) Confirm room-check sample — blocked
+				342 text Repair: return A02 to A102 at 09:20–09:40. Baseline counts are unchanged by either separate check.
+				343 link Description: Inspect repaired room allocation, Value: 127.0.0.1:8765/schedule.html?A04-start=10%3A00&A04-end=10%3A20&interviewer=I01&room=A101#corrected-draft
+		199 container Corrected draft · four Proposed, ID: corrected-draft
+			200 text ALTERNATE EXAMPLE / NOT SAVED
+			201 heading Corrected draft · four Proposed, Value: 2, ID: corrected-title
+				202 text Corrected draft · four Proposed
+			203 text 10 November 2026 · extended window 09:00–10:40 · uniform 20 minutes. This example explicitly completes A05 screening as Rejected: four Shortlisted, two Rejected, zero Pending. A06 remains Rejected. It does not change the baseline review.
+			204 content list
+				205 container corrected-A01
+					206 heading A01 · Nguyễn Thị Hoàng Anh Phương, Value: 3
+						207 text A01 · Nguyễn Thị Hoàng Anh Phương
+					208 text Proposed
+					209 text S01 · Content — Editorial Storytelling and Bilingual Campus Communications Coordinator
+					210 container
+						211 text 09:00–09:20  · I01 · A101
+					212 text Qualified interviewer; applicant, interviewer and room available.
+				213 container corrected-A02
+					214 heading A02 · Nguyễn Thị Hoàng Anh Phương, Value: 3
+						215 text A02 · Nguyễn Thị Hoàng Anh Phương
+					216 text Proposed
+					217 text S01 · Communications
+					218 container
+						219 text 09:20–09:40  · I02 · A102
+					220 text Qualified interviewer; applicant, interviewer and room available.
+				221 container corrected-A03
+					222 heading A03 · Trần Minh Khoa, Value: 3
+						223 text A03 · Trần Minh Khoa
+					224 text Proposed
+					225 text S02 · Events
+					226 container
+						227 text 09:20–09:40  · I03 · A101
+					228 text Qualified interviewer; applicant, interviewer and room available.
+				229 container corrected-A04
+					230 heading A04 · Lê Bảo Ngọc, Value: 3
+						231 text A04 · Lê Bảo Ngọc
+					232 text Proposed
+					233 text S03 · Content — Editorial Storytelling and Bilingual Campus Communications Coordinator
+					234 container
+						235 text 10:00–10:20  · I01 · A101
+					236 text Qualified interviewer; applicant, interviewer and room available.
+			237 text All four shortlisted IDs remain present. A01 ends at 09:20 before A03 starts in A101; adjacent intervals do not overlap. Applicant, interviewer and room checks all pass for this example. This remains an unconfirmed draft.
+			238 link Description: Review confirmation summary, Value: 127.0.0.1:8765/schedule.html?A04-start=10%3A00&A04-end=10%3A20&interviewer=I01&room=A101#confirmation-summary
+		239 container Review before confirming, ID: confirmation-summary
+			240 text 03 / READY SAMPLE
+			241 heading Review before confirming, Value: 2, ID: confirmation-title
+				242 text Review before confirming
+			243 text This separate sample uses the four assignments immediately above: A01 09:00–09:20 I01/A101; A02 09:20–09:40 I02/A102; A03 09:20–09:40 I03/A101; A04 10:00–10:20 I01/A101.
+			244 content list
+				245 container
+					246 AXListMarker • 
+					247 text Applications closed on 5 November 2026.
+				248 container
+					249 AXListMarker • 
+					250 text A05 review completed as Rejected in this example: zero Pending.
+				251 container
+					252 AXListMarker • 
+					253 text Four qualified, available assignments; zero Conflict and zero Unassigned.
+				254 container
+					255 AXListMarker • 
+					256 text 10 November 2026 · window 09:00–10:40 · 20 minutes each.
+			257 text Confirmation makes campaign configuration, application editing and scheduling read-only. It does not announce final recruitment results or send messages.
+			258 button Confirm sample schedule
+			259 text Opens the fixed read-only illustration; no persistent confirmation occurs.
+		260 container Confirmed · read-only example, ID: confirmed-example
+			261 heading Confirmed · read-only example, Value: 2, ID: confirmed-title
+				262 text Confirmed · read-only example
+			263 text 4 Confirmed
+			264 text 10 November 2026 · 09:00–10:40 · 20 minutes. Same four assignments and completed-review prerequisites as the ready sample.
+			265 content list
+				266 container confirmed-A01
+					267 heading A01 · Nguyễn Thị Hoàng Anh Phương, Value: 3
+						268 text A01 · Nguyễn Thị Hoàng Anh Phương
+					269 text Confirmed
+					270 text S01 · Content — Editorial Storytelling and Bilingual Campus Communications Coordinator
+					271 container
+						272 text 09:00–09:20  · I01 · A101
+					273 text Qualified interviewer; applicant, interviewer and room available.
+				274 container confirmed-A02
+					275 heading A02 · Nguyễn Thị Hoàng Anh Phương, Value: 3
+						276 text A02 · Nguyễn Thị Hoàng Anh Phương
+					277 text Confirmed
+					278 text S01 · Communications
+					279 container
+						280 text 09:20–09:40  · I02 · A102
+					281 text Qualified interviewer; applicant, interviewer and room available.
+				282 container confirmed-A03
+					283 heading A03 · Trần Minh Khoa, Value: 3
+						284 text A03 · Trần Minh Khoa
+					285 text Confirmed
+					286 text S02 · Events
+					287 container
+						288 text 09:20–09:40  · I03 · A101
+					289 text Qualified interviewer; applicant, interviewer and room available.
+				290 container confirmed-A04
+					291 heading A04 · Lê Bảo Ngọc, Value: 3
+						292 text A04 · Lê Bảo Ngọc
+					293 text Confirmed
+					294 text S03 · Content — Editorial Storytelling and Bilingual Campus Communications Coordinator
+					295 container
+						296 text 10:00–10:20  · I01 · A101
+					297 text Qualified interviewer; applicant, interviewer and room available.
+			298 container Read-only controls
+				299 text Read-only controls
+				300 button (disabled) Edit campaign
+				301 button (disabled) Edit applications
+				302 button (disabled) Edit assignments
+				303 button (disabled) Regenerate schedule
+			304 text Campaign configuration, applications and schedule editing are unavailable in this Confirmed example. No final recruitment outcome or message delivery is claimed. Editable baseline demonstrations elsewhere on this page remain separate examples.
+			305 link Description: Return to baseline Application Review, Value: 127.0.0.1:8765/review.html#applications-list
+	306 container
+		307 text ClubFlow · Mosaic Creative Club Fictional recruitment workspace · static prototype
+
+The focused UI element is 328 button (expanded) Inspect separate interviewer and room conflict checks, Secondary Actions: Collapse

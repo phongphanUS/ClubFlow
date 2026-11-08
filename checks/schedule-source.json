@@ -1,0 +1,133 @@
+{
+  "scope": "source assertions, not browser activation",
+  "relative_targets": "all three pages resolve",
+  "labels": "all associated",
+  "headings": "one h1, sequential",
+  "draft": [
+    {
+      "campaign_id": "CF-2026",
+      "date": "2026-11-10",
+      "application_id": "A01",
+      "student_id": "S01",
+      "applicant_name": "Nguyễn Thị Hoàng Anh Phương",
+      "position": "Content — Editorial Storytelling and Bilingual Campus Communications Coordinator",
+      "start": "09:00",
+      "end": "09:20",
+      "interviewer_id": "I01",
+      "room": "A101",
+      "status": "Conflict"
+    },
+    {
+      "campaign_id": "CF-2026",
+      "date": "2026-11-10",
+      "application_id": "A02",
+      "student_id": "S01",
+      "applicant_name": "Nguyễn Thị Hoàng Anh Phương",
+      "position": "Communications",
+      "start": "09:00",
+      "end": "09:20",
+      "interviewer_id": "I02",
+      "room": "A102",
+      "status": "Conflict"
+    },
+    {
+      "campaign_id": "CF-2026",
+      "date": "2026-11-10",
+      "application_id": "A03",
+      "student_id": "S02",
+      "applicant_name": "Trần Minh Khoa",
+      "position": "Events",
+      "start": "09:20",
+      "end": "09:40",
+      "interviewer_id": "I03",
+      "room": "A101",
+      "status": "Proposed"
+    },
+    {
+      "campaign_id": "CF-2026",
+      "date": "2026-11-10",
+      "application_id": "A04",
+      "student_id": "S03",
+      "applicant_name": "Lê Bảo Ngọc",
+      "position": "Content — Editorial Storytelling and Bilingual Campus Communications Coordinator",
+      "start": "",
+      "end": "",
+      "interviewer_id": "",
+      "room": "",
+      "status": "Unassigned"
+    }
+  ],
+  "corrected": [
+    {
+      "campaign_id": "CF-2026",
+      "date": "2026-11-10",
+      "application_id": "A01",
+      "student_id": "S01",
+      "applicant_name": "Nguyễn Thị Hoàng Anh Phương",
+      "position": "Content — Editorial Storytelling and Bilingual Campus Communications Coordinator",
+      "start": "09:00",
+      "end": "09:20",
+      "interviewer_id": "I01",
+      "room": "A101",
+      "status": "Proposed"
+    },
+    {
+      "campaign_id": "CF-2026",
+      "date": "2026-11-10",
+      "application_id": "A02",
+      "student_id": "S01",
+      "applicant_name": "Nguyễn Thị Hoàng Anh Phương",
+      "position": "Communications",
+      "start": "09:20",
+      "end": "09:40",
+      "interviewer_id": "I02",
+      "room": "A102",
+      "status": "Proposed"
+    },
+    {
+      "campaign_id": "CF-2026",
+      "date": "2026-11-10",
+      "application_id": "A03",
+      "student_id": "S02",
+      "applicant_name": "Trần Minh Khoa",
+      "position": "Events",
+      "start": "09:20",
+      "end": "09:40",
+      "interviewer_id": "I03",
+      "room": "A101",
+      "status": "Proposed"
+    },
+    {
+      "campaign_id": "CF-2026",
+      "date": "2026-11-10",
+      "application_id": "A04",
+      "student_id": "S03",
+      "applicant_name": "Lê Bảo Ngọc",
+      "position": "Content — Editorial Storytelling and Bilingual Campus Communications Coordinator",
+      "start": "10:00",
+      "end": "10:20",
+      "interviewer_id": "I01",
+      "room": "A101",
+      "status": "Proposed"
+    }
+  ],
+  "applicant_conflict": [
+    [
+      "A01",
+      "A02"
+    ]
+  ],
+  "interviewer_check": [
+    [
+      "A01",
+      "A04"
+    ]
+  ],
+  "room_check": [
+    [
+      "A02",
+      "A03"
+    ]
+  ],
+  "corrected_conflicts": []
+}

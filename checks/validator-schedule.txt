@@ -1,0 +1,44 @@
+Browser tab: 6, Title: "Showing results for schedule.html (checked with vnu 26.11.4) - Nu Html Checker", URL: "https://validator.w3.org/nu/#file".
+1 AXWebArea Showing results for schedule.html (checked with vnu 26.11.4) - Nu Html Checker, URL: validator.w3.org/nu/#file
+	2 heading Nu Html Checker, Value: 1, ID: title
+		3 link Description: Nu Html Checker, Value: validator.w3.org/nu/
+	4 text This tool is an ongoing experiment in better HTML checking, and its behavior remains subject to change
+	5 heading Showing results for schedule.html (checked with vnu 26.11.4), Value: 2, ID: top
+		6 text Showing results for schedule.html (checked with vnu 26.11.4)
+	7 container Checker Input
+		8 text Checker Input
+		9 text Show
+		10 container Display the markup source of the input document.
+			11 checkbox (settable, integer) Description: source, Value: 0, ID: showsource
+			12 text source
+		13 container Display an outline of the input document.
+			14 checkbox (settable, integer) Description: outline, Value: 0, ID: showoutline
+			15 text outline
+		16 container Display a report about the textual alternatives for images.
+			17 checkbox (settable, integer) Description: image report, Value: 0, ID: showimagereport
+			18 text image report
+		19 container Show only errors and warnings (no informational messages).
+			20 checkbox (settable, integer) Description: errors & warnings only, Value: 0, ID: level
+			21 text errors & warnings only
+		22 button Options…, ID: show_options
+		23 container inputregion
+			24 container inputlabel
+				25 text Check by
+				26 pop up button (collapsed, settable) Check by, Value: file upload, ID: docselect, Secondary Actions: Expand
+					27 menu
+						28 address
+						29 (selected) file upload
+						30 text input
+			31 button doc
+			32 text Uploaded files with .xhtml or .xht extensions are parsed using the XML parser.
+		33 button Check, ID: submit
+	34 container results
+		35 text Document checking completed. No errors or warnings to show.
+		36 text Used the HTML parser.
+		37 text Total execution time 9 milliseconds.
+	38 container
+		39 link Description: About this checker, Value: validator.w3.org/nu/about.html
+		40 text  • 
+		41 link Description: Report an issue, Value: validator.w3.org/nu/about.html#issues
+
+The focused UI element is 1 AXWebArea Showing results for schedule.html (checked with vnu 26.11.4) - Nu Html Checker, URL: validator.w3.org/nu/#file
