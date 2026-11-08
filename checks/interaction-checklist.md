@@ -2,15 +2,15 @@
 
 Prepared on 8 November 2026 before stylesheet/page authoring. Source of expected behavior: the reviewed change's design.md, decision 2. This checklist defines future browser checks; it is not a passing browser-test report.
 
-Run each applicable check with JavaScript disabled at 360, 768 and 1280 CSS pixels, directly from the folder. Check pointer and keyboard activation, exact record/campaign identity, visible results and local destinations. Update Result only after a real check and cite the evidence. All results currently remain NOT RUN because no HTML page exists.
+Run each applicable check with JavaScript disabled at 360, 768 and 1280 CSS pixels, directly from the folder. Check pointer and keyboard activation, exact record/campaign identity, visible results and local destinations. Stage 2 has actual localhost campaign results below; direct-file inspection is blocked by the browser tool's URL policy and remains outstanding. See index-checks.md and index-browser.json. Other-screen results remain NOT RUN.
 
 | ID | Control / activation | Required local target | Expected visible result | Verification / result |
 | --- | --- | --- | --- | --- |
-| C01 | Preview Campaign, anchor | index.html: #campaign-preview | Student-facing baseline campaign preview | Compare dates/positions/instructions and keyboard access. NOT RUN. |
-| C02 | Save as Draft, native GET submit with draft validation bypass | index.html#draft-example | Predefined draft summary, identified as a sample, with form return | Clear a required field and activate; no persistent-save claim. NOT RUN. |
-| C03 | Publish Campaign, validated native GET submit | review.html#applications-list | Same campaign's predefined received applications | Required field blocks empty submission; valid sample opens review. NOT RUN. |
+| C01 | Preview Campaign, anchor | index.html: #campaign-preview | Student-facing baseline campaign preview | PASS on script-disabled localhost: reached the matching sample section. Direct-file check pending. |
+| C02 | Save as Draft, native GET submit with draft validation bypass | index.html#draft-example | Predefined draft summary, identified as a sample, with form return | PASS on script-disabled localhost: blank required name did not block the draft example; no persistence claimed. Direct-file check pending. |
+| C03 | Publish Campaign, validated native GET submit | review.html#applications-list | Same campaign's predefined received applications | PASS for required-field blocking/focus/retention on localhost. Successful valid submission awaits review.html; direct-file check pending. |
 | C04 | Applications, relative anchor | review.html#applications-list | Six baseline records | No navigation-created applicants or approvals. NOT RUN. |
-| C05 | View date-error example, anchor | index.html: #campaign-errors | Specific sample date-order error and correction | Distinguish it from valid baseline; do not claim arbitrary date-order validation. NOT RUN. |
+| C05 | View date-error example, anchor | index.html: #campaign-errors | Specific sample date-order error and correction | PASS on script-disabled localhost: reached the explicitly illustrative date-order error section. Direct-file check pending. |
 | C06 | Review, one anchor per application | review.html: #application-A01 through #application-A06 | Exact application's position, CV, statement and note | Check all six IDs; list and details remain readable. NOT RUN. |
 | C07 | Close / Back to list, same-document anchor | review.html: #applications-list | List reached without page reload | Set native filter, visit details, return and compare selection. NOT RUN. |
 | C08 | View CV, native disclosure | CV disclosure within each application detail | Fictional CV for that application | Open/close by keyboard and offline; no verification claim. NOT RUN. |

@@ -84,6 +84,23 @@ This log is initialized during foundation before stylesheet/page authoring. Earl
 - The foundation and accepted planning artifacts are being recorded in a descriptive local Git commit, preserving c3acdf1 and using the existing configured identity. This does not impersonate another team member or claim a completed page/responsive pass.
 - Stop after presenting this stage for review. No HTML was authored, no browser/W3C result was claimed, no public deployment or Classroom submission was performed, and no archive was created.
 
-## Page and browser work not performed yet
+## 8. Continue the implementation sequence - campaign setup
 
-No campaign/review/scheduling page has been authored or tested. No final screenshots, W3C results, responsive-pass commit, self-assessment or submission ZIP have been produced. Source-PDF renders are not evidence of interface completion.
+- Tool: Codex; ui-ux-pro-max local references, OpenSpec apply, HTML/CSS authoring, native browser automation/DevTools accessibility, full-page capture and actual W3C file upload.
+- Request: The user asked where colors were recorded, explicitly supplied ui-ux-pro-max, said "Oke làm tiếp đi", then clarified "ủa ý tôi làm theo các bước tiếp đi".
+- Changed: Implemented index.html for Mosaic Creative Club, using the existing teal palette and shared stylesheet. Added 21 labelled fields, three positions/14 places/two departments, the common timeline, a long wrapping position title, preview/draft/error sections and native form controls. Added campaign styles and corrected the brand mark's line-height after visual review. Saved three full-page no-JavaScript captures, actual browser observations and the W3C response; updated the guide and control checklist.
+- Rejected: The assistant initially interpreted continuation as a separate design-system exercise; the user corrected it before any redesign file or palette edit occurred. Generic funnel/remote-font suggestions were not adopted for this Executive/offline prototype. No backend/persistence, scripts, extra pages or fake completed navigation were introduced.
+- Checks: Local preview returned HTTP 200. With scripts disabled, exact CSS viewport widths were 360/768/1280 and scrollWidth matched each; no protruding elements or standalone targets below 44px were found. All 21 fields had associated labels; one h1 and header/nav/main/footer were present. Inspected the browser accessibility tree and keyboard skip link. Preview, required-field Publish blocking, draft validation bypass and date-error navigation worked. Seven computed color pairs passed 4.5:1. Actual W3C file-upload validation identified index.html and reported no errors or warnings. See checks/index-checks.md, index-browser.json, validator-index.txt and screenshots/index-*.png.
+- Limitations: The browser tool blocks file:// navigation. No workaround was attempted; direct-from-folder verification remains outstanding and task 2.3 stays unchecked. Publish/Applications point to review.html#applications-list, but successful navigation awaits stage 3; schedule.html is also not yet authored.
+
+### Automation corrections and scope
+
+- A high-level click timed out with scripts disabled; native accessibility actions exercised the controls instead. Full accessibility snapshots were used when diff snapshots lacked unchanged nodes.
+- The first validator label locator did not match its select; the observed docselect element ID worked. The automatic security check finished without CAPTCHA interaction or bypass, after which the actual local file was uploaded through the file chooser.
+- An initial desktop measurement immediately after navigation preceded stylesheet readiness and reported short unstyled links. Waiting for load and remeasuring produced no short targets (submit-button height 49.33px). This was an automation timing issue, not a fabricated application defect or a reason to alter CSS.
+- An attempted DOM FileList inspection was unsupported by the read-only browser wrapper and was not used as upload evidence. The checker result naming index.html verified the upload. PowerShell quoting errors in supplemental local assertions were corrected using literal here-strings; those failures were not reported as page defects.
+- Browser JavaScript/viewport/scrollbar emulation overrides were restored after the checks. Only local page testing and the explicitly planned W3C validation upload were performed; no public deployment or Classroom submission occurred.
+
+## Remaining page and delivery work
+
+The campaign page is implemented and checked on localhost; direct-file verification remains open. Review and scheduling pages, their screenshots/validator results, the integrated responsive pass, self-assessment and submission ZIP are still pending. Source-PDF renders remain reference material, never interface evidence.

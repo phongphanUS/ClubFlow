@@ -12,8 +12,8 @@ Implementation tracking: apply was explicitly authorized on 8 November 2026. Mar
 
 ## 2. Campaign setup page
 
-- [ ] 2.1 Build index.html with the Executive shell, one h1, complete labelled campaign fields and department/position/quota/description/requirement content; verify all campaign-setup spec fields and a long position title are readable with JavaScript disabled.
-- [ ] 2.2 Implement the matrix's concrete campaign preview, draft-example destination, native Publish submission and date-error example; with scripts disabled verify preview/draft/error controls reach their real sections, required-field submission is blocked, the valid Publish action names review.html, and arbitrary edits are not described as saved or cross-field validated (successful cross-page submission is checked in 3.4).
+- [x] 2.1 Build index.html with the Executive shell, one h1, complete labelled campaign fields and department/position/quota/description/requirement content; verify all campaign-setup spec fields and a long position title are readable with JavaScript disabled.
+- [x] 2.2 Implement the matrix's concrete campaign preview, draft-example destination, native Publish submission and date-error example; with scripts disabled verify preview/draft/error controls reach their real sections, required-field submission is blocked, the valid Publish action names review.html, and arbitrary edits are not described as saved or cross-field validated (successful cross-page submission is checked in 3.4).
 - [ ] 2.3 Check index.html directly from the folder at 360/768/1280 for viewport width, overflow, clipping, long labels and 44px phone targets; inspect keyboard/Accessibility semantics, obtain a genuine zero-error W3C file-upload result and capture its three screenshots, leaving any unresolved check visibly open.
 - [ ] 2.4 Document the campaign screen, native/static limits and actual checks in PROTOTYPE.md and AI-LOG.md; verify the next target is the planned relative review.html path, record that cross-page navigation awaits the later page, and make a descriptive campaign-page commit before presenting this stage.
 

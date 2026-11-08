@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Prepare the Mosaic Creative Club recruitment campaign in ClubFlow.">
+  <title>Create Recruitment Campaign | ClubFlow</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Club workspace">
+      <a class="brand" href="index.html" aria-label="ClubFlow campaign setup">
+        <span class="brand-mark" aria-hidden="true">c.</span>ClubFlow
+      </a>
+      <p class="sidebar-context">Mosaic Creative Club<br>Recruitment workspace</p>
+      <nav class="step-nav" aria-label="Recruitment workflow">
+        <a href="index.html#campaign-form" aria-current="page"><span class="step-number" aria-hidden="true">1</span><span>Campaign setup</span></a>
+        <a href="review.html#applications-list"><span class="step-number" aria-hidden="true">2</span><span>Application review</span></a>
+        <a href="schedule.html#draft-schedule"><span class="step-number" aria-hidden="true">3</span><span>Interview scheduling</span></a>
+      </nav>
+      <div class="sidebar-note">
+        <p class="sidebar-kicker">ONE CAMPAIGN. ONE TEAM.</p>
+        <p>From the first application to a schedule everyone can trust.</p>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <p><strong>Executive workspace</strong><br><span class="muted">Fall recruitment 2026</span></p>
+        <div class="cluster"><span class="avatar" aria-hidden="true">MC</span><span><strong>Mosaic Creative Club</strong><br><span class="muted">Recruitment lead</span></span></div>
+      </header>
+
+      <main class="main-content" id="main-content">
+        <div class="page-heading">
+          <div class="cluster cluster--spread"><p class="eyebrow">CAMPAIGN CF-2026 / STEP 01 OF 03</p><span class="badge">Draft configuration</span></div>
+          <h1>Create recruitment campaign</h1>
+          <p class="lead measure muted">Build the next chapter of your club. Set the details, define your roles, and give applicants a clear place to start.</p>
+          <div class="actions">
+            <a class="button button--secondary" href="#campaign-preview">Preview Campaign <span aria-hidden="true">↗</span></a>
+            <a class="action-text" href="review.html#applications-list">View Applications <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+
+        <div class="content-grid campaign-layout">
+          <form class="stack stack--large" id="campaign-form" action="review.html#applications-list" method="get">
+            <section class="card" aria-labelledby="campaign-details-title">
+              <div class="card-header"><div class="stack"><p class="eyebrow">01 / THE ESSENTIALS</p><h2 id="campaign-details-title">Campaign details</h2><p class="muted">Introduce the opportunity and who is behind it.</p></div></div>
+              <div class="form-grid">
+                <div class="field field--full">
+                  <label for="campaign-name">Campaign name (required)</label>
+                  <input id="campaign-name" name="campaign" value="Mosaic Creative Club — Fall Recruitment 2026" required maxlength="150">
+                </div>
+                <div class="field field--full">
+                  <label for="host-club">Host club (required)</label>
+                  <input id="host-club" name="club" value="Mosaic Creative Club" required>
+                </div>
+                <div class="field field--full">
+                  <label for="campaign-description">About the campaign (required)</label>
+                  <textarea id="campaign-description" name="description" rows="4" required>Bring your ideas to campus. Join Mosaic Creative Club to tell student stories, connect our community, and create welcoming events. We value curiosity, reliability, and a willingness to learn together.</textarea>
+                </div>
+              </div>
+            </section>
+
+            <section class="card" aria-labelledby="application-period-title">
+              <div class="card-header"><div class="stack"><p class="eyebrow">02 / THE TIMELINE</p><h2 id="application-period-title">Applications &amp; instructions</h2><p class="muted">Make the deadline and the next steps easy to understand.</p></div></div>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="opens-on">Opening date (required)</label>
+                  <input id="opens-on" name="opens" type="date" value="2026-10-20" required aria-describedby="period-help">
+                </div>
+                <div class="field">
+                  <label for="closes-on">Closing date (required)</label>
+                  <input id="closes-on" name="closes" type="date" value="2026-11-05" required aria-describedby="period-help">
+                </div>
+                <p class="field-help field--full" id="period-help">Choose an opening date before the closing date. This sample campaign closes on 5 November, before interviews on 10 November 2026.</p>
+                <div class="field field--full">
+                  <label for="application-instructions">Application instructions (required)</label>
+                  <textarea id="application-instructions" name="instructions" rows="4" required>Submit a PDF CV (up to 5 MB), a motivation statement of up to 300 words, and your interview availability. Submit a separate application for each position. Interviews take place on 10 November 2026.</textarea>
+                </div>
+              </div>
+            </section>
+
+            <section class="card" aria-labelledby="positions-title">
+              <div class="card-header"><div class="stack"><p class="eyebrow">03 / YOUR NEXT TEAM</p><h2 id="positions-title">Departments &amp; positions</h2><p class="muted">Give each role a clear purpose and an achievable quota.</p></div><span class="badge badge--success">3 sample positions</span></div>
+              <div class="stack stack--large">
+                <fieldset class="stack">
+                  <legend>Content</legend>
+                  <div class="form-grid">
+                    <div class="field field--full"><label for="content-department">Department (required)</label><input id="content-department" name="content_department" value="Media &amp; Communications" required></div>
+                    <div class="field field--full"><label for="content-title">Position title (required)</label><input id="content-title" name="content_title" value="Vietnamese &amp; English Editorial Content Coordinator" required aria-describedby="content-title-help"><p id="content-title-help" class="field-help">Vietnamese &amp; English Editorial Content Coordinator — a role for thoughtful student storytellers.</p></div>
+                    <div class="field"><label for="content-quota">Vacancy quota (required)</label><input id="content-quota" name="content_quota" type="number" min="1" max="50" value="4" required></div>
+                    <div class="field field--full"><label for="content-description">Job description (required)</label><textarea id="content-description" name="content_description" rows="3" required>Plan and write bilingual student stories, interview club members, and maintain a thoughtful editorial calendar with the communications team.</textarea></div>
+                    <div class="field field--full"><label for="content-requirements">Position requirements (required)</label><textarea id="content-requirements" name="content_requirements" rows="3" required>Clear Vietnamese writing, willingness to develop English copy, two sample pieces, and availability for a weekly editorial meeting. Prior club experience is welcome but not required.</textarea></div>
+                  </div>
+                </fieldset>
+
+                <fieldset class="stack">
+                  <legend>Communications</legend>
+                  <div class="form-grid">
+                    <div class="field field--full"><label for="communications-department">Department (required)</label><input id="communications-department" name="communications_department" value="Media &amp; Communications" required></div>
+                    <div class="field field--full"><label for="communications-title">Position title (required)</label><input id="communications-title" name="communications_title" value="Campus Communications Coordinator" required></div>
+                    <div class="field"><label for="communications-quota">Vacancy quota (required)</label><input id="communications-quota" name="communications_quota" type="number" min="1" max="50" value="4" required></div>
+                    <div class="field field--full"><label for="communications-description">Job description (required)</label><textarea id="communications-description" name="communications_description" rows="3" required>Create campaign posts, respond to student enquiries, and coordinate clear announcements across the club's campus channels.</textarea></div>
+                    <div class="field field--full"><label for="communications-requirements">Position requirements (required)</label><textarea id="communications-requirements" name="communications_requirements" rows="3" required>Friendly, precise communication; basic visual-content skills; attention to deadlines; and a commitment to inclusive student outreach.</textarea></div>
+                  </div>
+                </fieldset>
+
+                <fieldset class="stack">
+                  <legend>Events</legend>
+                  <div class="form-grid">
+                    <div class="field field--full"><label for="events-department">Department (required)</label><input id="events-department" name="events_department" value="Operations" required></div>
+                    <div class="field field--full"><label for="events-title">Position title (required)</label><input id="events-title" name="events_title" value="Events Experience Coordinator" required></div>
+                    <div class="field"><label for="events-quota">Vacancy quota (required)</label><input id="events-quota" name="events_quota" type="number" min="1" max="50" value="6" required></div>
+                    <div class="field field--full"><label for="events-description">Job description (required)</label><textarea id="events-description" name="events_description" rows="3" required>Help plan campus workshops, prepare event materials, welcome participants, and coordinate the volunteer team on event days.</textarea></div>
+                    <div class="field field--full"><label for="events-requirements">Position requirements (required)</label><textarea id="events-requirements" name="events_requirements" rows="3" required>Reliable teamwork, practical planning skills, and availability for at least two campus events during the semester.</textarea></div>
+                  </div>
+                </fieldset>
+              </div>
+            </section>
+
+            <div class="card stack">
+              <p><strong>Ready for the next step?</strong> Review the sample campaign before opening the application-review stage.</p>
+              <p class="muted">This prototype uses sample data. Draft and preview show predefined examples; your edits are not stored.</p>
+              <div class="actions">
+                <button class="button button--secondary" type="submit" formaction="index.html#draft-example" formnovalidate>Save as Draft</button>
+                <button class="button" type="submit">Publish Campaign <span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+          </form>
+
+          <aside class="stack stack--large campaign-summary" aria-label="Sample campaign summary">
+            <section class="card stack">
+              <p class="eyebrow">AT A GLANCE</p><h2>Your campaign</h2>
+              <p class="lead"><strong>Fall recruitment 2026</strong></p>
+              <p class="muted">Mosaic Creative Club</p>
+              <div class="campaign-metrics"><div><span class="stat-value">3</span><span class="muted">positions</span></div><div><span class="stat-value">14</span><span class="muted">open places</span></div></div>
+              <dl class="stack">
+                <div><dt class="muted">Applications open</dt><dd><time datetime="2026-10-20">20 October 2026</time></dd></div>
+                <div><dt class="muted">Applications close</dt><dd><time datetime="2026-11-05">5 November 2026</time></dd></div>
+                <div><dt class="muted">Interview day</dt><dd><time datetime="2026-11-10">10 November 2026</time></dd></div>
+              </dl>
+              <p class="muted">Summary of the sample configuration.</p>
+            </section>
+            <section class="notice notice--success stack" aria-labelledby="before-publish-title">
+              <h2 id="before-publish-title">Before you publish</h2>
+              <ul><li>Check your application dates.</li><li>Make each role's requirements clear.</li><li>Give every position a positive quota.</li><li>Preview what students will read.</li></ul>
+            </section>
+            <section class="card stack" aria-labelledby="next-step-title">
+              <p class="eyebrow">WHAT COMES NEXT</p><h2 id="next-step-title">A fair review, one application at a time.</h2>
+              <p class="muted">After publication and the application period, review the sample submissions for this same campaign. Opening review does not create applicants or approve their applications.</p>
+              <a class="action-text" href="review.html#applications-list">Open Application Review <span aria-hidden="true">→</span></a>
+            </section>
+          </aside>
+        </div>
+
+        <div class="stack stack--large campaign-examples">
+          <section class="sample-state stack" id="campaign-preview" aria-labelledby="preview-title">
+            <div class="cluster cluster--spread"><h2 id="preview-title">Campaign preview</h2><span class="badge badge--info">Student-facing sample</span></div>
+            <h3>Mosaic Creative Club — Fall Recruitment 2026</h3>
+            <p class="measure">Bring your ideas to campus. Join Mosaic Creative Club to tell student stories, connect our community, and create welcoming events. We value curiosity, reliability, and a willingness to learn together.</p>
+            <p><strong>Apply:</strong> <time datetime="2026-10-20">20 October</time>–<time datetime="2026-11-05">5 November 2026</time>. <strong>Interviews:</strong> <time datetime="2026-11-10">10 November 2026</time>.</p>
+            <ul class="preview-positions"><li><strong>Content:</strong> Vietnamese &amp; English Editorial Content Coordinator · 4 places · Media &amp; Communications. Write bilingual student stories; bring two sample pieces and join the weekly editorial meeting.</li><li><strong>Communications:</strong> Campus Communications Coordinator · 4 places · Media &amp; Communications. Create posts and clear announcements; bring precise communication, basic visual-content skills and attention to deadlines.</li><li><strong>Events:</strong> Events Experience Coordinator · 6 places · Operations. Help deliver welcoming campus events; bring reliable teamwork and availability for two events this semester.</li></ul>
+            <p class="measure">Submit a PDF CV (up to 5 MB), a motivation statement of up to 300 words, and your interview availability. Submit a separate application for each position. Interviews take place on 10 November 2026.</p>
+            <p class="muted">Preview of the predefined sample, rather than a live copy of your edits.</p>
+            <a class="button button--secondary" href="#campaign-form">Back to campaign form</a>
+          </section>
+
+          <section class="sample-state stack" id="draft-example" aria-labelledby="draft-title">
+            <div class="cluster cluster--spread"><h2 id="draft-title">Draft example</h2><span class="badge">Not published</span></div>
+            <p>This is the predefined draft snapshot. It demonstrates the draft state; it does not save your form edits.</p>
+            <dl class="detail-list"><div><dt>Campaign</dt><dd>Mosaic Creative Club — Fall Recruitment 2026</dd></div><div><dt>Club</dt><dd>Mosaic Creative Club</dd></div><div><dt>Application period</dt><dd>20 October–5 November 2026</dd></div><div><dt>Recruitment plan</dt><dd>3 positions · 14 places · 2 departments</dd></div></dl>
+            <a class="button button--secondary" href="#campaign-form">Return to campaign form</a>
+          </section>
+
+          <section class="sample-state stack" id="campaign-errors" aria-labelledby="date-error-title">
+            <div class="cluster cluster--spread"><h2 id="date-error-title">Date validation example</h2><span class="badge badge--danger">Illustrative error</span></div>
+            <div class="notice notice--danger stack"><p><strong>Closing date must follow the opening date.</strong></p><p>In this invalid example, applications open on 20 October 2026 but close on 18 October 2026. Choose a closing date after 20 October.</p></div>
+            <p>The valid sample above keeps the opening date at 20 October and the closing date at 5 November, before interviews on 10 November. The remaining campaign details stay the same.</p>
+            <p class="muted">This illustrates date-order feedback. The form checks required fields and native input constraints; it does not compare arbitrary opening and closing dates.</p>
+            <a class="button button--secondary" href="#closes-on">Review closing date</a>
+          </section>
+          <p><a class="action-text" href="#campaign-errors">View date-error example <span aria-hidden="true">↗</span></a></p>
+        </div>
+      </main>
+
+      <footer class="page-footer"><p>ClubFlow · Mosaic Creative Club</p><p>One campaign, from setup to confirmed interviews.</p></footer>
+    </div>
+  </div>
+</body>
+</html>
