@@ -36,7 +36,7 @@ Scope: script-disabled localhost preview, independent page loads, native browser
 | RV19 - W3C upload | PASS | Actual file upload named review.html, vnu 26.11.5, no errors or warnings. validator-review.txt |
 | RV20 - full-page captures | PASS | Three final script-disabled PNGs saved at the exact widths; dimensions below |
 | RV21 - relevant Fix these | PASS for delivered screens | Shared closing date, correct Application Review title, no obscuring drawer, consistent counts, fictional applicants distinct from Executive identity, no positive verification claim or copied legal footer |
-| RV22 - records/commit | PENDING COMMIT | Guide, brief, AI log, checklist and tracking are being updated; mark this row passed only after the descriptive review-page commit exists |
+| RV22 - records/commit | PASS | Commit `90fc254` records the review page, test design, guide, brief, AI log, checklist and actual evidence; no scheduling or student testing is claimed |
 
 ## Responsive evidence
 
@@ -60,3 +60,7 @@ Computed color ratios: body 12.55:1, muted lead 5.94:1, Shortlisted 6.28:1, Pend
 ## Outstanding scope
 
 Direct-folder verification, scheduling-page navigation and the integrated final nine-case pass remain open. The user's earlier acceptance of the visual layout was not recorded as proof of a manual direct-file test. No assessment score, team identity, public deployment or Classroom submission was invented.
+
+## Stage-3 handoff
+
+21 of 22 planned cases passed within the stated localhost/static scope. RV14 remains waiting for stage 4. Commit `90fc254` contains the descriptive review-page implementation and evidence; task 3.4 is completed after that commit. Direct-folder testing remains separately outstanding.
