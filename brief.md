@@ -104,7 +104,7 @@ English explanation: identify the stylesheet color variables and the actual foun
 
 ### 13. Explicitly invoke the UI/UX reference skill
 
-> dùng [$ui-ux-pro-max](C:\Users\ADMIN\\.codex\skills\ui-ux-pro-max\SKILL.md) ?
+> `dùng [$ui-ux-pro-max](C:\Users\ADMIN\\.codex\skills\ui-ux-pro-max\SKILL.md) ?`
 
 English explanation: the user supplied the ui-ux-pro-max skill and asked about using it. The assistant clarified that the current teal palette was its adaptation, not the skill's unmodified recruitment palette. The full skill content was supplied in the conversation; the quoted request above is preserved separately from that attachment.
 
@@ -197,6 +197,30 @@ English explanation: ask whether the required guide is present. The assistant co
 > Đây là yêu cầu nộp bài mà? sao tôi mở file zip lên lại gồm các file khác nữa vậy?
 
 English explanation: the user attached the assignment screenshot again and questioned unrelated files in the ZIP. The assistant acknowledged including source PDFs/template originals/tool files too broadly, then narrowed ZIP selection while preserving the original working folder and full .git history. Runtime HTML/CSS/assets and the active referenced OpenSpec plan remain included. This does not change the approved 91-point score or establish a direct-file browser test.
+
+### 29. Request OpenSpec archival
+
+> archive the change
+
+English explanation: inspect the current change for archival. Read-only checks found 27/30 tasks done and five unsynced delta specs. The assistant requested confirmation for archiving with incomplete tasks; no sync or archive write occurred.
+
+### 30. Decline archival
+
+> Chưa archive
+
+English explanation: keep the change active. Do not synchronize or move it to the archive. This preference remains in effect.
+
+### 31. Recheck PA2 completion, package and self-assessment
+
+> ủa tôi đã hoàn thành phần PA2 chưa? bạn kiểm tra lại cho tôi. Cac file zip đã đúng yêu cầu chưa? điểm rubric đã chuẩn chưa?
+
+English explanation: audit the actual current ZIP against the assignment and rubric, distinguish completed deliverables from unverified direct-file checks, and reassess confidence in the already confirmed 91-point claim without inventing a lecturer mark.
+
+### 32. Clarify the three unfinished tasks
+
+> Chưa archive vì còn 3 tassk chưa hoàn thành là 3 task nào?
+
+English explanation: explain tasks 2.3, 5.1 and 6.4. All three share the missing direct-file browser verification condition; they are not three missing application features. Continue the package/rubric review afterward.
 
 ## Current implementation brief derived from the reviewed change
 
