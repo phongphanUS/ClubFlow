@@ -34,7 +34,7 @@ Stage-2 verification note: task 2.3 remains open for direct-file browser inspect
 - [x] 4.4 Implement the matrix's generation/edit/resolve/assign/corrected-draft destinations and separate confirmation summary/Confirmed destination; with scripts disabled activate each enabled control and verify the named content appears, all four corrected assignments and A05's completed review are explicit, default confirmation is natively disabled and the Confirmed example disables editing/regeneration.
 - [x] 4.5 Add a state-labelled local timetable export and review return link; verify exported IDs/times/statuses match the named example and traverse the complete setup-review-scheduling flow forward/backward with scripts disabled and no missing file or empty-hash destination.
 - [x] 4.6 Check schedule.html independently at 360/768/1280 with JavaScript disabled for content, overflow, long labels, keyboard/Accessibility semantics, 44px phone targets and genuine zero-error W3C validation; capture its three screenshots and keep any unavailable check open.
-- [ ] 4.7 Update PROTOTYPE.md and AI-LOG.md with schedule states, all three conflict checks, actual interaction results and sample-export limits; compare ready/confirmed fixtures against every prerequisite, make a descriptive scheduling-page commit and present the stage.
+- [x] 4.7 Update PROTOTYPE.md and AI-LOG.md with schedule states, all three conflict checks, actual interaction results and sample-export limits; compare ready/confirmed fixtures against every prerequisite, make a descriptive scheduling-page commit and present the stage.
 
 ## 5. Integrated responsive and accessibility pass
 

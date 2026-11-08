@@ -38,7 +38,7 @@ Browser tab: 6, Title: "Showing results for schedule.html (checked with vnu 26.1
 		37 text Total execution time 9 milliseconds.
 	38 container
 		39 link Description: About this checker, Value: validator.w3.org/nu/about.html
-		40 text  • 
+		40 text  •
 		41 link Description: Report an issue, Value: validator.w3.org/nu/about.html#issues
 
 The focused UI element is 1 AXWebArea Showing results for schedule.html (checked with vnu 26.11.4) - Nu Html Checker, URL: validator.w3.org/nu/#file

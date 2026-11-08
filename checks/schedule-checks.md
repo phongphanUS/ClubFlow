@@ -25,7 +25,7 @@
 | SC19 | PASS | Actual accessibility inspection plus source label/heading audit; visible solid skip-link focus and Enter to main; no visible target below 44px; nine computed color pairs >=4.5. Broader final keyboard pass remains stage 5. |
 | SC20 | PASS | Actual W3C file upload named schedule.html, vnu 26.11.4; no errors or warnings. validator-schedule.txt |
 | SC21 | PASS | Three full-page script-disabled screenshots with resources and conflict examples expanded. |
-| SC22 | PENDING COMMIT | Documentation prepared; descriptive page commit not yet created at initial result recording. |
+| SC22 | PASS | Descriptive page commit `587a544` contains the page, matching export, test design, guide/log and actual evidence. |
 
 ## Source identity
 
@@ -46,3 +46,7 @@ Nine computed color pairs passed; minimum 5.09:1. Source data assertions are rec
 Two new-tab attempts timed out attaching the webview. Reused existing assistant preview tab 6. A long action batch timed out and reset the automation session; an initial reacquisition also timed out. After connection recovery, all required generation/edit/assignment/confirmation actions were repeated in smaller batches, with actual states saved. The validator initially showed automatic security verification, which completed without CAPTCHA interaction or bypass; the real file was then uploaded. Browser script/viewport overrides were restored. No layout defect was observed in the recorded three-width measurements; no defect was invented.
 
 Direct-file testing and the final integrated pass remain pending. The nine captures now exist, but final stage-5 acceptance is not implied by stage-specific checks.
+
+## Stage-4 handoff
+
+22/22 schedule cases passed within the stated localhost/static scope. Commit `587a544` records the scheduling page. Direct-file testing and stage-5 integrated checks remain pending; these 22 cases do not claim full assignment completion.

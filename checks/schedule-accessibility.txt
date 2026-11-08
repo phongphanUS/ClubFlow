@@ -140,13 +140,13 @@ Browser tab: 6, Title: "Interview Scheduling | ClubFlow", URL: "http://127.0.0.1
 				122 text Resolve before confirmation
 			123 content list
 				124 container
-					125 AXListMarker • 
+					125 AXListMarker •
 					126 text A01/A02: the same applicant S01 cannot attend two interviews at 09:00.
 				127 container
-					128 AXListMarker • 
+					128 AXListMarker •
 					129 text A04: no available slot inside the 09:00–10:00 window.
 				130 container
-					131 AXListMarker • 
+					131 AXListMarker •
 					132 text A05: screening is still Pending in the baseline review.
 			133 button (disabled) Approve and Confirm — blocked
 			134 link Description: View ready-to-confirm sample, Value: 127.0.0.1:8765/schedule.html?A04-start=10%3A00&A04-end=10%3A20&interviewer=I01&room=A101#confirmation-summary
@@ -276,16 +276,16 @@ Browser tab: 6, Title: "Interview Scheduling | ClubFlow", URL: "http://127.0.0.1
 			243 text This separate sample uses the four assignments immediately above: A01 09:00–09:20 I01/A101; A02 09:20–09:40 I02/A102; A03 09:20–09:40 I03/A101; A04 10:00–10:20 I01/A101.
 			244 content list
 				245 container
-					246 AXListMarker • 
+					246 AXListMarker •
 					247 text Applications closed on 5 November 2026.
 				248 container
-					249 AXListMarker • 
+					249 AXListMarker •
 					250 text A05 review completed as Rejected in this example: zero Pending.
 				251 container
-					252 AXListMarker • 
+					252 AXListMarker •
 					253 text Four qualified, available assignments; zero Conflict and zero Unassigned.
 				254 container
-					255 AXListMarker • 
+					255 AXListMarker •
 					256 text 10 November 2026 · window 09:00–10:40 · 20 minutes each.
 			257 text Confirmation makes campaign configuration, application editing and scheduling read-only. It does not announce final recruitment results or send messages.
 			258 button Confirm sample schedule

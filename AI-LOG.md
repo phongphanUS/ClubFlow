@@ -143,3 +143,7 @@ Commit `90fc254` records the review page, test design, native interaction eviden
 - Remaining: Direct-folder verification and final integrated responsive/accessibility pass remain open; team/template/assessment/package remain later work. No student test, final score, deployment or Classroom submission was claimed. Stop after the stage-4 handoff.
 
 Stage-4 UI/UX lookup: associated labels, visible submission feedback and avoiding gesture conflicts were checked against the authored native controls. Generic loading/success guidance was not turned into a false persistent-save claim; each form instead reaches its explicitly labelled sample state.
+
+Stage-4 commit: `587a544` records the page and evidence. The OpenSpec CLI individually confirmed tasks 4.1-4.6 at 13/30 through 18/30. SC22 passed after that descriptive commit. A whitespace check flagged trailing spaces in the exported accessibility/validator text; those spaces were trimmed for the handoff commit without changing the observations. This was evidence-file formatting, not an HTML defect. Task 4.7 is completed only after the descriptive page commit exists.
+
+OpenSpec handoff confirmation: 19/30 tasks complete, 11 remaining. Task 4.7 is true; direct-file task 2.3 and integrated task 5.1 remain false. Stage 5 has not started.
