@@ -103,4 +103,6 @@ This log is initialized during foundation before stylesheet/page authoring. Earl
 
 ## Remaining page and delivery work
 
+Campaign handoff: commit `ac92991` records the campaign page, shared-style additions, documentation and actual preview/W3C evidence. Tasks 2.1 and 2.2 were individually verified by OpenSpec at 6/30 and 7/30 complete. Task 2.4 is completed after the descriptive page commit. Task 2.3 is intentionally left open for the blocked direct-file inspection; stage 3 has not started. The next user review should distinguish this explicit verification limit from the completed implementation.
+
 The campaign page is implemented and checked on localhost; direct-file verification remains open. Review and scheduling pages, their screenshots/validator results, the integrated responsive pass, self-assessment and submission ZIP are still pending. Source-PDF renders remain reference material, never interface evidence.
