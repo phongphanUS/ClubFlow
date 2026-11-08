@@ -159,3 +159,5 @@ OpenSpec handoff confirmation: 19/30 tasks complete, 11 remaining. Task 4.7 is t
 - Remaining: Tasks 2.3 and 5.1 remain unchecked for direct-file execution. Final integrated localhost success does not satisfy that condition. Team/template/assessment/package remain stage 6, not started; no score, roster, deployment or Classroom submission was invented.
 
 Verification-helper correction: a documentation coverage assertion initially expected 20 three-screen requirements; reading the source specs showed the actual count is 19 (5 campaign, 5 review, 9 scheduling). Verified every actual requirement name in the audit table and corrected the assertion. No application scope or requirement was dropped.
+
+Stage-5 scoped handoff: audit commit `3cb9774` exists. CLI individually confirmed tasks 5.2/5.3/5.4 at 20/30, 21/30 and 22/30; after the descriptive audit commit, 5.5 was confirmed at 23/30. Direct-file tasks 2.3/5.1 remain false, and stage 6 remains unstarted. The stage is partially verified because the direct-file condition is unresolved.

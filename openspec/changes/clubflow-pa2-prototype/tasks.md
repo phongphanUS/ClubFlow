@@ -42,7 +42,7 @@ Stage-2 verification note: task 2.3 remains open for direct-file browser inspect
 - [x] 5.2 Inspect the full cross-page keyboard/Accessibility flow and computed body text, phone target sizes and text/button contrast; fix actual issues and record meaningful names, one-h1/heading order, visible labels, focus, 16px body text and measured contrast rather than claiming semantics from W3C alone.
 - [x] 5.3 Audit every three-screen feature, every row of the no-JavaScript interaction matrix and all eight Fix these items against final HTML/assets; verify actual control activation/results, dates, titles, list/details readability, counts, applicant/interviewer/room overlap and adjacent-slot checks, separate roles, absent verification claims and original footer content, with traceable observations in checks/.
 - [x] 5.4 Refresh genuine W3C results and any of the nine full-page no-JavaScript screenshots affected by corrections; verify required filenames, final-source correspondence and complete coverage, distinguishing reference-PDF renders from browser evidence.
-- [ ] 5.5 Update affected documentation and AI-LOG.md with actual findings/corrections or named passing checks; make a descriptive responsive-pass commit containing the real changes/evidence, verify per-page history and present the verified prototype for review without claiming student acceptance.
+- [x] 5.5 Update affected documentation and AI-LOG.md with actual findings/corrections or named passing checks; make a descriptive responsive-pass commit containing the real changes/evidence, verify per-page history and present the verified prototype for review without claiming student acceptance.
 
 ## 6. Assessment and local submission package
 

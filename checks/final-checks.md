@@ -51,4 +51,6 @@ No HTML was edited during this stage. Each current HTML SHA-256 matches its earl
 
 ## History and handoff
 
-The initial rules commit and descriptive campaign/review/schedule commits are present. A real responsive/accessibility audit commit will record this stage's measurements, refreshed captures, documentation correction and feature reconciliation. It does not imply direct-file acceptance. Team/template input, self-assessment and packaging remain stage 6, which has not started.
+The initial rules commit and descriptive campaign/review/schedule commits are present. Responsive/accessibility audit commit `3cb9774` records this stage's measurements, refreshed captures, documentation correction and feature reconciliation. It does not imply direct-file acceptance. Team/template input, self-assessment and packaging remain stage 6, which has not started.
+
+OpenSpec handoff: 23/30 complete. Tasks 5.2-5.5 complete; tasks 2.3 and 5.1 remain unchecked for direct-file execution. Stage 6 has not started.
