@@ -156,6 +156,12 @@ English explanation: check whether tests have been designed. The assistant ackno
 
 English explanation: proceed to stage 4, Interview Scheduling, using the accepted static HTML/CSS plan. Write its test design before authoring the page; finish and present this stage before the integrated pass.
 
+### 22. Continue to integrated checks
+
+> Tiếp đi
+
+English explanation: proceed to stage 5, the integrated responsive/accessibility and feature audit. Preserve unresolved direct-file verification and stop before assessment/package work.
+
 ## Current implementation brief derived from the reviewed change
 
 This is an assistant-authored consolidation of the accepted plan, not a retrospective replacement for the original prompts. The authoritative details and acceptance scenarios are the OpenSpec artifacts.

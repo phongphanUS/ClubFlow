@@ -2,7 +2,7 @@
 
 Prepared on 8 November 2026 before stylesheet/page authoring. Source of expected behavior: the reviewed change's design.md, decision 2. This checklist defines future browser checks; it is not a passing browser-test report.
 
-Run each applicable check with JavaScript disabled at 360, 768 and 1280 CSS pixels, directly from the folder. Check pointer and keyboard activation, exact record/campaign identity, visible results and local destinations. Stages 2 and 3 have actual localhost campaign/review results below; direct-file inspection is blocked by the browser tool's URL policy and remains outstanding. See index-checks.md and index-browser.json. Scheduling results remain NOT RUN. Review-specific cases/results are in review-test-plan.md and review-checks.md.
+All 22 rows now have actual assistant-performed localhost results with JavaScript disabled, including stage-4 scheduling. Final integrated keyboard/layout/source reconciliation is in final-checks.md and final-feature-audit.md. Direct-file inspection remains outstanding under the browser tool URL policy. Review and scheduling test plans preserve their initial NOT RUN records separately.
 
 | ID | Control / activation | Required local target | Expected visible result | Verification / result |
 | --- | --- | --- | --- | --- |
@@ -31,15 +31,15 @@ Run each applicable check with JavaScript disabled at 360, 768 and 1280 CSS pixe
 
 ## Conflict examples and shared guards
 
-These are planned checks, not extra baseline draft rows:
+The following guards were checked against the final unchanged fixture and browser examples; they are not extra baseline draft rows:
 
-- Applicant: A01/A02 share S01 at 09:00-09:20; both Conflict; different rooms/interviewers do not fix it. NOT RUN.
-- Interviewer: in the explicitly separate fixture, A01/A04 share I01 at 09:00-09:20 in different rooms; S03's hypothetical matching availability is visible; confirmation blocked. Restore A04 to 10:00-10:20 and S03 availability to 10:00-10:40. NOT RUN.
-- Room: in the separate fixture, A02/A03 share A101 at 09:20-09:40 with different students/interviewers; confirmation blocked. Return A02 to A102. NOT RUN.
-- Adjacent slots: end at 09:20 followed by start at 09:20 is not an overlap. NOT RUN.
-- Baseline totals stay 6 applications / 5 students / 4 Shortlisted / 1 Pending / 1 Rejected, and the draft stays 1 Proposed / 2 Conflict / 1 Unassigned. NOT RUN.
-- Page content exists before any navigation; no inert enabled control, bare #, missing target, clipped list/detail, false verification label or unsupported success claim. NOT RUN.
+- Applicant: A01/A02 share S01 at 09:00-09:20; both Conflict; different rooms/interviewers do not fix it. PASS on localhost/source audit; direct-file verification remains pending.
+- Interviewer: in the explicitly separate fixture, A01/A04 share I01 at 09:00-09:20 in different rooms; S03's hypothetical matching availability is visible; confirmation blocked. Restore A04 to 10:00-10:20 and S03 availability to 10:00-10:40. PASS on localhost/source audit; direct-file verification remains pending.
+- Room: in the separate fixture, A02/A03 share A101 at 09:20-09:40 with different students/interviewers; confirmation blocked. Return A02 to A102. PASS on localhost/source audit; direct-file verification remains pending.
+- Adjacent slots: end at 09:20 followed by start at 09:20 is not an overlap. PASS on localhost/source audit; direct-file verification remains pending.
+- Baseline totals stay 6 applications / 5 students / 4 Shortlisted / 1 Pending / 1 Rejected, and the draft stays 1 Proposed / 2 Conflict / 1 Unassigned. PASS on localhost/source audit; direct-file verification remains pending.
+- Page content exists before any navigation; no inert enabled control, bare #, missing target, clipped list/detail, false verification label or unsupported success claim. PASS on localhost/source audit; direct-file verification remains pending.
 
 Required final evidence additionally includes the nine viewport captures, real overflow/target/contrast/accessibility observations and three genuine W3C results. This file alone does not satisfy those requirements.
 
-Stage-4 conflict audit: PASS in expanded browser examples and source interval checks for shared S01, I01 and A101. Corrected rows have no overlaps; adjacency is valid. No baseline counts changed. See schedule-checks.md and schedule-source.json. Historical NOT RUN statements above describe the original pre-implementation guards; final integrated stage-5 audit remains outstanding.
+Stage-4 conflict audit: PASS in expanded browser examples and source interval checks for shared S01, I01 and A101. Corrected rows have no overlaps; adjacency is valid. No baseline counts changed. See schedule-checks.md and schedule-source.json. The final integrated audit is in final-checks.md; its direct-file requirement remains outstanding.

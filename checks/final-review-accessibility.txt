@@ -1,0 +1,206 @@
+Browser tab: 6, Title: "Application Review | ClubFlow", URL: "http://127.0.0.1:8765/review.html".
+1 AXWebArea Application Review | ClubFlow, URL: 127.0.0.1:8765/review.html
+	2 link Description: Skip to main content, Value: 127.0.0.1:8765/review.html#main-content
+	3 container Club workspace
+		4 link Description: ClubFlow campaign setup, Value: 127.0.0.1:8765/index.html
+		5 container
+			6 text Mosaic Creative Club
+			7 text Recruitment workspace
+		8 container Recruitment workflow
+			9 link Description: Campaign setup, Value: 127.0.0.1:8765/index.html#campaign-form
+			10 link Description: Application review, Value: 127.0.0.1:8765/review.html#applications-list
+			11 link Description: Interview scheduling, Value: 127.0.0.1:8765/schedule.html#draft-schedule
+		12 text ONE CAMPAIGN. ONE TEAM.
+		13 text From the first application to a schedule everyone can trust.
+	14 container
+		15 text Executive workspace
+		16 text Fall recruitment 2026 Mosaic Creative Club
+		17 text Recruitment lead
+	18 container main-content
+		19 text CAMPAIGN CF-2026 / STEP 02 OF 03
+		20 text Applications closed
+		21 heading Application review, Value: 1
+			22 text Application review
+		23 text Meet the people behind the applications. Read each story, leave a thoughtful note, and build your interview shortlist.
+		24 container
+			25 text Applications closed  5 November 2026  · Review snapshot  8 November 2026
+		26 link Description: Back to Campaign, Value: 127.0.0.1:8765/index.html#campaign-form
+		27 link Description: Export Applications, Value: 127.0.0.1:8765/assets/applications-sample.csv
+		28 definition list Baseline application statistics
+			29 container Total applications
+				30 text Total applications
+			31 text 6
+			32 text From 5 unique applicants
+			33 container Shortlisted
+				34 text Shortlisted
+			35 text 4
+			36 text Passed CV screening
+			37 container Pending review
+				38 text Pending review
+			39 text 1
+			40 text Needs your attention
+			41 container Rejected
+				42 text Rejected
+			43 text 1
+			44 text CV screening completed
+		45 container All applications, ID: applications-list
+			46 text RECEIVED APPLICATIONS
+			47 heading All applications, Value: 2, ID: list-title
+				48 text All applications
+			49 text Six fictional submissions received between 20 October and 5 November. Baseline list: oldest first.
+			50 text 6 records
+			51 container Sample application filters
+				52 text Search applicant
+				53 search text field (settable) Search applicant, Value: S01, ID: applicant-search
+				54 text Position
+				55 pop up button (collapsed, settable) Position, Value: All positions, ID: position-filter, Secondary Actions: Expand
+					56 menu
+						57 (selected) All positions
+						58 Content
+						59 Communications
+						60 Events
+				61 text Screening status
+				62 pop up button (collapsed, settable) Screening status, Value: All statuses, ID: status-filter, Secondary Actions: Expand
+					63 menu
+						64 (selected) All statuses
+						65 Pending
+						66 Shortlisted
+						67 Rejected
+				68 text Apply Filters opens the predefined S01 example. These sample controls do not recompute the baseline list from arbitrary input.
+				69 button Apply Filters
+				70 link Description: Sort example: newest first, Value: 127.0.0.1:8765/review.html#sort-example
+			71 heading Applications 1–3 of 6, Value: 3
+				72 text Applications 1–3 of 6
+			73 content list
+				74 container record-A01
+					75 text A01 / S01
+					76 text Nguyễn Thị Hoàng Anh Phương
+					77 container
+						78 text Content  · Media & Communications
+					79 container
+						80 text Submitted  24 Oct 2026 · 09:15
+					81 text Shortlisted
+					82 link Description: Review application A01, Value: 127.0.0.1:8765/review.html#application-A01
+				83 container record-A02
+					84 text A02 / S01
+					85 text Nguyễn Thị Hoàng Anh Phương
+					86 container
+						87 text Communications  · Media & Communications
+					88 container
+						89 text Submitted  24 Oct 2026 · 09:28
+					90 text Shortlisted
+					91 link Description: Review application A02, Value: 127.0.0.1:8765/review.html#application-A02
+				92 container record-A03
+					93 text A03 / S02
+					94 text Trần Minh Khoa
+					95 container
+						96 text Events  · Operations
+					97 container
+						98 text Submitted  27 Oct 2026 · 14:20
+					99 text Shortlisted
+					100 link Description: Review application A03, Value: 127.0.0.1:8765/review.html#application-A03
+			101 heading Applications 4–6 of 6, Value: 3
+				102 text Applications 4–6 of 6
+			103 content list
+				104 container record-A04
+					105 text A04 / S03
+					106 text Lê Bảo Ngọc
+					107 container
+						108 text Content  · Media & Communications
+					109 container
+						110 text Submitted  29 Oct 2026 · 16:05
+					111 text Shortlisted
+					112 link Description: Review application A04, Value: 127.0.0.1:8765/review.html#application-A04
+				113 container record-A05
+					114 text A05 / S04
+					115 text Phạm Gia Hân
+					116 container
+						117 text Communications  · Media & Communications
+					118 container
+						119 text Submitted  2 Nov 2026 · 10:40
+					120 text Pending
+					121 link Description: Review application A05, Value: 127.0.0.1:8765/review.html#application-A05
+				122 container record-A06
+					123 text A06 / S05
+					124 text Võ Đức Anh
+					125 container
+						126 text Events  · Operations
+					127 container
+						128 text Submitted  4 Nov 2026 · 19:10
+					129 text Rejected
+					130 link Description: Review application A06, Value: 127.0.0.1:8765/review.html#application-A06
+			131 container Sample record groups
+				132 link Description: Group 1 · A01–A03, Value: 127.0.0.1:8765/review.html#application-A01
+				133 link Description: Group 2 · A04–A06, Value: 127.0.0.1:8765/review.html#application-A04
+			134 text Jump to the first application in either group. Both groups remain on this page.
+		135 container Application details
+			136 text READ. REFLECT. REVIEW.
+			137 heading Application details, Value: 2, ID: details-title
+				138 text Application details
+			139 text A05 is awaiting review. Open any application's details below or use Review in the list.
+			140 container
+				141 button (expanded) A05 · Phạm Gia Hân · Communications, Secondary Actions: Collapse
+					142 text A05 · Phạm Gia Hân · Communications
+				143 container Phạm Gia Hân, ID: application-A05
+					144 text APPLICATION A05
+					145 text Pending
+					146 heading Phạm Gia Hân, Value: 3, ID: detail-title-A05
+						147 text Phạm Gia Hân
+					148 text S04 · Year 2 · Business communication · fictional sample
+					149 text Communications
+					150 text Campus Communications Coordinator
+					151 text Media & Communications
+					152 definition list
+						153 container Submitted
+							154 text Submitted
+						155 text 2 Nov 2026 · 10:40
+						156 container Interview availability
+							157 text Interview availability
+						158 text 10 Nov · 09:00–10:00
+					159 text Motivation statement
+					160 text I enjoy turning complicated updates into messages that students can act on. I would like to help Mosaic explain its activities clearly, welcome questions, and reach students who have not joined a club before. My portfolio includes campaign posts and an orientation FAQ.
+					161 button (collapsed) View CV · A05, Secondary Actions: Expand
+						162 text View CV · A05
+					163 container
+						164 text Internal note · A05
+						165 text entry area (settable) Internal note · A05, ID: note-A05, Value: Review the portfolio for consistency and check the outreach examples against this position’s requirements. No CV screening decision yet.
+						166 text Executive-only screening note. Edits are not stored in this sample.
+						167 button Shortlist Candidate A05
+							168 text Shortlist Candidate
+							169 text A05
+						170 button Reject A05
+							171 text Reject
+							172 text A05
+						173 text These controls open the named outcome example for this application.
+					174 button (collapsed) Screening outcome examples · A05, Secondary Actions: Expand
+						175 text Screening outcome examples · A05
+					176 link Description: Close / Back to list from A05, Value: 127.0.0.1:8765/review.html#applications-list
+			177 button (collapsed) A01 · Nguyễn Thị Hoàng Anh Phương · Content, Secondary Actions: Expand
+				178 text A01 · Nguyễn Thị Hoàng Anh Phương · Content
+			179 button (collapsed) A02 · Nguyễn Thị Hoàng Anh Phương · Communications, Secondary Actions: Expand
+				180 text A02 · Nguyễn Thị Hoàng Anh Phương · Communications
+			181 button (collapsed) A03 · Trần Minh Khoa · Events, Secondary Actions: Expand
+				182 text A03 · Trần Minh Khoa · Events
+			183 button (collapsed) A04 · Lê Bảo Ngọc · Content, Secondary Actions: Expand
+				184 text A04 · Lê Bảo Ngọc · Content
+			185 button (collapsed) A06 · Võ Đức Anh · Events, Secondary Actions: Expand
+				186 text A06 · Võ Đức Anh · Events
+		187 container 4 applications ready for scheduling
+			188 text YOUR INTERVIEW SHORTLIST
+			189 heading 4 applications ready for scheduling, Value: 2, ID: handoff-title
+				190 text 4 applications ready for scheduling
+			191 container
+				192 text Baseline handoff:  A01, A02, A03 and A04 . Shortlisted means passed CV screening, not accepted or confirmed.
+			193 link Description: Continue to Interview Scheduling, Value: 127.0.0.1:8765/schedule.html#draft-schedule
+			194 text A05 is Pending and A06 is Rejected; neither enters the draft. The remaining pending review will block final schedule confirmation. Hypothetical decision examples do not change this baseline handoff.
+		195 container List examples
+			196 heading List examples, Value: 2, ID: list-examples-title
+				197 text List examples
+			198 button (collapsed) Sample filter result · student S01, Secondary Actions: Expand
+				199 text Sample filter result · student S01
+			200 button (collapsed) Sample sort result · newest first, Secondary Actions: Expand
+				201 text Sample sort result · newest first
+	202 container
+		203 text ClubFlow · Mosaic Creative Club One campaign, from setup to confirmed interviews.
+
+The focused UI element is 1 AXWebArea Application Review | ClubFlow, URL: 127.0.0.1:8765/review.html

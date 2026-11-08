@@ -1,0 +1,203 @@
+Browser tab: 6, Title: "Create Recruitment Campaign | ClubFlow", URL: "http://127.0.0.1:8765/index.html".
+0 AXWebArea Create Recruitment Campaign | ClubFlow, URL: 127.0.0.1:8765/index.html
+	1 link Description: Skip to main content, Value: 127.0.0.1:8765/index.html#main-content
+	2 container Club workspace
+		3 link Description: ClubFlow campaign setup, Value: 127.0.0.1:8765/index.html
+		4 container
+			5 text Mosaic Creative Club
+			6 text Recruitment workspace
+		7 container Recruitment workflow
+			8 link Description: Campaign setup, Value: 127.0.0.1:8765/index.html#campaign-form
+			9 link Description: Application review, Value: 127.0.0.1:8765/review.html#applications-list
+			10 link Description: Interview scheduling, Value: 127.0.0.1:8765/schedule.html#draft-schedule
+		11 text ONE CAMPAIGN. ONE TEAM.
+		12 text From the first application to a schedule everyone can trust.
+	13 container
+		14 text Executive workspace
+		15 text Fall recruitment 2026 Mosaic Creative Club
+		16 text Recruitment lead
+	17 container main-content
+		18 text CAMPAIGN CF-2026 / STEP 01 OF 03
+		19 text Draft configuration
+		20 heading Create recruitment campaign, Value: 1
+			21 text Create recruitment campaign
+		22 text Build the next chapter of your club. Set the details, define your roles, and give applicants a clear place to start.
+		23 link Description: Preview Campaign, Value: 127.0.0.1:8765/index.html#campaign-preview
+		24 link Description: View Applications, Value: 127.0.0.1:8765/review.html#applications-list
+		25 container campaign-form
+			26 container Campaign details
+				27 text 01 / THE ESSENTIALS
+				28 heading Campaign details, Value: 2, ID: campaign-details-title
+					29 text Campaign details
+				30 text Introduce the opportunity and who is behind it.
+				31 text Campaign name (required)
+				32 text field (settable) Campaign name (required), Value: Mosaic Creative Club — Fall Recruitment 2026, ID: campaign-name
+				33 text Host club (required)
+				34 text field (settable) Host club (required), Value: Mosaic Creative Club, ID: host-club
+				35 text About the campaign (required)
+				36 text entry area (settable) About the campaign (required), ID: campaign-description, Value: Bring your ideas to campus. Join Mosaic Creative Club to tell student stories, connect our community, and create welcoming events. We value curiosity, reliability, and a willingness to learn together.
+			37 container Applications & instructions
+				38 text 02 / THE TIMELINE
+				39 heading Applications & instructions, Value: 2, ID: application-period-title
+					40 text Applications & instructions
+				41 text Make the deadline and the next steps easy to understand.
+				42 text Opening date (required)
+				43 date field (settable) Opening date (required), Value: 2026-10-20, ID: opens-on
+					44 container
+						45 stepper
+						46 stepper
+						47 stepper
+					48 pop up button Show date picker Show date picker
+				49 text Closing date (required)
+				50 date field (settable) Closing date (required), Value: 2026-11-05, ID: closes-on
+					51 container
+						52 stepper
+						53 stepper
+						54 stepper
+					55 pop up button Show date picker Show date picker
+				56 text Choose an opening date before the closing date. This sample campaign closes on 5 November, before interviews on 10 November 2026.
+				57 text Application instructions (required)
+				58 text entry area (settable) Application instructions (required), ID: application-instructions, Value: Submit a PDF CV (up to 5 MB), a motivation statement of up to 300 words, and your interview availability. Submit a separate application for each position. Interviews take place on 10 November 2026.
+			59 container Departments & positions
+				60 text 03 / YOUR NEXT TEAM
+				61 heading Departments & positions, Value: 2, ID: positions-title
+					62 text Departments & positions
+				63 text Give each role a clear purpose and an achievable quota.
+				64 text 3 sample positions
+				65 container Content
+					66 text Content
+					67 text Department (required)
+					68 text field (settable) Department (required), Value: Media & Communications, ID: content-department
+					69 text Position title (required)
+					70 text field (settable) Position title (required), Value: Vietnamese & English Editorial Content Coordinator, ID: content-title
+					71 text Vietnamese & English Editorial Content Coordinator — a role for thoughtful student storytellers.
+					72 text Vacancy quota (required)
+					73 stepper (settable, integer) Vacancy quota (required), Value: 4, ID: content-quota
+					74 text Job description (required)
+					75 text entry area (settable) Job description (required), ID: content-description, Value: Plan and write bilingual student stories, interview club members, and maintain a thoughtful editorial calendar with the communications team.
+					76 text Position requirements (required)
+					77 text entry area (settable) Position requirements (required), ID: content-requirements, Value: Clear Vietnamese writing, willingness to develop English copy, two sample pieces, and availability for a weekly editorial meeting. Prior club experience is welcome but not required.
+				78 container Communications
+					79 text Communications
+					80 text Department (required)
+					81 text field (settable) Department (required), Value: Media & Communications, ID: communications-department
+					82 text Position title (required)
+					83 text field (settable) Position title (required), Value: Campus Communications Coordinator, ID: communications-title
+					84 text Vacancy quota (required)
+					85 stepper (settable, integer) Vacancy quota (required), Value: 4, ID: communications-quota
+					86 text Job description (required)
+					87 text entry area (settable) Job description (required), ID: communications-description, Value: Create campaign posts, respond to student enquiries, and coordinate clear announcements across the club's campus channels.
+					88 text Position requirements (required)
+					89 text entry area (settable) Position requirements (required), ID: communications-requirements, Value: Friendly, precise communication; basic visual-content skills; attention to deadlines; and a commitment to inclusive student outreach.
+				90 container Events
+					91 text Events
+					92 text Department (required)
+					93 text field (settable) Department (required), Value: Operations, ID: events-department
+					94 text Position title (required)
+					95 text field (settable) Position title (required), Value: Events Experience Coordinator, ID: events-title
+					96 text Vacancy quota (required)
+					97 stepper (settable, integer) Vacancy quota (required), Value: 6, ID: events-quota
+					98 text Job description (required)
+					99 text entry area (settable) Job description (required), ID: events-description, Value: Help plan campus workshops, prepare event materials, welcome participants, and coordinate the volunteer team on event days.
+					100 text Position requirements (required)
+					101 text entry area (settable) Position requirements (required), ID: events-requirements, Value: Reliable teamwork, practical planning skills, and availability for at least two campus events during the semester.
+			102 container
+				103 text Ready for the next step?  Review the sample campaign before opening the application-review stage.
+			104 text This prototype uses sample data. Draft and preview show predefined examples; your edits are not stored.
+			105 button Save as Draft
+			106 button Publish Campaign
+		107 container Sample campaign summary
+			108 container
+				109 text AT A GLANCE
+				110 heading Your campaign, Value: 2
+					111 text Your campaign
+				112 text Fall recruitment 2026
+				113 text Mosaic Creative Club 3 positions 14 open places
+				114 definition list
+					115 container Applications open
+						116 text Applications open
+					117 text 20 October 2026
+					118 container Applications close
+						119 text Applications close
+					120 text 5 November 2026
+					121 container Interview day
+						122 text Interview day
+					123 text 10 November 2026
+				124 text Summary of the sample configuration.
+			125 container Before you publish
+				126 heading Before you publish, Value: 2, ID: before-publish-title
+					127 text Before you publish
+				128 content list
+					129 container
+						130 AXListMarker •
+						131 text Check your application dates.
+					132 container
+						133 AXListMarker •
+						134 text Make each role's requirements clear.
+					135 container
+						136 AXListMarker •
+						137 text Give every position a positive quota.
+					138 container
+						139 AXListMarker •
+						140 text Preview what students will read.
+			141 container A fair review, one application at a time.
+				142 text WHAT COMES NEXT
+				143 heading A fair review, one application at a time., Value: 2, ID: next-step-title
+					144 text A fair review, one application at a time.
+				145 text After publication and the application period, review the sample submissions for this same campaign. Opening review does not create applicants or approve their applications.
+				146 link Description: Open Application Review, Value: 127.0.0.1:8765/review.html#applications-list
+		147 container Campaign preview, ID: campaign-preview
+			148 heading Campaign preview, Value: 2, ID: preview-title
+				149 text Campaign preview
+			150 text Student-facing sample
+			151 heading Mosaic Creative Club — Fall Recruitment 2026, Value: 3
+				152 text Mosaic Creative Club — Fall Recruitment 2026
+			153 text Bring your ideas to campus. Join Mosaic Creative Club to tell student stories, connect our community, and create welcoming events. We value curiosity, reliability, and a willingness to learn together.
+			154 container
+				155 text Apply: 20 October – 5 November 2026 .  Interviews: 10 November 2026 .
+			156 content list
+				157 container
+					158 AXListMarker •
+					159 text Content:  Vietnamese & English Editorial Content Coordinator · 4 places · Media & Communications. Write bilingual student stories; bring two sample pieces and join the weekly editorial meeting.
+				160 container
+					161 AXListMarker •
+					162 text Communications:  Campus Communications Coordinator · 4 places · Media & Communications. Create posts and clear announcements; bring precise communication, basic visual-content skills and attention to deadlines.
+				163 container
+					164 AXListMarker •
+					165 text Events:  Events Experience Coordinator · 6 places · Operations. Help deliver welcoming campus events; bring reliable teamwork and availability for two events this semester.
+			166 text Submit a PDF CV (up to 5 MB), a motivation statement of up to 300 words, and your interview availability. Submit a separate application for each position. Interviews take place on 10 November 2026.
+			167 text Preview of the predefined sample, rather than a live copy of your edits.
+			168 link Description: Back to campaign form, Value: 127.0.0.1:8765/index.html#campaign-form
+		169 container Draft example, ID: draft-example
+			170 heading Draft example, Value: 2, ID: draft-title
+				171 text Draft example
+			172 text Not published
+			173 text This is the predefined draft snapshot. It demonstrates the draft state; it does not save your form edits.
+			174 definition list
+				175 container Campaign
+					176 text Campaign
+				177 text Mosaic Creative Club — Fall Recruitment 2026
+				178 container Club
+					179 text Club
+				180 text Mosaic Creative Club
+				181 container Application period
+					182 text Application period
+				183 text 20 October–5 November 2026
+				184 container Recruitment plan
+					185 text Recruitment plan
+				186 text 3 positions · 14 places · 2 departments
+			187 link Description: Return to campaign form, Value: 127.0.0.1:8765/index.html#campaign-form
+		188 container Date validation example, ID: campaign-errors
+			189 heading Date validation example, Value: 2, ID: date-error-title
+				190 text Date validation example
+			191 text Illustrative error
+			192 text Closing date must follow the opening date.
+			193 text In this invalid example, applications open on 20 October 2026 but close on 18 October 2026. Choose a closing date after 20 October.
+			194 text The valid sample above keeps the opening date at 20 October and the closing date at 5 November, before interviews on 10 November. The remaining campaign details stay the same.
+			195 text This illustrates date-order feedback. The form checks required fields and native input constraints; it does not compare arbitrary opening and closing dates.
+			196 link Description: Review closing date, Value: 127.0.0.1:8765/index.html#closes-on
+		197 link Description: View date-error example, Value: 127.0.0.1:8765/index.html#campaign-errors
+	198 container
+		199 text ClubFlow · Mosaic Creative Club One campaign, from setup to confirmed interviews.
+
+The focused UI element is 0 AXWebArea Create Recruitment Campaign | ClubFlow, URL: 127.0.0.1:8765/index.html

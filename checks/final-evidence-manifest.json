@@ -1,0 +1,95 @@
+{
+  "scope": "Assistant localhost checks, JavaScript disabled; direct-file remains outstanding",
+  "files": {
+    "index.html": "48c34078ea4ac81e839f5c0716ff674155c9527697741d287de9db7f4846b399",
+    "review.html": "03f9b120ef09bb1e16f0b37e260a673a2c4f68d0389a84b4a1fadd3fe0d65e17",
+    "schedule.html": "a8e7204b02b1178879a79f4dcb58f3ff5e541ce16ed03cd6bfd1d2295d59ac9c"
+  },
+  "styles.css": "1840b7b14408347cef2f0e1556c99f0e72ec3c9c6e25d8b3e18743d57bd85667",
+  "minimumComputedContrast": 5.09,
+  "screenshots": [
+    {
+      "file": "screenshots/index-360.png",
+      "width": 360,
+      "height": 9013,
+      "sha256": "b1eee6318a1ba7fe52265e4c17a91cd03659d10ea79c24f6ec6ee7f38bf3ae9f",
+      "state": "fresh initial page, A05 open on review; native extra disclosures collapsed"
+    },
+    {
+      "file": "screenshots/index-768.png",
+      "width": 768,
+      "height": 7167,
+      "sha256": "71b2947552a6fb0c41a4eebd763c80b72462d9d1a0bbe4dc1e7c272ffcbbc3ef",
+      "state": "fresh initial page, A05 open on review; native extra disclosures collapsed"
+    },
+    {
+      "file": "screenshots/index-1280.png",
+      "width": 1280,
+      "height": 5786,
+      "sha256": "5f4d72ee318c7ad9299c987bef4ed31a5c046e8953b1a1fff04c8b2200896ed9",
+      "state": "fresh initial page, A05 open on review; native extra disclosures collapsed"
+    },
+    {
+      "file": "screenshots/review-360.png",
+      "width": 360,
+      "height": 7498,
+      "sha256": "8edb3ee3d798dcda90152bef39982830a6c4cfde820f6fa2dceec1faa4435c14",
+      "state": "fresh initial page, A05 open on review; native extra disclosures collapsed"
+    },
+    {
+      "file": "screenshots/review-768.png",
+      "width": 768,
+      "height": 5842,
+      "sha256": "9966c7785fb65229db6fe884de666350ba75d42e465007f861534224121186c3",
+      "state": "fresh initial page, A05 open on review; native extra disclosures collapsed"
+    },
+    {
+      "file": "screenshots/review-1280.png",
+      "width": 1280,
+      "height": 3695,
+      "sha256": "30fa125bbe0b10fcc208be83a8c05d1b9e18b8a55f5c3c05c4c42db06b484ff6",
+      "state": "fresh initial page, A05 open on review; native extra disclosures collapsed"
+    },
+    {
+      "file": "screenshots/schedule-360.png",
+      "width": 360,
+      "height": 11382,
+      "sha256": "619da7571ed4a09b79a89385c774aaa56b9802be1fe510afb9178bee5aab652b",
+      "state": "fresh initial page, A05 open on review; native extra disclosures collapsed"
+    },
+    {
+      "file": "screenshots/schedule-768.png",
+      "width": 768,
+      "height": 7470,
+      "sha256": "5d81d474562aca7671e2860a333a7e0f8ac9c2e8d453cc257932895648869779",
+      "state": "fresh initial page, A05 open on review; native extra disclosures collapsed"
+    },
+    {
+      "file": "screenshots/schedule-1280.png",
+      "width": 1280,
+      "height": 6814,
+      "sha256": "8c0966aef0505befefba06afff58b875d65d11383c03ca3b62bbd3abdcb09df3",
+      "state": "fresh initial page, A05 open on review; native extra disclosures collapsed"
+    }
+  ],
+  "w3c": [
+    {
+      "file": "checks\\validator-index.txt",
+      "sourceSha256": "48c34078ea4ac81e839f5c0716ff674155c9527697741d287de9db7f4846b399",
+      "retainedExistingActualUpload": true,
+      "checker": "vnu 26.11.4"
+    },
+    {
+      "file": "checks\\validator-review.txt",
+      "sourceSha256": "03f9b120ef09bb1e16f0b37e260a673a2c4f68d0389a84b4a1fadd3fe0d65e17",
+      "retainedExistingActualUpload": true,
+      "checker": "vnu 26.11.5"
+    },
+    {
+      "file": "checks\\validator-schedule.txt",
+      "sourceSha256": "a8e7204b02b1178879a79f4dcb58f3ff5e541ce16ed03cd6bfd1d2295d59ac9c",
+      "retainedExistingActualUpload": true,
+      "checker": "vnu 26.11.4"
+    }
+  ]
+}

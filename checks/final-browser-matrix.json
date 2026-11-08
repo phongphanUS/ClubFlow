@@ -1,0 +1,4331 @@
+[
+  {
+    "page": "index",
+    "requestedWidth": 360,
+    "scope": "localhost, JavaScript disabled",
+    "bodyFont": "16px",
+    "colors": [
+      {
+        "bg": "rgb(237, 242, 238)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Draft configuration",
+        "ratio": 5.65
+      },
+      {
+        "bg": "rgb(245, 247, 244)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Build the next chapter of your club. Set the ",
+        "ratio": 5.94
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Preview Campaign ↗",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Introduce the opportunity and who is behind i",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Make the deadline and the next steps easy to ",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Give each role a clear purpose and an achieva",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(229, 243, 236)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "3 sample positions",
+        "ratio": 6.28
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "This prototype uses sample data. Draft and pr",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Save as Draft",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(19, 99, 79)",
+        "fg": "rgb(255, 255, 255)",
+        "text": "Publish Campaign →",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Mosaic Creative Club",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(237, 242, 238)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "positions",
+        "ratio": 5.65
+      },
+      {
+        "bg": "rgb(237, 242, 238)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "open places",
+        "ratio": 5.65
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Applications open",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Applications close",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Interview day",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Summary of the sample configuration.",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(229, 243, 236)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "\n              Before you publish\n           ",
+        "ratio": 6.28
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "After publication and the application period,",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(234, 241, 250)",
+        "fg": "rgb(40, 79, 130)",
+        "text": "Student-facing sample",
+        "ratio": 7.29
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Preview of the predefined sample, rather than",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Back to campaign form",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(237, 242, 238)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Not published",
+        "ratio": 5.65
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Return to campaign form",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(251, 236, 238)",
+        "fg": "rgb(156, 48, 54)",
+        "text": "Illustrative error",
+        "ratio": 6.34
+      },
+      {
+        "bg": "rgb(251, 236, 238)",
+        "fg": "rgb(156, 48, 54)",
+        "text": "Closing date must follow the opening date.In ",
+        "ratio": 6.34
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "This illustrates date-order feedback. The for",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Review closing date",
+        "ratio": 7.18
+      }
+    ],
+    "h1": 1,
+    "headings": [
+      {
+        "level": "H1",
+        "text": "Create recruitment campaign"
+      },
+      {
+        "level": "H2",
+        "text": "Campaign details"
+      },
+      {
+        "level": "H2",
+        "text": "Applications & instructions"
+      },
+      {
+        "level": "H2",
+        "text": "Departments & positions"
+      },
+      {
+        "level": "H2",
+        "text": "Your campaign"
+      },
+      {
+        "level": "H2",
+        "text": "Before you publish"
+      },
+      {
+        "level": "H2",
+        "text": "A fair review, one application at a time."
+      },
+      {
+        "level": "H2",
+        "text": "Campaign preview"
+      },
+      {
+        "level": "H3",
+        "text": "Mosaic Creative Club — Fall Recruitment 2026"
+      },
+      {
+        "level": "H2",
+        "text": "Draft example"
+      },
+      {
+        "level": "H2",
+        "text": "Date validation example"
+      }
+    ],
+    "labelsMissing": [],
+    "landmarks": [
+      {
+        "count": 1,
+        "tag": "header"
+      },
+      {
+        "count": 1,
+        "tag": "nav"
+      },
+      {
+        "count": 1,
+        "tag": "main"
+      },
+      {
+        "count": 1,
+        "tag": "footer"
+      }
+    ],
+    "protrusions": [],
+    "reviewArrangement": null,
+    "scrollWidth": 360,
+    "shortTargets": [],
+    "width": 360
+  },
+  {
+    "page": "index",
+    "requestedWidth": 768,
+    "scope": "localhost, JavaScript disabled",
+    "bodyFont": "16px",
+    "colors": [
+      {
+        "bg": "rgb(237, 242, 238)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Draft configuration",
+        "ratio": 5.65
+      },
+      {
+        "bg": "rgb(245, 247, 244)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Build the next chapter of your club. Set the ",
+        "ratio": 5.94
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Preview Campaign ↗",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Introduce the opportunity and who is behind i",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Make the deadline and the next steps easy to ",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Give each role a clear purpose and an achieva",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(229, 243, 236)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "3 sample positions",
+        "ratio": 6.28
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "This prototype uses sample data. Draft and pr",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Save as Draft",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(19, 99, 79)",
+        "fg": "rgb(255, 255, 255)",
+        "text": "Publish Campaign →",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Mosaic Creative Club",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(237, 242, 238)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "positions",
+        "ratio": 5.65
+      },
+      {
+        "bg": "rgb(237, 242, 238)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "open places",
+        "ratio": 5.65
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Applications open",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Applications close",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Interview day",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Summary of the sample configuration.",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(229, 243, 236)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "\n              Before you publish\n           ",
+        "ratio": 6.28
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "After publication and the application period,",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(234, 241, 250)",
+        "fg": "rgb(40, 79, 130)",
+        "text": "Student-facing sample",
+        "ratio": 7.29
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Preview of the predefined sample, rather than",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Back to campaign form",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(237, 242, 238)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Not published",
+        "ratio": 5.65
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Return to campaign form",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(251, 236, 238)",
+        "fg": "rgb(156, 48, 54)",
+        "text": "Illustrative error",
+        "ratio": 6.34
+      },
+      {
+        "bg": "rgb(251, 236, 238)",
+        "fg": "rgb(156, 48, 54)",
+        "text": "Closing date must follow the opening date.In ",
+        "ratio": 6.34
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "This illustrates date-order feedback. The for",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Review closing date",
+        "ratio": 7.18
+      }
+    ],
+    "h1": 1,
+    "headings": [
+      {
+        "level": "H1",
+        "text": "Create recruitment campaign"
+      },
+      {
+        "level": "H2",
+        "text": "Campaign details"
+      },
+      {
+        "level": "H2",
+        "text": "Applications & instructions"
+      },
+      {
+        "level": "H2",
+        "text": "Departments & positions"
+      },
+      {
+        "level": "H2",
+        "text": "Your campaign"
+      },
+      {
+        "level": "H2",
+        "text": "Before you publish"
+      },
+      {
+        "level": "H2",
+        "text": "A fair review, one application at a time."
+      },
+      {
+        "level": "H2",
+        "text": "Campaign preview"
+      },
+      {
+        "level": "H3",
+        "text": "Mosaic Creative Club — Fall Recruitment 2026"
+      },
+      {
+        "level": "H2",
+        "text": "Draft example"
+      },
+      {
+        "level": "H2",
+        "text": "Date validation example"
+      }
+    ],
+    "labelsMissing": [],
+    "landmarks": [
+      {
+        "count": 1,
+        "tag": "header"
+      },
+      {
+        "count": 1,
+        "tag": "nav"
+      },
+      {
+        "count": 1,
+        "tag": "main"
+      },
+      {
+        "count": 1,
+        "tag": "footer"
+      }
+    ],
+    "protrusions": [],
+    "reviewArrangement": null,
+    "scrollWidth": 768,
+    "shortTargets": [],
+    "width": 768
+  },
+  {
+    "page": "index",
+    "requestedWidth": 1280,
+    "scope": "localhost, JavaScript disabled",
+    "bodyFont": "16px",
+    "colors": [
+      {
+        "bg": "rgb(237, 242, 238)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Draft configuration",
+        "ratio": 5.65
+      },
+      {
+        "bg": "rgb(245, 247, 244)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Build the next chapter of your club. Set the ",
+        "ratio": 5.94
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Preview Campaign ↗",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Introduce the opportunity and who is behind i",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Make the deadline and the next steps easy to ",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Give each role a clear purpose and an achieva",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(229, 243, 236)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "3 sample positions",
+        "ratio": 6.28
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "This prototype uses sample data. Draft and pr",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Save as Draft",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(19, 99, 79)",
+        "fg": "rgb(255, 255, 255)",
+        "text": "Publish Campaign →",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Mosaic Creative Club",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(237, 242, 238)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "positions",
+        "ratio": 5.65
+      },
+      {
+        "bg": "rgb(237, 242, 238)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "open places",
+        "ratio": 5.65
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Applications open",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Applications close",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Interview day",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Summary of the sample configuration.",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(229, 243, 236)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "\n              Before you publish\n           ",
+        "ratio": 6.28
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "After publication and the application period,",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(234, 241, 250)",
+        "fg": "rgb(40, 79, 130)",
+        "text": "Student-facing sample",
+        "ratio": 7.29
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Preview of the predefined sample, rather than",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Back to campaign form",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(237, 242, 238)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Not published",
+        "ratio": 5.65
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Return to campaign form",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(251, 236, 238)",
+        "fg": "rgb(156, 48, 54)",
+        "text": "Illustrative error",
+        "ratio": 6.34
+      },
+      {
+        "bg": "rgb(251, 236, 238)",
+        "fg": "rgb(156, 48, 54)",
+        "text": "Closing date must follow the opening date.In ",
+        "ratio": 6.34
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "This illustrates date-order feedback. The for",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Review closing date",
+        "ratio": 7.18
+      }
+    ],
+    "h1": 1,
+    "headings": [
+      {
+        "level": "H1",
+        "text": "Create recruitment campaign"
+      },
+      {
+        "level": "H2",
+        "text": "Campaign details"
+      },
+      {
+        "level": "H2",
+        "text": "Applications & instructions"
+      },
+      {
+        "level": "H2",
+        "text": "Departments & positions"
+      },
+      {
+        "level": "H2",
+        "text": "Your campaign"
+      },
+      {
+        "level": "H2",
+        "text": "Before you publish"
+      },
+      {
+        "level": "H2",
+        "text": "A fair review, one application at a time."
+      },
+      {
+        "level": "H2",
+        "text": "Campaign preview"
+      },
+      {
+        "level": "H3",
+        "text": "Mosaic Creative Club — Fall Recruitment 2026"
+      },
+      {
+        "level": "H2",
+        "text": "Draft example"
+      },
+      {
+        "level": "H2",
+        "text": "Date validation example"
+      }
+    ],
+    "labelsMissing": [],
+    "landmarks": [
+      {
+        "count": 1,
+        "tag": "header"
+      },
+      {
+        "count": 1,
+        "tag": "nav"
+      },
+      {
+        "count": 1,
+        "tag": "main"
+      },
+      {
+        "count": 1,
+        "tag": "footer"
+      }
+    ],
+    "protrusions": [],
+    "reviewArrangement": null,
+    "scrollWidth": 1280,
+    "shortTargets": [],
+    "width": 1280
+  },
+  {
+    "page": "review",
+    "requestedWidth": 360,
+    "scope": "localhost, JavaScript disabled",
+    "bodyFont": "16px",
+    "colors": [
+      {
+        "bg": "rgb(234, 241, 250)",
+        "fg": "rgb(40, 79, 130)",
+        "text": "Applications closed",
+        "ratio": 7.29
+      },
+      {
+        "bg": "rgb(245, 247, 244)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Meet the people behind the applications. Read",
+        "ratio": 5.94
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Back to Campaign",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "From 5 unique applicants",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Passed CV screening",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Needs your attention",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "CV screening completed",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Six fictional submissions received between 20",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(237, 242, 238)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "6 records",
+        "ratio": 5.65
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Apply Filters",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "· Media & Communications",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Submitted 24 Oct 2026 · 09:15",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(229, 243, 236)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Shortlisted",
+        "ratio": 6.28
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Review A01 ↗",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "· Media & Communications",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Submitted 24 Oct 2026 · 09:28",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(229, 243, 236)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Shortlisted",
+        "ratio": 6.28
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Review A02 ↗",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "· Operations",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Submitted 27 Oct 2026 · 14:20",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(229, 243, 236)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Shortlisted",
+        "ratio": 6.28
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Review A03 ↗",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "· Media & Communications",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Submitted 29 Oct 2026 · 16:05",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(229, 243, 236)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Shortlisted",
+        "ratio": 6.28
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Review A04 ↗",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "· Media & Communications",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Submitted 2 Nov 2026 · 10:40",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 242, 220)",
+        "fg": "rgb(128, 80, 24)",
+        "text": "Pending",
+        "ratio": 6.17
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Review A05 ↗",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "· Operations",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Submitted 4 Nov 2026 · 19:10",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(251, 236, 238)",
+        "fg": "rgb(156, 48, 54)",
+        "text": "Rejected",
+        "ratio": 6.34
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Review A06 ↗",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Group 1 · A01–A03",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Group 2 · A04–A06",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Jump to the first application in either group",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "A05 is awaiting review. Open any application'",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 242, 220)",
+        "fg": "rgb(128, 80, 24)",
+        "text": "Pending",
+        "ratio": 6.17
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "S04 · Year 2 · Business communication · ficti",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(237, 242, 238)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Media & Communications",
+        "ratio": 5.65
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Submitted",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Interview availability",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Local sample content for this application. No",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(19, 99, 79)",
+        "fg": "rgb(255, 255, 255)",
+        "text": "Shortlist Candidate A05",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(251, 236, 238)",
+        "fg": "rgb(156, 48, 54)",
+        "text": "Reject A05",
+        "ratio": 6.34
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "These controls open the named outcome example",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Hypothetical outcome only. The baseline list,",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Hypothetical outcome only. The baseline list,",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(229, 243, 236)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Shortlisted",
+        "ratio": 6.28
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "S01 · Year 2 · Media studies · fictional samp",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(237, 242, 238)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Media & Communications",
+        "ratio": 5.65
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Submitted",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Interview availability",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Local sample content for this application. No",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(19, 99, 79)",
+        "fg": "rgb(255, 255, 255)",
+        "text": "Shortlist Candidate A01",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(251, 236, 238)",
+        "fg": "rgb(156, 48, 54)",
+        "text": "Reject A01",
+        "ratio": 6.34
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "These controls open the named outcome example",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Hypothetical outcome only. The baseline list,",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Hypothetical outcome only. The baseline list,",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(229, 243, 236)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Shortlisted",
+        "ratio": 6.28
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "S01 · Year 2 · Media studies · fictional samp",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(237, 242, 238)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Media & Communications",
+        "ratio": 5.65
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Submitted",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Interview availability",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Local sample content for this application. No",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(19, 99, 79)",
+        "fg": "rgb(255, 255, 255)",
+        "text": "Shortlist Candidate A02",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(251, 236, 238)",
+        "fg": "rgb(156, 48, 54)",
+        "text": "Reject A02",
+        "ratio": 6.34
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "These controls open the named outcome example",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Hypothetical outcome only. The baseline list,",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Hypothetical outcome only. The baseline list,",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(229, 243, 236)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Shortlisted",
+        "ratio": 6.28
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "S02 · Year 2 · Information systems · fictiona",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(237, 242, 238)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Operations",
+        "ratio": 5.65
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Submitted",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Interview availability",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Local sample content for this application. No",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(19, 99, 79)",
+        "fg": "rgb(255, 255, 255)",
+        "text": "Shortlist Candidate A03",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(251, 236, 238)",
+        "fg": "rgb(156, 48, 54)",
+        "text": "Reject A03",
+        "ratio": 6.34
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "These controls open the named outcome example",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Hypothetical outcome only. The baseline list,",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Hypothetical outcome only. The baseline list,",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(229, 243, 236)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Shortlisted",
+        "ratio": 6.28
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "S03 · Year 1 · Communication studies · fictio",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(237, 242, 238)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Media & Communications",
+        "ratio": 5.65
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Submitted",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Interview availability",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Local sample content for this application. No",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(19, 99, 79)",
+        "fg": "rgb(255, 255, 255)",
+        "text": "Shortlist Candidate A04",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(251, 236, 238)",
+        "fg": "rgb(156, 48, 54)",
+        "text": "Reject A04",
+        "ratio": 6.34
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "These controls open the named outcome example",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Hypothetical outcome only. The baseline list,",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Hypothetical outcome only. The baseline list,",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(251, 236, 238)",
+        "fg": "rgb(156, 48, 54)",
+        "text": "Rejected",
+        "ratio": 6.34
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "S05 · Year 1 · Computer science · fictional s",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(237, 242, 238)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Operations",
+        "ratio": 5.65
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Submitted",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Interview availability",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Local sample content for this application. No",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(19, 99, 79)",
+        "fg": "rgb(255, 255, 255)",
+        "text": "Shortlist Candidate A06",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(251, 236, 238)",
+        "fg": "rgb(156, 48, 54)",
+        "text": "Reject A06",
+        "ratio": 6.34
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "These controls open the named outcome example",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Hypothetical outcome only. The baseline list,",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Hypothetical outcome only. The baseline list,",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(19, 99, 79)",
+        "fg": "rgb(255, 255, 255)",
+        "text": "Continue to Interview Scheduling →",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "A05 is Pending and A06 is Rejected; neither e",
+        "ratio": 6.4
+      }
+    ],
+    "h1": 1,
+    "headings": [
+      {
+        "level": "H1",
+        "text": "Application review"
+      },
+      {
+        "level": "H2",
+        "text": "All applications"
+      },
+      {
+        "level": "H3",
+        "text": "Applications 1–3 of 6"
+      },
+      {
+        "level": "H3",
+        "text": "Applications 4–6 of 6"
+      },
+      {
+        "level": "H2",
+        "text": "Application details"
+      },
+      {
+        "level": "H3",
+        "text": "Phạm Gia Hân"
+      },
+      {
+        "level": "H4",
+        "text": "A05 · Shortlisted example"
+      },
+      {
+        "level": "H4",
+        "text": "A05 · Rejected example"
+      },
+      {
+        "level": "H3",
+        "text": "Nguyễn Thị Hoàng Anh Phương"
+      },
+      {
+        "level": "H4",
+        "text": "A01 · Shortlisted example"
+      },
+      {
+        "level": "H4",
+        "text": "A01 · Rejected example"
+      },
+      {
+        "level": "H3",
+        "text": "Nguyễn Thị Hoàng Anh Phương"
+      },
+      {
+        "level": "H4",
+        "text": "A02 · Shortlisted example"
+      },
+      {
+        "level": "H4",
+        "text": "A02 · Rejected example"
+      },
+      {
+        "level": "H3",
+        "text": "Trần Minh Khoa"
+      },
+      {
+        "level": "H4",
+        "text": "A03 · Shortlisted example"
+      },
+      {
+        "level": "H4",
+        "text": "A03 · Rejected example"
+      },
+      {
+        "level": "H3",
+        "text": "Lê Bảo Ngọc"
+      },
+      {
+        "level": "H4",
+        "text": "A04 · Shortlisted example"
+      },
+      {
+        "level": "H4",
+        "text": "A04 · Rejected example"
+      },
+      {
+        "level": "H3",
+        "text": "Võ Đức Anh"
+      },
+      {
+        "level": "H4",
+        "text": "A06 · Shortlisted example"
+      },
+      {
+        "level": "H4",
+        "text": "A06 · Rejected example"
+      },
+      {
+        "level": "H2",
+        "text": "4 applications ready for scheduling"
+      },
+      {
+        "level": "H2",
+        "text": "List examples"
+      },
+      {
+        "level": "H3",
+        "text": "S01 · 2 applications"
+      },
+      {
+        "level": "H3",
+        "text": "All 6 applications · newest first"
+      }
+    ],
+    "labelsMissing": [],
+    "landmarks": [
+      {
+        "count": 1,
+        "tag": "header"
+      },
+      {
+        "count": 2,
+        "tag": "nav"
+      },
+      {
+        "count": 1,
+        "tag": "main"
+      },
+      {
+        "count": 1,
+        "tag": "footer"
+      }
+    ],
+    "protrusions": [],
+    "reviewArrangement": "328px",
+    "scrollWidth": 360,
+    "shortTargets": [],
+    "width": 360
+  },
+  {
+    "page": "review",
+    "requestedWidth": 768,
+    "scope": "localhost, JavaScript disabled",
+    "bodyFont": "16px",
+    "colors": [
+      {
+        "bg": "rgb(234, 241, 250)",
+        "fg": "rgb(40, 79, 130)",
+        "text": "Applications closed",
+        "ratio": 7.29
+      },
+      {
+        "bg": "rgb(245, 247, 244)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Meet the people behind the applications. Read",
+        "ratio": 5.94
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Back to Campaign",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "From 5 unique applicants",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Passed CV screening",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Needs your attention",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "CV screening completed",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Six fictional submissions received between 20",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(237, 242, 238)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "6 records",
+        "ratio": 5.65
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Apply Filters",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "· Media & Communications",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Submitted 24 Oct 2026 · 09:15",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(229, 243, 236)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Shortlisted",
+        "ratio": 6.28
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Review A01 ↗",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "· Media & Communications",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Submitted 24 Oct 2026 · 09:28",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(229, 243, 236)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Shortlisted",
+        "ratio": 6.28
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Review A02 ↗",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "· Operations",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Submitted 27 Oct 2026 · 14:20",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(229, 243, 236)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Shortlisted",
+        "ratio": 6.28
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Review A03 ↗",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "· Media & Communications",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Submitted 29 Oct 2026 · 16:05",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(229, 243, 236)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Shortlisted",
+        "ratio": 6.28
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Review A04 ↗",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "· Media & Communications",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Submitted 2 Nov 2026 · 10:40",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 242, 220)",
+        "fg": "rgb(128, 80, 24)",
+        "text": "Pending",
+        "ratio": 6.17
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Review A05 ↗",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "· Operations",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Submitted 4 Nov 2026 · 19:10",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(251, 236, 238)",
+        "fg": "rgb(156, 48, 54)",
+        "text": "Rejected",
+        "ratio": 6.34
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Review A06 ↗",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Group 1 · A01–A03",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Group 2 · A04–A06",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Jump to the first application in either group",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "A05 is awaiting review. Open any application'",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 242, 220)",
+        "fg": "rgb(128, 80, 24)",
+        "text": "Pending",
+        "ratio": 6.17
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "S04 · Year 2 · Business communication · ficti",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(237, 242, 238)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Media & Communications",
+        "ratio": 5.65
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Submitted",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Interview availability",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Local sample content for this application. No",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(19, 99, 79)",
+        "fg": "rgb(255, 255, 255)",
+        "text": "Shortlist Candidate A05",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(251, 236, 238)",
+        "fg": "rgb(156, 48, 54)",
+        "text": "Reject A05",
+        "ratio": 6.34
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "These controls open the named outcome example",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Hypothetical outcome only. The baseline list,",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Hypothetical outcome only. The baseline list,",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(229, 243, 236)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Shortlisted",
+        "ratio": 6.28
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "S01 · Year 2 · Media studies · fictional samp",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(237, 242, 238)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Media & Communications",
+        "ratio": 5.65
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Submitted",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Interview availability",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Local sample content for this application. No",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(19, 99, 79)",
+        "fg": "rgb(255, 255, 255)",
+        "text": "Shortlist Candidate A01",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(251, 236, 238)",
+        "fg": "rgb(156, 48, 54)",
+        "text": "Reject A01",
+        "ratio": 6.34
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "These controls open the named outcome example",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Hypothetical outcome only. The baseline list,",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Hypothetical outcome only. The baseline list,",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(229, 243, 236)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Shortlisted",
+        "ratio": 6.28
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "S01 · Year 2 · Media studies · fictional samp",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(237, 242, 238)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Media & Communications",
+        "ratio": 5.65
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Submitted",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Interview availability",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Local sample content for this application. No",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(19, 99, 79)",
+        "fg": "rgb(255, 255, 255)",
+        "text": "Shortlist Candidate A02",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(251, 236, 238)",
+        "fg": "rgb(156, 48, 54)",
+        "text": "Reject A02",
+        "ratio": 6.34
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "These controls open the named outcome example",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Hypothetical outcome only. The baseline list,",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Hypothetical outcome only. The baseline list,",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(229, 243, 236)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Shortlisted",
+        "ratio": 6.28
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "S02 · Year 2 · Information systems · fictiona",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(237, 242, 238)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Operations",
+        "ratio": 5.65
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Submitted",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Interview availability",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Local sample content for this application. No",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(19, 99, 79)",
+        "fg": "rgb(255, 255, 255)",
+        "text": "Shortlist Candidate A03",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(251, 236, 238)",
+        "fg": "rgb(156, 48, 54)",
+        "text": "Reject A03",
+        "ratio": 6.34
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "These controls open the named outcome example",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Hypothetical outcome only. The baseline list,",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Hypothetical outcome only. The baseline list,",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(229, 243, 236)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Shortlisted",
+        "ratio": 6.28
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "S03 · Year 1 · Communication studies · fictio",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(237, 242, 238)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Media & Communications",
+        "ratio": 5.65
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Submitted",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Interview availability",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Local sample content for this application. No",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(19, 99, 79)",
+        "fg": "rgb(255, 255, 255)",
+        "text": "Shortlist Candidate A04",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(251, 236, 238)",
+        "fg": "rgb(156, 48, 54)",
+        "text": "Reject A04",
+        "ratio": 6.34
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "These controls open the named outcome example",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Hypothetical outcome only. The baseline list,",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Hypothetical outcome only. The baseline list,",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(251, 236, 238)",
+        "fg": "rgb(156, 48, 54)",
+        "text": "Rejected",
+        "ratio": 6.34
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "S05 · Year 1 · Computer science · fictional s",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(237, 242, 238)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Operations",
+        "ratio": 5.65
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Submitted",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Interview availability",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Local sample content for this application. No",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(19, 99, 79)",
+        "fg": "rgb(255, 255, 255)",
+        "text": "Shortlist Candidate A06",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(251, 236, 238)",
+        "fg": "rgb(156, 48, 54)",
+        "text": "Reject A06",
+        "ratio": 6.34
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "These controls open the named outcome example",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Hypothetical outcome only. The baseline list,",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Hypothetical outcome only. The baseline list,",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(19, 99, 79)",
+        "fg": "rgb(255, 255, 255)",
+        "text": "Continue to Interview Scheduling →",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "A05 is Pending and A06 is Rejected; neither e",
+        "ratio": 6.4
+      }
+    ],
+    "h1": 1,
+    "headings": [
+      {
+        "level": "H1",
+        "text": "Application review"
+      },
+      {
+        "level": "H2",
+        "text": "All applications"
+      },
+      {
+        "level": "H3",
+        "text": "Applications 1–3 of 6"
+      },
+      {
+        "level": "H3",
+        "text": "Applications 4–6 of 6"
+      },
+      {
+        "level": "H2",
+        "text": "Application details"
+      },
+      {
+        "level": "H3",
+        "text": "Phạm Gia Hân"
+      },
+      {
+        "level": "H4",
+        "text": "A05 · Shortlisted example"
+      },
+      {
+        "level": "H4",
+        "text": "A05 · Rejected example"
+      },
+      {
+        "level": "H3",
+        "text": "Nguyễn Thị Hoàng Anh Phương"
+      },
+      {
+        "level": "H4",
+        "text": "A01 · Shortlisted example"
+      },
+      {
+        "level": "H4",
+        "text": "A01 · Rejected example"
+      },
+      {
+        "level": "H3",
+        "text": "Nguyễn Thị Hoàng Anh Phương"
+      },
+      {
+        "level": "H4",
+        "text": "A02 · Shortlisted example"
+      },
+      {
+        "level": "H4",
+        "text": "A02 · Rejected example"
+      },
+      {
+        "level": "H3",
+        "text": "Trần Minh Khoa"
+      },
+      {
+        "level": "H4",
+        "text": "A03 · Shortlisted example"
+      },
+      {
+        "level": "H4",
+        "text": "A03 · Rejected example"
+      },
+      {
+        "level": "H3",
+        "text": "Lê Bảo Ngọc"
+      },
+      {
+        "level": "H4",
+        "text": "A04 · Shortlisted example"
+      },
+      {
+        "level": "H4",
+        "text": "A04 · Rejected example"
+      },
+      {
+        "level": "H3",
+        "text": "Võ Đức Anh"
+      },
+      {
+        "level": "H4",
+        "text": "A06 · Shortlisted example"
+      },
+      {
+        "level": "H4",
+        "text": "A06 · Rejected example"
+      },
+      {
+        "level": "H2",
+        "text": "4 applications ready for scheduling"
+      },
+      {
+        "level": "H2",
+        "text": "List examples"
+      },
+      {
+        "level": "H3",
+        "text": "S01 · 2 applications"
+      },
+      {
+        "level": "H3",
+        "text": "All 6 applications · newest first"
+      }
+    ],
+    "labelsMissing": [],
+    "landmarks": [
+      {
+        "count": 1,
+        "tag": "header"
+      },
+      {
+        "count": 2,
+        "tag": "nav"
+      },
+      {
+        "count": 1,
+        "tag": "main"
+      },
+      {
+        "count": 1,
+        "tag": "footer"
+      }
+    ],
+    "protrusions": [],
+    "reviewArrangement": "704px",
+    "scrollWidth": 768,
+    "shortTargets": [],
+    "width": 768
+  },
+  {
+    "page": "review",
+    "requestedWidth": 1280,
+    "scope": "localhost, JavaScript disabled",
+    "bodyFont": "16px",
+    "colors": [
+      {
+        "bg": "rgb(234, 241, 250)",
+        "fg": "rgb(40, 79, 130)",
+        "text": "Applications closed",
+        "ratio": 7.29
+      },
+      {
+        "bg": "rgb(245, 247, 244)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Meet the people behind the applications. Read",
+        "ratio": 5.94
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Back to Campaign",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "From 5 unique applicants",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Passed CV screening",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Needs your attention",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "CV screening completed",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Six fictional submissions received between 20",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(237, 242, 238)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "6 records",
+        "ratio": 5.65
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Apply Filters",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "· Media & Communications",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Submitted 24 Oct 2026 · 09:15",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(229, 243, 236)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Shortlisted",
+        "ratio": 6.28
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Review A01 ↗",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "· Media & Communications",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Submitted 24 Oct 2026 · 09:28",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(229, 243, 236)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Shortlisted",
+        "ratio": 6.28
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Review A02 ↗",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "· Operations",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Submitted 27 Oct 2026 · 14:20",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(229, 243, 236)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Shortlisted",
+        "ratio": 6.28
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Review A03 ↗",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "· Media & Communications",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Submitted 29 Oct 2026 · 16:05",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(229, 243, 236)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Shortlisted",
+        "ratio": 6.28
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Review A04 ↗",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "· Media & Communications",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Submitted 2 Nov 2026 · 10:40",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 242, 220)",
+        "fg": "rgb(128, 80, 24)",
+        "text": "Pending",
+        "ratio": 6.17
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Review A05 ↗",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "· Operations",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Submitted 4 Nov 2026 · 19:10",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(251, 236, 238)",
+        "fg": "rgb(156, 48, 54)",
+        "text": "Rejected",
+        "ratio": 6.34
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Review A06 ↗",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Group 1 · A01–A03",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Group 2 · A04–A06",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Jump to the first application in either group",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "A05 is awaiting review. Open any application'",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 242, 220)",
+        "fg": "rgb(128, 80, 24)",
+        "text": "Pending",
+        "ratio": 6.17
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "S04 · Year 2 · Business communication · ficti",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(237, 242, 238)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Media & Communications",
+        "ratio": 5.65
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Submitted",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Interview availability",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Local sample content for this application. No",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(19, 99, 79)",
+        "fg": "rgb(255, 255, 255)",
+        "text": "Shortlist Candidate A05",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(251, 236, 238)",
+        "fg": "rgb(156, 48, 54)",
+        "text": "Reject A05",
+        "ratio": 6.34
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "These controls open the named outcome example",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Hypothetical outcome only. The baseline list,",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Hypothetical outcome only. The baseline list,",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(229, 243, 236)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Shortlisted",
+        "ratio": 6.28
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "S01 · Year 2 · Media studies · fictional samp",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(237, 242, 238)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Media & Communications",
+        "ratio": 5.65
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Submitted",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Interview availability",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Local sample content for this application. No",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(19, 99, 79)",
+        "fg": "rgb(255, 255, 255)",
+        "text": "Shortlist Candidate A01",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(251, 236, 238)",
+        "fg": "rgb(156, 48, 54)",
+        "text": "Reject A01",
+        "ratio": 6.34
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "These controls open the named outcome example",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Hypothetical outcome only. The baseline list,",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Hypothetical outcome only. The baseline list,",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(229, 243, 236)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Shortlisted",
+        "ratio": 6.28
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "S01 · Year 2 · Media studies · fictional samp",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(237, 242, 238)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Media & Communications",
+        "ratio": 5.65
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Submitted",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Interview availability",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Local sample content for this application. No",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(19, 99, 79)",
+        "fg": "rgb(255, 255, 255)",
+        "text": "Shortlist Candidate A02",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(251, 236, 238)",
+        "fg": "rgb(156, 48, 54)",
+        "text": "Reject A02",
+        "ratio": 6.34
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "These controls open the named outcome example",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Hypothetical outcome only. The baseline list,",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Hypothetical outcome only. The baseline list,",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(229, 243, 236)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Shortlisted",
+        "ratio": 6.28
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "S02 · Year 2 · Information systems · fictiona",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(237, 242, 238)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Operations",
+        "ratio": 5.65
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Submitted",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Interview availability",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Local sample content for this application. No",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(19, 99, 79)",
+        "fg": "rgb(255, 255, 255)",
+        "text": "Shortlist Candidate A03",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(251, 236, 238)",
+        "fg": "rgb(156, 48, 54)",
+        "text": "Reject A03",
+        "ratio": 6.34
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "These controls open the named outcome example",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Hypothetical outcome only. The baseline list,",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Hypothetical outcome only. The baseline list,",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(229, 243, 236)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Shortlisted",
+        "ratio": 6.28
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "S03 · Year 1 · Communication studies · fictio",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(237, 242, 238)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Media & Communications",
+        "ratio": 5.65
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Submitted",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Interview availability",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Local sample content for this application. No",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(19, 99, 79)",
+        "fg": "rgb(255, 255, 255)",
+        "text": "Shortlist Candidate A04",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(251, 236, 238)",
+        "fg": "rgb(156, 48, 54)",
+        "text": "Reject A04",
+        "ratio": 6.34
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "These controls open the named outcome example",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Hypothetical outcome only. The baseline list,",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Hypothetical outcome only. The baseline list,",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(251, 236, 238)",
+        "fg": "rgb(156, 48, 54)",
+        "text": "Rejected",
+        "ratio": 6.34
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "S05 · Year 1 · Computer science · fictional s",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(237, 242, 238)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Operations",
+        "ratio": 5.65
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Submitted",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Interview availability",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Local sample content for this application. No",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(19, 99, 79)",
+        "fg": "rgb(255, 255, 255)",
+        "text": "Shortlist Candidate A06",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(251, 236, 238)",
+        "fg": "rgb(156, 48, 54)",
+        "text": "Reject A06",
+        "ratio": 6.34
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "These controls open the named outcome example",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Hypothetical outcome only. The baseline list,",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Hypothetical outcome only. The baseline list,",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(19, 99, 79)",
+        "fg": "rgb(255, 255, 255)",
+        "text": "Continue to Interview Scheduling →",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "A05 is Pending and A06 is Rejected; neither e",
+        "ratio": 6.4
+      }
+    ],
+    "h1": 1,
+    "headings": [
+      {
+        "level": "H1",
+        "text": "Application review"
+      },
+      {
+        "level": "H2",
+        "text": "All applications"
+      },
+      {
+        "level": "H3",
+        "text": "Applications 1–3 of 6"
+      },
+      {
+        "level": "H3",
+        "text": "Applications 4–6 of 6"
+      },
+      {
+        "level": "H2",
+        "text": "Application details"
+      },
+      {
+        "level": "H3",
+        "text": "Phạm Gia Hân"
+      },
+      {
+        "level": "H4",
+        "text": "A05 · Shortlisted example"
+      },
+      {
+        "level": "H4",
+        "text": "A05 · Rejected example"
+      },
+      {
+        "level": "H3",
+        "text": "Nguyễn Thị Hoàng Anh Phương"
+      },
+      {
+        "level": "H4",
+        "text": "A01 · Shortlisted example"
+      },
+      {
+        "level": "H4",
+        "text": "A01 · Rejected example"
+      },
+      {
+        "level": "H3",
+        "text": "Nguyễn Thị Hoàng Anh Phương"
+      },
+      {
+        "level": "H4",
+        "text": "A02 · Shortlisted example"
+      },
+      {
+        "level": "H4",
+        "text": "A02 · Rejected example"
+      },
+      {
+        "level": "H3",
+        "text": "Trần Minh Khoa"
+      },
+      {
+        "level": "H4",
+        "text": "A03 · Shortlisted example"
+      },
+      {
+        "level": "H4",
+        "text": "A03 · Rejected example"
+      },
+      {
+        "level": "H3",
+        "text": "Lê Bảo Ngọc"
+      },
+      {
+        "level": "H4",
+        "text": "A04 · Shortlisted example"
+      },
+      {
+        "level": "H4",
+        "text": "A04 · Rejected example"
+      },
+      {
+        "level": "H3",
+        "text": "Võ Đức Anh"
+      },
+      {
+        "level": "H4",
+        "text": "A06 · Shortlisted example"
+      },
+      {
+        "level": "H4",
+        "text": "A06 · Rejected example"
+      },
+      {
+        "level": "H2",
+        "text": "4 applications ready for scheduling"
+      },
+      {
+        "level": "H2",
+        "text": "List examples"
+      },
+      {
+        "level": "H3",
+        "text": "S01 · 2 applications"
+      },
+      {
+        "level": "H3",
+        "text": "All 6 applications · newest first"
+      }
+    ],
+    "labelsMissing": [],
+    "landmarks": [
+      {
+        "count": 1,
+        "tag": "header"
+      },
+      {
+        "count": 2,
+        "tag": "nav"
+      },
+      {
+        "count": 1,
+        "tag": "main"
+      },
+      {
+        "count": 1,
+        "tag": "footer"
+      }
+    ],
+    "protrusions": [],
+    "reviewArrangement": "509.208px 442.781px",
+    "scrollWidth": 1280,
+    "shortTargets": [],
+    "width": 1280
+  },
+  {
+    "page": "schedule",
+    "requestedWidth": 360,
+    "scope": "localhost, JavaScript disabled",
+    "bodyFont": "16px",
+    "colors": [
+      {
+        "bg": "rgb(255, 242, 220)",
+        "fg": "rgb(128, 80, 24)",
+        "text": "Draft · needs attention",
+        "ratio": 6.17
+      },
+      {
+        "bg": "rgb(245, 247, 244)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Make room for every conversation. Inspect the",
+        "ratio": 5.94
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Back to Applications",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(19, 99, 79)",
+        "fg": "rgb(255, 255, 255)",
+        "text": "Generate Draft Schedule",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(237, 242, 238)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Unconfirmed",
+        "ratio": 5.65
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Eligible baseline: A01–A04 only. A05 Pending ",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(251, 236, 238)",
+        "fg": "rgb(156, 48, 54)",
+        "text": "Conflict",
+        "ratio": 6.34
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Shared applicant S01 overlaps A01/A02 at 09:0",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(251, 236, 238)",
+        "fg": "rgb(156, 48, 54)",
+        "text": "Conflict",
+        "ratio": 6.34
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Shared applicant S01 overlaps A01/A02 at 09:0",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(229, 243, 236)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Proposed",
+        "ratio": 6.28
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Qualified interviewer; applicant, interviewer",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 242, 220)",
+        "fg": "rgb(128, 80, 24)",
+        "text": "Unassigned",
+        "ratio": 6.17
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "S03 is available 10:00–10:40, outside the dra",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 242, 220)",
+        "fg": "rgb(128, 80, 24)",
+        "text": "Resolve before confirmationA01/A02: the same ",
+        "ratio": 6.17
+      },
+      {
+        "bg": "rgb(232, 237, 232)",
+        "fg": "rgb(88, 102, 94)",
+        "text": "Approve and Confirm — blocked",
+        "ratio": 5.09
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Open A02 assignment",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(19, 99, 79)",
+        "fg": "rgb(255, 255, 255)",
+        "text": "Save Changes — A02",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(19, 99, 79)",
+        "fg": "rgb(255, 255, 255)",
+        "text": "Save Changes — A04",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(232, 237, 232)",
+        "fg": "rgb(88, 102, 94)",
+        "text": "Confirm interviewer-check sample — blocked",
+        "ratio": 5.09
+      },
+      {
+        "bg": "rgb(232, 237, 232)",
+        "fg": "rgb(88, 102, 94)",
+        "text": "Confirm room-check sample — blocked",
+        "ratio": 5.09
+      },
+      {
+        "bg": "rgb(229, 243, 236)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Proposed",
+        "ratio": 6.28
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Qualified interviewer; applicant, interviewer",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(229, 243, 236)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Proposed",
+        "ratio": 6.28
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Qualified interviewer; applicant, interviewer",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(229, 243, 236)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Proposed",
+        "ratio": 6.28
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Qualified interviewer; applicant, interviewer",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(229, 243, 236)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Proposed",
+        "ratio": 6.28
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Qualified interviewer; applicant, interviewer",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(229, 243, 236)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "All four shortlisted IDs remain present. A01 ",
+        "ratio": 6.28
+      },
+      {
+        "bg": "rgb(19, 99, 79)",
+        "fg": "rgb(255, 255, 255)",
+        "text": "Review confirmation summary",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(19, 99, 79)",
+        "fg": "rgb(255, 255, 255)",
+        "text": "Confirm sample schedule",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(229, 243, 236)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "4 Confirmed",
+        "ratio": 6.28
+      },
+      {
+        "bg": "rgb(229, 243, 236)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Confirmed",
+        "ratio": 6.28
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Qualified interviewer; applicant, interviewer",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(229, 243, 236)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Confirmed",
+        "ratio": 6.28
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Qualified interviewer; applicant, interviewer",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(229, 243, 236)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Confirmed",
+        "ratio": 6.28
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Qualified interviewer; applicant, interviewer",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(229, 243, 236)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Confirmed",
+        "ratio": 6.28
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Qualified interviewer; applicant, interviewer",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(232, 237, 232)",
+        "fg": "rgb(88, 102, 94)",
+        "text": "Edit campaign",
+        "ratio": 5.09
+      },
+      {
+        "bg": "rgb(232, 237, 232)",
+        "fg": "rgb(88, 102, 94)",
+        "text": "Edit applications",
+        "ratio": 5.09
+      },
+      {
+        "bg": "rgb(232, 237, 232)",
+        "fg": "rgb(88, 102, 94)",
+        "text": "Edit assignments",
+        "ratio": 5.09
+      },
+      {
+        "bg": "rgb(232, 237, 232)",
+        "fg": "rgb(88, 102, 94)",
+        "text": "Regenerate schedule",
+        "ratio": 5.09
+      }
+    ],
+    "h1": 1,
+    "headings": [
+      {
+        "level": "H1",
+        "text": "Interview scheduling"
+      },
+      {
+        "level": "H2",
+        "text": "Schedule settings"
+      },
+      {
+        "level": "H2",
+        "text": "Scheduling resources"
+      },
+      {
+        "level": "H3",
+        "text": "Shortlisted applicants"
+      },
+      {
+        "level": "H3",
+        "text": "Qualified interviewers"
+      },
+      {
+        "level": "H3",
+        "text": "Existing rooms"
+      },
+      {
+        "level": "H2",
+        "text": "Four applications. Three next steps."
+      },
+      {
+        "level": "H3",
+        "text": "A01 · Nguyễn Thị Hoàng Anh Phương"
+      },
+      {
+        "level": "H3",
+        "text": "A02 · Nguyễn Thị Hoàng Anh Phương"
+      },
+      {
+        "level": "H3",
+        "text": "A03 · Trần Minh Khoa"
+      },
+      {
+        "level": "H3",
+        "text": "A04 · Lê Bảo Ngọc"
+      },
+      {
+        "level": "H3",
+        "text": "Resolve before confirmation"
+      },
+      {
+        "level": "H2",
+        "text": "Resolve the applicant conflict"
+      },
+      {
+        "level": "H2",
+        "text": "Edit A02 · Communications"
+      },
+      {
+        "level": "H2",
+        "text": "Assign A04 · Content"
+      },
+      {
+        "level": "H2",
+        "text": "Interviewer overlap · alternate check"
+      },
+      {
+        "level": "H2",
+        "text": "Room overlap · alternate check"
+      },
+      {
+        "level": "H2",
+        "text": "Corrected draft · four Proposed"
+      },
+      {
+        "level": "H3",
+        "text": "A01 · Nguyễn Thị Hoàng Anh Phương"
+      },
+      {
+        "level": "H3",
+        "text": "A02 · Nguyễn Thị Hoàng Anh Phương"
+      },
+      {
+        "level": "H3",
+        "text": "A03 · Trần Minh Khoa"
+      },
+      {
+        "level": "H3",
+        "text": "A04 · Lê Bảo Ngọc"
+      },
+      {
+        "level": "H2",
+        "text": "Review before confirming"
+      },
+      {
+        "level": "H2",
+        "text": "Confirmed · read-only example"
+      },
+      {
+        "level": "H3",
+        "text": "A01 · Nguyễn Thị Hoàng Anh Phương"
+      },
+      {
+        "level": "H3",
+        "text": "A02 · Nguyễn Thị Hoàng Anh Phương"
+      },
+      {
+        "level": "H3",
+        "text": "A03 · Trần Minh Khoa"
+      },
+      {
+        "level": "H3",
+        "text": "A04 · Lê Bảo Ngọc"
+      }
+    ],
+    "labelsMissing": [],
+    "landmarks": [
+      {
+        "count": 1,
+        "tag": "header"
+      },
+      {
+        "count": 1,
+        "tag": "nav"
+      },
+      {
+        "count": 1,
+        "tag": "main"
+      },
+      {
+        "count": 1,
+        "tag": "footer"
+      }
+    ],
+    "protrusions": [],
+    "reviewArrangement": null,
+    "scrollWidth": 360,
+    "shortTargets": [],
+    "width": 360
+  },
+  {
+    "page": "schedule",
+    "requestedWidth": 768,
+    "scope": "localhost, JavaScript disabled",
+    "bodyFont": "16px",
+    "colors": [
+      {
+        "bg": "rgb(255, 242, 220)",
+        "fg": "rgb(128, 80, 24)",
+        "text": "Draft · needs attention",
+        "ratio": 6.17
+      },
+      {
+        "bg": "rgb(245, 247, 244)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Make room for every conversation. Inspect the",
+        "ratio": 5.94
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Back to Applications",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(19, 99, 79)",
+        "fg": "rgb(255, 255, 255)",
+        "text": "Generate Draft Schedule",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(237, 242, 238)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Unconfirmed",
+        "ratio": 5.65
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Eligible baseline: A01–A04 only. A05 Pending ",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(251, 236, 238)",
+        "fg": "rgb(156, 48, 54)",
+        "text": "Conflict",
+        "ratio": 6.34
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Shared applicant S01 overlaps A01/A02 at 09:0",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(251, 236, 238)",
+        "fg": "rgb(156, 48, 54)",
+        "text": "Conflict",
+        "ratio": 6.34
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Shared applicant S01 overlaps A01/A02 at 09:0",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(229, 243, 236)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Proposed",
+        "ratio": 6.28
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Qualified interviewer; applicant, interviewer",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 242, 220)",
+        "fg": "rgb(128, 80, 24)",
+        "text": "Unassigned",
+        "ratio": 6.17
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "S03 is available 10:00–10:40, outside the dra",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 242, 220)",
+        "fg": "rgb(128, 80, 24)",
+        "text": "Resolve before confirmationA01/A02: the same ",
+        "ratio": 6.17
+      },
+      {
+        "bg": "rgb(232, 237, 232)",
+        "fg": "rgb(88, 102, 94)",
+        "text": "Approve and Confirm — blocked",
+        "ratio": 5.09
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Open A02 assignment",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(19, 99, 79)",
+        "fg": "rgb(255, 255, 255)",
+        "text": "Save Changes — A02",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(19, 99, 79)",
+        "fg": "rgb(255, 255, 255)",
+        "text": "Save Changes — A04",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(232, 237, 232)",
+        "fg": "rgb(88, 102, 94)",
+        "text": "Confirm interviewer-check sample — blocked",
+        "ratio": 5.09
+      },
+      {
+        "bg": "rgb(232, 237, 232)",
+        "fg": "rgb(88, 102, 94)",
+        "text": "Confirm room-check sample — blocked",
+        "ratio": 5.09
+      },
+      {
+        "bg": "rgb(229, 243, 236)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Proposed",
+        "ratio": 6.28
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Qualified interviewer; applicant, interviewer",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(229, 243, 236)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Proposed",
+        "ratio": 6.28
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Qualified interviewer; applicant, interviewer",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(229, 243, 236)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Proposed",
+        "ratio": 6.28
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Qualified interviewer; applicant, interviewer",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(229, 243, 236)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Proposed",
+        "ratio": 6.28
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Qualified interviewer; applicant, interviewer",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(229, 243, 236)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "All four shortlisted IDs remain present. A01 ",
+        "ratio": 6.28
+      },
+      {
+        "bg": "rgb(19, 99, 79)",
+        "fg": "rgb(255, 255, 255)",
+        "text": "Review confirmation summary",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(19, 99, 79)",
+        "fg": "rgb(255, 255, 255)",
+        "text": "Confirm sample schedule",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(229, 243, 236)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "4 Confirmed",
+        "ratio": 6.28
+      },
+      {
+        "bg": "rgb(229, 243, 236)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Confirmed",
+        "ratio": 6.28
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Qualified interviewer; applicant, interviewer",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(229, 243, 236)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Confirmed",
+        "ratio": 6.28
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Qualified interviewer; applicant, interviewer",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(229, 243, 236)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Confirmed",
+        "ratio": 6.28
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Qualified interviewer; applicant, interviewer",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(229, 243, 236)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Confirmed",
+        "ratio": 6.28
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Qualified interviewer; applicant, interviewer",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(232, 237, 232)",
+        "fg": "rgb(88, 102, 94)",
+        "text": "Edit campaign",
+        "ratio": 5.09
+      },
+      {
+        "bg": "rgb(232, 237, 232)",
+        "fg": "rgb(88, 102, 94)",
+        "text": "Edit applications",
+        "ratio": 5.09
+      },
+      {
+        "bg": "rgb(232, 237, 232)",
+        "fg": "rgb(88, 102, 94)",
+        "text": "Edit assignments",
+        "ratio": 5.09
+      },
+      {
+        "bg": "rgb(232, 237, 232)",
+        "fg": "rgb(88, 102, 94)",
+        "text": "Regenerate schedule",
+        "ratio": 5.09
+      }
+    ],
+    "h1": 1,
+    "headings": [
+      {
+        "level": "H1",
+        "text": "Interview scheduling"
+      },
+      {
+        "level": "H2",
+        "text": "Schedule settings"
+      },
+      {
+        "level": "H2",
+        "text": "Scheduling resources"
+      },
+      {
+        "level": "H3",
+        "text": "Shortlisted applicants"
+      },
+      {
+        "level": "H3",
+        "text": "Qualified interviewers"
+      },
+      {
+        "level": "H3",
+        "text": "Existing rooms"
+      },
+      {
+        "level": "H2",
+        "text": "Four applications. Three next steps."
+      },
+      {
+        "level": "H3",
+        "text": "A01 · Nguyễn Thị Hoàng Anh Phương"
+      },
+      {
+        "level": "H3",
+        "text": "A02 · Nguyễn Thị Hoàng Anh Phương"
+      },
+      {
+        "level": "H3",
+        "text": "A03 · Trần Minh Khoa"
+      },
+      {
+        "level": "H3",
+        "text": "A04 · Lê Bảo Ngọc"
+      },
+      {
+        "level": "H3",
+        "text": "Resolve before confirmation"
+      },
+      {
+        "level": "H2",
+        "text": "Resolve the applicant conflict"
+      },
+      {
+        "level": "H2",
+        "text": "Edit A02 · Communications"
+      },
+      {
+        "level": "H2",
+        "text": "Assign A04 · Content"
+      },
+      {
+        "level": "H2",
+        "text": "Interviewer overlap · alternate check"
+      },
+      {
+        "level": "H2",
+        "text": "Room overlap · alternate check"
+      },
+      {
+        "level": "H2",
+        "text": "Corrected draft · four Proposed"
+      },
+      {
+        "level": "H3",
+        "text": "A01 · Nguyễn Thị Hoàng Anh Phương"
+      },
+      {
+        "level": "H3",
+        "text": "A02 · Nguyễn Thị Hoàng Anh Phương"
+      },
+      {
+        "level": "H3",
+        "text": "A03 · Trần Minh Khoa"
+      },
+      {
+        "level": "H3",
+        "text": "A04 · Lê Bảo Ngọc"
+      },
+      {
+        "level": "H2",
+        "text": "Review before confirming"
+      },
+      {
+        "level": "H2",
+        "text": "Confirmed · read-only example"
+      },
+      {
+        "level": "H3",
+        "text": "A01 · Nguyễn Thị Hoàng Anh Phương"
+      },
+      {
+        "level": "H3",
+        "text": "A02 · Nguyễn Thị Hoàng Anh Phương"
+      },
+      {
+        "level": "H3",
+        "text": "A03 · Trần Minh Khoa"
+      },
+      {
+        "level": "H3",
+        "text": "A04 · Lê Bảo Ngọc"
+      }
+    ],
+    "labelsMissing": [],
+    "landmarks": [
+      {
+        "count": 1,
+        "tag": "header"
+      },
+      {
+        "count": 1,
+        "tag": "nav"
+      },
+      {
+        "count": 1,
+        "tag": "main"
+      },
+      {
+        "count": 1,
+        "tag": "footer"
+      }
+    ],
+    "protrusions": [],
+    "reviewArrangement": null,
+    "scrollWidth": 768,
+    "shortTargets": [],
+    "width": 768
+  },
+  {
+    "page": "schedule",
+    "requestedWidth": 1280,
+    "scope": "localhost, JavaScript disabled",
+    "bodyFont": "16px",
+    "colors": [
+      {
+        "bg": "rgb(255, 242, 220)",
+        "fg": "rgb(128, 80, 24)",
+        "text": "Draft · needs attention",
+        "ratio": 6.17
+      },
+      {
+        "bg": "rgb(245, 247, 244)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Make room for every conversation. Inspect the",
+        "ratio": 5.94
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Back to Applications",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(19, 99, 79)",
+        "fg": "rgb(255, 255, 255)",
+        "text": "Generate Draft Schedule",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(237, 242, 238)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Unconfirmed",
+        "ratio": 5.65
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Eligible baseline: A01–A04 only. A05 Pending ",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(251, 236, 238)",
+        "fg": "rgb(156, 48, 54)",
+        "text": "Conflict",
+        "ratio": 6.34
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Shared applicant S01 overlaps A01/A02 at 09:0",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(251, 236, 238)",
+        "fg": "rgb(156, 48, 54)",
+        "text": "Conflict",
+        "ratio": 6.34
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Shared applicant S01 overlaps A01/A02 at 09:0",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(229, 243, 236)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Proposed",
+        "ratio": 6.28
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Qualified interviewer; applicant, interviewer",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 242, 220)",
+        "fg": "rgb(128, 80, 24)",
+        "text": "Unassigned",
+        "ratio": 6.17
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "S03 is available 10:00–10:40, outside the dra",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(255, 242, 220)",
+        "fg": "rgb(128, 80, 24)",
+        "text": "Resolve before confirmationA01/A02: the same ",
+        "ratio": 6.17
+      },
+      {
+        "bg": "rgb(232, 237, 232)",
+        "fg": "rgb(88, 102, 94)",
+        "text": "Approve and Confirm — blocked",
+        "ratio": 5.09
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Open A02 assignment",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(19, 99, 79)",
+        "fg": "rgb(255, 255, 255)",
+        "text": "Save Changes — A02",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(19, 99, 79)",
+        "fg": "rgb(255, 255, 255)",
+        "text": "Save Changes — A04",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(232, 237, 232)",
+        "fg": "rgb(88, 102, 94)",
+        "text": "Confirm interviewer-check sample — blocked",
+        "ratio": 5.09
+      },
+      {
+        "bg": "rgb(232, 237, 232)",
+        "fg": "rgb(88, 102, 94)",
+        "text": "Confirm room-check sample — blocked",
+        "ratio": 5.09
+      },
+      {
+        "bg": "rgb(229, 243, 236)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Proposed",
+        "ratio": 6.28
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Qualified interviewer; applicant, interviewer",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(229, 243, 236)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Proposed",
+        "ratio": 6.28
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Qualified interviewer; applicant, interviewer",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(229, 243, 236)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Proposed",
+        "ratio": 6.28
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Qualified interviewer; applicant, interviewer",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(229, 243, 236)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Proposed",
+        "ratio": 6.28
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Qualified interviewer; applicant, interviewer",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(229, 243, 236)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "All four shortlisted IDs remain present. A01 ",
+        "ratio": 6.28
+      },
+      {
+        "bg": "rgb(19, 99, 79)",
+        "fg": "rgb(255, 255, 255)",
+        "text": "Review confirmation summary",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(19, 99, 79)",
+        "fg": "rgb(255, 255, 255)",
+        "text": "Confirm sample schedule",
+        "ratio": 7.18
+      },
+      {
+        "bg": "rgb(229, 243, 236)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "4 Confirmed",
+        "ratio": 6.28
+      },
+      {
+        "bg": "rgb(229, 243, 236)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Confirmed",
+        "ratio": 6.28
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Qualified interviewer; applicant, interviewer",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(229, 243, 236)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Confirmed",
+        "ratio": 6.28
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Qualified interviewer; applicant, interviewer",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(229, 243, 236)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Confirmed",
+        "ratio": 6.28
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Qualified interviewer; applicant, interviewer",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(229, 243, 236)",
+        "fg": "rgb(19, 99, 79)",
+        "text": "Confirmed",
+        "ratio": 6.28
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(80, 99, 92)",
+        "text": "Qualified interviewer; applicant, interviewer",
+        "ratio": 6.4
+      },
+      {
+        "bg": "rgb(232, 237, 232)",
+        "fg": "rgb(88, 102, 94)",
+        "text": "Edit campaign",
+        "ratio": 5.09
+      },
+      {
+        "bg": "rgb(232, 237, 232)",
+        "fg": "rgb(88, 102, 94)",
+        "text": "Edit applications",
+        "ratio": 5.09
+      },
+      {
+        "bg": "rgb(232, 237, 232)",
+        "fg": "rgb(88, 102, 94)",
+        "text": "Edit assignments",
+        "ratio": 5.09
+      },
+      {
+        "bg": "rgb(232, 237, 232)",
+        "fg": "rgb(88, 102, 94)",
+        "text": "Regenerate schedule",
+        "ratio": 5.09
+      }
+    ],
+    "h1": 1,
+    "headings": [
+      {
+        "level": "H1",
+        "text": "Interview scheduling"
+      },
+      {
+        "level": "H2",
+        "text": "Schedule settings"
+      },
+      {
+        "level": "H2",
+        "text": "Scheduling resources"
+      },
+      {
+        "level": "H3",
+        "text": "Shortlisted applicants"
+      },
+      {
+        "level": "H3",
+        "text": "Qualified interviewers"
+      },
+      {
+        "level": "H3",
+        "text": "Existing rooms"
+      },
+      {
+        "level": "H2",
+        "text": "Four applications. Three next steps."
+      },
+      {
+        "level": "H3",
+        "text": "A01 · Nguyễn Thị Hoàng Anh Phương"
+      },
+      {
+        "level": "H3",
+        "text": "A02 · Nguyễn Thị Hoàng Anh Phương"
+      },
+      {
+        "level": "H3",
+        "text": "A03 · Trần Minh Khoa"
+      },
+      {
+        "level": "H3",
+        "text": "A04 · Lê Bảo Ngọc"
+      },
+      {
+        "level": "H3",
+        "text": "Resolve before confirmation"
+      },
+      {
+        "level": "H2",
+        "text": "Resolve the applicant conflict"
+      },
+      {
+        "level": "H2",
+        "text": "Edit A02 · Communications"
+      },
+      {
+        "level": "H2",
+        "text": "Assign A04 · Content"
+      },
+      {
+        "level": "H2",
+        "text": "Interviewer overlap · alternate check"
+      },
+      {
+        "level": "H2",
+        "text": "Room overlap · alternate check"
+      },
+      {
+        "level": "H2",
+        "text": "Corrected draft · four Proposed"
+      },
+      {
+        "level": "H3",
+        "text": "A01 · Nguyễn Thị Hoàng Anh Phương"
+      },
+      {
+        "level": "H3",
+        "text": "A02 · Nguyễn Thị Hoàng Anh Phương"
+      },
+      {
+        "level": "H3",
+        "text": "A03 · Trần Minh Khoa"
+      },
+      {
+        "level": "H3",
+        "text": "A04 · Lê Bảo Ngọc"
+      },
+      {
+        "level": "H2",
+        "text": "Review before confirming"
+      },
+      {
+        "level": "H2",
+        "text": "Confirmed · read-only example"
+      },
+      {
+        "level": "H3",
+        "text": "A01 · Nguyễn Thị Hoàng Anh Phương"
+      },
+      {
+        "level": "H3",
+        "text": "A02 · Nguyễn Thị Hoàng Anh Phương"
+      },
+      {
+        "level": "H3",
+        "text": "A03 · Trần Minh Khoa"
+      },
+      {
+        "level": "H3",
+        "text": "A04 · Lê Bảo Ngọc"
+      }
+    ],
+    "labelsMissing": [],
+    "landmarks": [
+      {
+        "count": 1,
+        "tag": "header"
+      },
+      {
+        "count": 1,
+        "tag": "nav"
+      },
+      {
+        "count": 1,
+        "tag": "main"
+      },
+      {
+        "count": 1,
+        "tag": "footer"
+      }
+    ],
+    "protrusions": [],
+    "reviewArrangement": null,
+    "scrollWidth": 1280,
+    "shortTargets": [],
+    "width": 1280
+  }
+]

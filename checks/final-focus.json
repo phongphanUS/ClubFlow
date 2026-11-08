@@ -1,0 +1,191 @@
+[
+  {
+    "page": "index",
+    "tab": 1,
+    "name": "Skip to main content",
+    "outline": "solid",
+    "rect": {
+      "bottom": 56,
+      "height": 48,
+      "left": 8,
+      "right": 186.625,
+      "top": 8,
+      "width": 178.625,
+      "x": 8,
+      "y": 8
+    },
+    "tag": "A",
+    "viewport": {
+      "height": 900,
+      "width": 360
+    }
+  },
+  {
+    "page": "index",
+    "tab": 2,
+    "name": "ClubFlow campaign setup",
+    "outline": "solid",
+    "rect": {
+      "bottom": 60,
+      "height": 44,
+      "left": 16,
+      "right": 164.3125,
+      "top": 16,
+      "width": 148.3125,
+      "x": 16,
+      "y": 16
+    },
+    "tag": "A",
+    "viewport": {
+      "height": 900,
+      "width": 360
+    }
+  },
+  {
+    "page": "index",
+    "tab": 3,
+    "name": "1Campaign setup",
+    "outline": "solid",
+    "rect": {
+      "bottom": 188,
+      "height": 48,
+      "left": 16,
+      "right": 191.15625,
+      "top": 140,
+      "width": 175.15625,
+      "x": 16,
+      "y": 140
+    },
+    "tag": "A",
+    "viewport": {
+      "height": 900,
+      "width": 360
+    }
+  },
+  {
+    "page": "review",
+    "tab": 1,
+    "name": "Skip to main content",
+    "outline": "solid",
+    "rect": {
+      "bottom": 56,
+      "height": 48,
+      "left": 8,
+      "right": 186.625,
+      "top": 8,
+      "width": 178.625,
+      "x": 8,
+      "y": 8
+    },
+    "tag": "A",
+    "viewport": {
+      "height": 900,
+      "width": 360
+    }
+  },
+  {
+    "page": "review",
+    "tab": 2,
+    "name": "ClubFlow campaign setup",
+    "outline": "solid",
+    "rect": {
+      "bottom": 60,
+      "height": 44,
+      "left": 16,
+      "right": 164.3125,
+      "top": 16,
+      "width": 148.3125,
+      "x": 16,
+      "y": 16
+    },
+    "tag": "A",
+    "viewport": {
+      "height": 900,
+      "width": 360
+    }
+  },
+  {
+    "page": "review",
+    "tab": 3,
+    "name": "1Campaign setup",
+    "outline": "solid",
+    "rect": {
+      "bottom": 188,
+      "height": 48,
+      "left": 16,
+      "right": 191.15625,
+      "top": 140,
+      "width": 175.15625,
+      "x": 16,
+      "y": 140
+    },
+    "tag": "A",
+    "viewport": {
+      "height": 900,
+      "width": 360
+    }
+  },
+  {
+    "page": "schedule",
+    "tab": 1,
+    "name": "Skip to main content",
+    "outline": "solid",
+    "rect": {
+      "bottom": 56,
+      "height": 48,
+      "left": 8,
+      "right": 186.625,
+      "top": 8,
+      "width": 178.625,
+      "x": 8,
+      "y": 8
+    },
+    "tag": "A",
+    "viewport": {
+      "height": 900,
+      "width": 360
+    }
+  },
+  {
+    "page": "schedule",
+    "tab": 2,
+    "name": "ClubFlow campaign setup",
+    "outline": "solid",
+    "rect": {
+      "bottom": 60,
+      "height": 44,
+      "left": 16,
+      "right": 164.3125,
+      "top": 16,
+      "width": 148.3125,
+      "x": 16,
+      "y": 16
+    },
+    "tag": "A",
+    "viewport": {
+      "height": 900,
+      "width": 360
+    }
+  },
+  {
+    "page": "schedule",
+    "tab": 3,
+    "name": "1Campaign setup",
+    "outline": "solid",
+    "rect": {
+      "bottom": 188,
+      "height": 48,
+      "left": 16,
+      "right": 191.15625,
+      "top": 140,
+      "width": 175.15625,
+      "x": 16,
+      "y": 140
+    },
+    "tag": "A",
+    "viewport": {
+      "height": 900,
+      "width": 360
+    }
+  }
+]
