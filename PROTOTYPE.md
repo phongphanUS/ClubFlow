@@ -4,9 +4,14 @@ Status: all three screens are implemented. All three delivered pages have passed
 
 ## 1. Team
 
-Pending input: the full name and student ID of every team member. Do not infer a member's identity or roster from the configured Git alias/email. The team remains responsible for checking these details before submission.
+| Full name | Student ID |
+| --- | --- |
+| Phan Tuấn Phong | 24127099 |
+| Nguyễn Kim Thiên Phước | 24127510 |
 
-The course self-assessment template has not been supplied. Final self-assessment and ZIP naming also require the team's reviewed score. No score or archive filename has been invented.
+Roster supplied by the user on 8 November 2026. IDs are listed in ascending order. Git authorship remains the configured contributor; no participation is inferred or fabricated.
+
+Course templates supplied: SELF_ASSESSMENT_REPORT template (1).pdf and AILOG-Template.txt. The report and log have been reconciled with their required fields. Final ZIP naming still requires the team-reviewed total; 91/100 is currently a proposal only.
 
 ## 2. How to open it
 
@@ -92,8 +97,12 @@ Foundation color calculation: 19 opaque text/button token pairs passed 4.5:1, wi
 - Final localhost integrated nine-case matrix, keyboard flow, feature/data reconciliation and evidence correspondence passed; see [final results](checks/final-checks.md). Outstanding: direct-file opening and its required nine-case pass. Task 2.3 remains open specifically for the unverified direct-file condition.
 - Source-PDF renders `checks/brief-page-*.png` are reference material, not screenshots of the prototype or validator evidence.
 - Preserve the initial rules commit; make real descriptive page commits and a responsive-pass commit as those stages finish. The rubric does not require a commit from every member.
-- Final English SELF_ASSESSMENT_REPORT.md and the repository ZIP (including hidden .git, excluding node_modules) are future stage-6 outputs. Classroom submission is left to the user.
+- [English self-assessment draft](SELF_ASSESSMENT_REPORT.md) now proposes 91/100 for team review, with evidence and explicit unfinished work. It is not a final reviewed score. The repository ZIP (including hidden .git, excluding node_modules) remains pending actual roster and reviewed total. Classroom submission is left to the user.
 
 Scheduling evidence: [22-case test design](checks/schedule-test-plan.md), [execution results](checks/schedule-checks.md), [raw actions](checks/schedule-actions.json) and [actual W3C file-upload result](checks/validator-schedule.txt). Draft contains four Shortlisted applications with 1 Proposed, 2 Conflict and 1 Unassigned. Corrected/ready examples complete A05 review as Rejected, extend the window to 10:40, move A02 and assign A04; Confirmed shows the same four assignments with editing/regeneration disabled. Separate interviewer and room checks do not change baseline counts.
 
 Final audit: all nine localhost combinations passed with JavaScript disabled; nine screenshots were refreshed for the current unchanged sources. All existing W3C uploads match the current HTML hashes. See [evidence manifest](checks/final-evidence-manifest.json), [feature/control audit](checks/final-feature-audit.md) and [outstanding direct-file checklist](checks/direct-file-checklist.md). Direct-file tasks 2.3 and 5.1 remain unchecked. Earlier screenshot dimensions in page-stage reports describe the historical captures; the final manifest identifies the current files.
+
+Assessment/package preparation: [self-assessment draft](SELF_ASSESSMENT_REPORT.md). The required seven rows sum to 91/100 as a proposal only. The roster and both course templates have been supplied. Manual direct-file observations and score review remain outstanding. No final ZIP or Classroom submission has been produced.
+
+Repository readiness: [stage-6 audit](checks/submission-audit.md) verifies required documents/evidence, roster/template fields and authentic Git history. [Package inventory](checks/submission-inventory.json) is a preparation snapshot including hidden .git, not a final ZIP or extraction result. The conditional name is 24127099-24127510_91.zip only if the team approves 91.

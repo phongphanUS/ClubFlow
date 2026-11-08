@@ -1,61 +1,70 @@
 # ClubFlow PA2 - AI work log
 
-Date: 8 November 2026 (Asia/Saigon). Tool: Codex desktop assistant, using local file/terminal tools and OpenSpec CLI. The student has not independently verified the pages in the browser; no HTML pages exist at the start of foundation.
+Date: 8 November 2026 (Asia/Saigon). Tool: Codex desktop assistant, using local file/terminal tools and OpenSpec CLI. Historical foundation note: no HTML pages existed when this log was initialized. Later page/check entries record the subsequent implementation. No independent student browser checks have been supplied.
 
-This log is initialized during foundation before stylesheet/page authoring. Earlier planning entries below are reconstructed from the actual conversation and files, not contemporaneous page-test records. User wording is preserved in brief.md; English request descriptions here are assistant summaries. Later work must be appended when it happens.
+This log is initialized during foundation before stylesheet/page authoring. Earlier planning entries below are reconstructed from the actual conversation and files, not contemporaneous page-test records. User wording is preserved in brief.md; English request descriptions here are assistant summaries. Later work is appended when it happens.
 
-## 1. Check OpenSpec availability
+Template reconciliation on 8 November 2026: the user supplied AILOG-Template.txt during stage 6. Existing task entries were formatted with its dated heading and Tool / Asked for / Kept / Changed / Rejected fields, while retaining original history and extra Checks/limitations. Kept records what the assistant retained during that task, not an invented student acceptance. Earlier planning reconstruction remains disclosed above; the formatting update does not make it contemporaneous.
+
+## 2026-11-08 - 1. Check OpenSpec availability
 
 - Tool: Codex; local terminal, `openspec --version`, command lookup and folder inspection.
-- Request: The user asked whether OpenSpec was already installed.
+- Asked for: The user asked whether OpenSpec was already installed.
+- Kept: CLI/version observations; no application code was adopted.
 - Changed: No files changed for the availability check. The CLI reported version 1.15.0. At the initial check the workspace had no OpenSpec root; a later inspection found the project had been initialized.
 - Rejected: None. Do not attribute the intervening OpenSpec initialization to the assistant; that action is not recorded in this conversation.
 - Checks: Local CLI version and filesystem presence only. These were not web, W3C or browser checks.
 
-## 2. Read the assignment and begin setup prematurely
+## 2026-11-08 - 2. Read the assignment and begin setup prematurely
 
 - Tool: Codex; local PDF text extraction/reference rendering, file editing and Git.
-- Request: The user supplied the Classroom screenshot and said the rubric/brief were in the folder.
+- Asked for: The user supplied the Classroom screenshot and said the rubric/brief were in the folder.
+- Kept: The source references and authentic initial commit, retained as history after the stop correction.
 - Changed: Read the two PDFs; created preliminary AGENTS.md, brief.md and .gitignore; initialized Git and created commit `c3acdf1` (Record ClubFlow constraints and original assignment request). Created three source-PDF reference renders in checks/. No interface page or stylesheet was written.
 - Rejected: The assistant treated the request as authorization to start immediately and made implementation choices too early. The user said, "Oi dừng lại, bạn thực sự xây dựng luôn hả?" and then requested step-by-step work through OpenSpec. The assistant stopped. The initial history is preserved, not rewritten to conceal this correction.
 - Checks: Extracted assignment text and inspected the local files/Git output. This was a process correction caught by the user, not a viewport, HTML or accessibility failure.
 
-## 3. Explore requirements and choose a direction
+## 2026-11-08 - 3. Explore requirements and choose a direction
 
 - Tool: Codex; local rubric/brief reads and read-only OpenSpec inspection.
-- Request: Explore the teacher's requirements, explain the next step and discuss implementation choices.
+- Asked for: Explore the teacher's requirements, explain the next step and discuss implementation choices.
+- Kept: The user-selected HTML/CSS direction and the three-screen assignment scope.
 - Changed: Analyzed the three-screen scope, seven rubric criteria, Fix these list and submission evidence in conversation. Confirmed OpenSpec had no active changes or main specs. The user selected HTML/CSS.
 - Rejected: Automatic implementation and treating assistant-authored stack/layout suggestions as initial user instructions. No files were written in this exploration step.
 - Checks: Cross-read the local rubric and brief; inspected `openspec list --json` and `openspec list --specs --json`. No page existed to measure.
 
-## 4. Create the OpenSpec proposal
+## 2026-11-08 - 4. Create the OpenSpec proposal
 
 - Tool: Codex; OpenSpec scaffold/instructions, local Markdown authoring and strict validation.
-- Request: "Propose a change to do PA2, clubflow prototype".
+- Asked for: "Propose a change to do PA2, clubflow prototype".
+- Kept: The five-capability OpenSpec structure and documented static example boundary.
 - Changed: Created change clubflow-pa2-prototype with proposal, five capability specs, design and tasks. Chose static local HTML/plain CSS and recorded realistic shared fixtures and delivery checks. At first, 28 implementation tasks were pending.
 - Rejected: Starting apply in the proposal turn, production persistence/backend scope, fabricated checks or team identities. These were scope boundaries; no browser defect was invented.
 - Checks: `openspec validate clubflow-pa2-prototype --strict` passed. Checked artifact inventory, pending task boxes and the absence of root HTML/CSS files. This is planning validation, not W3C validation.
 
-## 5. Summarize and audit the plan
+## 2026-11-08 - 5. Summarize and audit the plan
 
 - Tool: Codex; local planning artifact and rubric/brief reads, read-only repository inspection.
-- Request: Summarize each document, then check whether coverage is sufficient under the rubric.
+- Asked for: Summarize each document, then check whether coverage is sufficient under the rubric.
+- Kept: The rubric and Fix these traceability, while identifying missing planning detail.
 - Changed: Explained the documents and audited all seven criteria/eight Fix these items. Identified a vague enabled-control contract, missing explicit interviewer/room conflict scenarios, and outstanding prompt/rules/AI-log synchronization.
 - Rejected: Treating OpenSpec strict success as proof of rubric marks, treating controls with no observable result as sufficient, and retroactively rewriting an AI-authored recommendation as a user prompt.
 - Checks: Compared actual artifact text with the PDFs and inspected current documents and Git history. No interface/browser/W3C results were available or claimed.
 
-## 6. Apply the approved planning revision
+## 2026-11-08 - 6. Apply the approved planning revision
 
 - Tool: Codex; OpenSpec update workflow, local artifact edits and strict validation.
-- Request: "Theo đề xuất"; the user also asked whether Git and commit history were required.
+- Asked for: "Theo đề xuất"; the user also asked whether Git and commit history were required.
+- Kept: The existing page scope and fixture IDs while making native controls and conflict checks concrete.
 - Changed: Added a per-control activation/target/result/check matrix; explicit interviewer and room overlap examples; a pre-interface documentation checkpoint; and corresponding spec/task updates. The revised list has 30 pending implementation tasks. Confirmed that the rubric's history requirement does not demand a commit from every member.
 - Rejected: Silent addition of scripts, fake persisted results, changing the baseline totals to accommodate alternate examples, or counting the planning revision as completed implementation.
 - Checks: Strict OpenSpec validation passed; checked five specs, unique task IDs, all task boxes pending and no authored HTML/CSS. The root rules/brief/log updates were deliberately left to foundation.
 
-## 7. Foundation - prepared for stage review
+## 2026-11-08 - 7. Foundation - prepared for stage review
 
 - Tool: Codex; OpenSpec apply instructions and local file editing.
-- Request: "apply clubflow prototype change". The user had previously requested a review after each numbered stage.
+- Asked for: "apply clubflow prototype change". The user had previously requested a review after each numbered stage.
+- Kept: The agreed staged workflow, shared spacing/palette and plain CSS foundation.
 - Changed: Started stage 1 only. Updated AGENTS.md to the reviewed no-JavaScript interaction contract, semantic/responsive constraints, fixture invariants, evidence standards and staged process; appended the actual subsequent prompts to brief.md; initialized this log before any stylesheet/page was authored.
 - Rejected: Running ahead into stage 2, erasing the initial process mistake, inventing student tests, or claiming the whole change is implemented.
 - Checks: Read all apply context files. Verified the task source and current rules against the accepted plan. Task 1.1 was marked complete and the CLI reported 1/30 complete. Documentation-checkpoint, CSS and prototype-guide checks are pending at this entry's creation; append their actual outcomes after they run.
@@ -84,10 +93,11 @@ This log is initialized during foundation before stylesheet/page authoring. Earl
 - The foundation and accepted planning artifacts are being recorded in a descriptive local Git commit, preserving c3acdf1 and using the existing configured identity. This does not impersonate another team member or claim a completed page/responsive pass.
 - Stop after presenting this stage for review. No HTML was authored, no browser/W3C result was claimed, no public deployment or Classroom submission was performed, and no archive was created.
 
-## 8. Continue the implementation sequence - campaign setup
+## 2026-11-08 - 8. Continue the implementation sequence - campaign setup
 
 - Tool: Codex; ui-ux-pro-max local references, OpenSpec apply, HTML/CSS authoring, native browser automation/DevTools accessibility, full-page capture and actual W3C file upload.
-- Request: The user asked where colors were recorded, explicitly supplied ui-ux-pro-max, said "Oke làm tiếp đi", then clarified "ủa ý tôi làm theo các bước tiếp đi".
+- Asked for: The user asked where colors were recorded, explicitly supplied ui-ux-pro-max, said "Oke làm tiếp đi", then clarified "ủa ý tôi làm theo các bước tiếp đi".
+- Kept: The shared Executive shell, labelled campaign form and baseline recruitment data.
 - Changed: Implemented index.html for Mosaic Creative Club, using the existing teal palette and shared stylesheet. Added 21 labelled fields, three positions/14 places/two departments, the common timeline, a long wrapping position title, preview/draft/error sections and native form controls. Added campaign styles and corrected the brand mark's line-height after visual review. Saved three full-page no-JavaScript captures, actual browser observations and the W3C response; updated the guide and control checklist.
 - Rejected: The assistant initially interpreted continuation as a separate design-system exercise; the user corrected it before any redesign file or palette edit occurred. Generic funnel/remote-font suggestions were not adopted for this Executive/offline prototype. No backend/persistence, scripts, extra pages or fake completed navigation were introduced.
 - Checks: Local preview returned HTTP 200. With scripts disabled, exact CSS viewport widths were 360/768/1280 and scrollWidth matched each; no protruding elements or standalone targets below 44px were found. All 21 fields had associated labels; one h1 and header/nav/main/footer were present. Inspected the browser accessibility tree and keyboard skip link. Preview, required-field Publish blocking, draft validation bypass and date-error navigation worked. Seven computed color pairs passed 4.5:1. Actual W3C file-upload validation identified index.html and reported no errors or warnings. See checks/index-checks.md, index-browser.json, validator-index.txt and screenshots/index-*.png.
@@ -107,10 +117,11 @@ Campaign handoff: commit `ac92991` records the campaign page, shared-style addit
 
 At that handoff review and scheduling were still pending. Later work is recorded below; the stage-2 verification limit was not erased.
 
-## 9. Application Review - test design and implementation
+## 2026-11-08 - 9. Application Review - test design and implementation
 
 - Tool: Codex; OpenSpec apply, ui-ux-pro-max guidance, local static HTML/CSS/CSV authoring, native browser accessibility actions and DevTools measurements, actual CSV download and W3C file upload.
-- Request: "Chặng tiếp"; during the stage the user asked "ủa có thiết kế test chưa nhỉ". Earlier questions about margins/responsive testing were explanatory; the user accepted retaining the current design.
+- Asked for: "Chặng tiếp"; during the stage the user asked "ủa có thiết kế test chưa nhỉ". Earlier questions about margins/responsive testing were explanatory; the user accepted retaining the current design.
+- Kept: The established visual system, six independent application records and local native controls.
 - Changed: Wrote checks/review-test-plan.md with 22 initial NOT RUN cases before authoring review.html. Added six fictional applications/five students, counts 4/1/1, correct review identity/date, labelled sample controls, six in-flow detail/CV panels, distinct internal notes, 12 per-application outcome destinations and the matching local CSV. Reused the existing palette/shell. A05 opens by default; native fragment navigation reveals other application disclosures. Added review-specific CSS without changing the campaign layout.
 - Rejected: Script-based filtering, persistence, shared decisions for a student's two applications, overlay drawers, fake verification claims and a dummy scheduling page. A generic UI/UX search result suggested overflow hiding; that snippet was rejected in favor of flexible wrapping cards under the project rules.
 - Checks: Six detail/CV cases and 12 native decision actions passed with scripts disabled; every outcome preserved all six baseline ID/status pairs. Pending filter selection survived detail/back navigation. Sample filter returned only A01/A02, sample sorting showed A06 through A01 in actual timestamp order, and group links reached A01/A04. An actual native CSV download exactly matched the asset and the source records. Exact 360/768/1280 CSS widths had equal scrollWidth, no protruding elements/undersized visible targets, 16px body and labelled controls. Layout stacked at 360/768 and was side by side at 1280 with A05 open. Keyboard skip and CV toggles worked; eight computed color pairs passed 4.5:1. Actual W3C file upload identified review.html, vnu 26.11.5, and reported no errors or warnings. Saved three full-page PNGs and raw action/browser/navigation evidence.
@@ -132,10 +143,11 @@ Campaign and review are implemented and checked on localhost. Scheduling, direct
 
 Commit `90fc254` records the review page, test design, native interaction evidence, responsive captures, actual W3C result and documentation. After that commit, RV22 passed and task 3.4 was marked complete. Stage 3 now has all four tasks complete; the OpenSpec apply CLI confirmed overall progress of 12/30 (18 remaining), with all four stage-3 tasks true and task 2.3 false. RV14 waits for stage 4, and task 2.3 remains unchecked. No scheduling page was authored. Stop at this handoff for the user to review.
 
-## 10. Interview Scheduling - stage 4
+## 2026-11-08 - 10. Interview Scheduling - stage 4
 
 - Tool: Codex, OpenSpec apply, static HTML/CSV authoring, native browser accessibility actions, DevTools viewport/captures and actual W3C file upload. Existing UI/UX rules were retained: wrapping cards, no overlay or hidden overflow, established shared palette and 44px controls.
-- Request: "Làm tiếp đi" after the stage-3 test-design handoff.
+- Asked for: "Làm tiếp đi" after the stage-3 test-design handoff.
+- Kept: The shared styles and shortlist-only draft/corrected/confirmed fixture design.
 - Changed: Wrote the 22-case schedule test design before schedule.html. Added uniform duration settings, resources, four shortlisted draft rows, genuine applicant conflict, reasoned Unassigned row, separate interviewer/room check examples, labelled edit/assign forms, corrected four-row draft, ready summary and read-only Confirmed example. Added the matching fixed draft CSV. No stylesheet change or dependency was necessary. Updated guide, prompt history and actual evidence.
 - Rejected: Arbitrary-input scheduling/persistence, silent completion of A05 review, dropping A04, treating adjacent slots as conflicts, sharing student/interviewer roles, and enabling baseline approval. No scheduling example changes baseline review counts.
 - Checks: Native Generate/Edit/Resolve/Assign/two Save/summary/Confirm actions reached exact destinations with JavaScript disabled. Both alternate conflict checks expanded and repair links worked; disabled approval/edit controls exposed natively. Actual CSV download matched the asset. Three-screen forward/back links worked on localhost. Exact 360/768/1280 widths equalled scroll widths, no protrusion/short target, body 16px. Keyboard skip link had solid focus and Enter reached main. Nine computed colors passed 4.5:1. Source interval audit confirmed all three genuine conflicts and no conflict in the corrected assignments. Genuine W3C upload named schedule.html, vnu 26.11.4, with no errors or warnings. Three full-page script-disabled captures saved; desktop overview inspected. See checks/schedule-checks.md for case-by-case evidence.
@@ -148,10 +160,11 @@ Stage-4 commit: `587a544` records the page and evidence. The OpenSpec CLI indivi
 
 OpenSpec handoff confirmation: 19/30 tasks complete, 11 remaining. Task 4.7 is true; direct-file task 2.3 and integrated task 5.1 remain false. Stage 5 has not started.
 
-## 11. Integrated responsive/accessibility audit - stage 5
+## 2026-11-08 - 11. Integrated responsive/accessibility audit - stage 5
 
 - Tool: Codex, OpenSpec apply, native browser keyboard/accessibility, DevTools measurements/captures, local source/data/evidence audit and existing UI/UX focus guidance.
-- Request: "Tiếp đi" after stage 4.
+- Asked for: "Tiếp đi" after stage 4.
+- Kept: The unchanged passing HTML/CSS, genuine existing validator responses and actual browser observations.
 - Changed: Refreshed all nine final script-disabled screenshots; recorded final viewport/labels/landmarks/headings/colors, three phone Tab samples per page and integrated Enter/Space paths. Added evidence hashes, feature/control/Fix these reconciliation and an explicitly unrun manual direct-file checklist. Corrected stale shared-checklist text that still described scheduling as NOT RUN. No HTML/CSS or runtime dependency changed.
 - Rejected: Treating localhost as direct-file proof, retrying the blocked file:// URL through another surface, claiming fresh W3C uploads when existing unchanged-source results suffice, inventing an interface defect or calling assistant checks student acceptance. No arbitrary-input processing was added.
 - Checks: Nine exact clientWidth/scrollWidth matches, no protruding elements/short visible targets/missing labels, 16px body, one h1 and correct landmarks/heading order. All sampled computed colors passed 4.5:1 (minimum 5.09:1). At phone width the first three Tab stops per page had solid visible outlines and unobscured rectangles. Enter traversed preview/review/details/scheduling/generation/edit/save/summary/confirm/return; Space opened/closed A01 CV. All 22 control rows were reconciled to their actual current-source evidence; all eight Fix these checks and shortlist/export/resource invariants passed. Three genuine existing W3C responses match current HTML identities and report no errors/warnings. Initial/per-page Git history remains preserved. See checks/final-checks.md and final-evidence-manifest.json.
@@ -161,3 +174,21 @@ OpenSpec handoff confirmation: 19/30 tasks complete, 11 remaining. Task 4.7 is t
 Verification-helper correction: a documentation coverage assertion initially expected 20 three-screen requirements; reading the source specs showed the actual count is 19 (5 campaign, 5 review, 9 scheduling). Verified every actual requirement name in the audit table and corrected the assertion. No application scope or requirement was dropped.
 
 Stage-5 scoped handoff: audit commit `3cb9774` exists. CLI individually confirmed tasks 5.2/5.3/5.4 at 20/30, 21/30 and 22/30; after the descriptive audit commit, 5.5 was confirmed at 23/30. Direct-file tasks 2.3/5.1 remain false, and stage 6 remains unstarted. The stage is partially verified because the direct-file condition is unresolved.
+
+## 2026-11-08 - 12. Assessment and package preparation
+
+- Tool: Codex; rubric/template PDF text extraction, local Markdown editing and repository/history/evidence checks.
+- Asked for: "Tiếp tục đi"; the user then supplied both actual team names/IDs and added the self-assessment and AI-log templates.
+- Kept: The verified unchanged prototype/evidence, authentic Git history, seven PA2 criteria and explicit direct-file limitation. Used the user-supplied roster, not inferred identities.
+- Changed: Created the English seven-row self-assessment draft proposing 91/100 with per-criterion evidence and unfinished work. Added the two submitter lines and What I would do differently section from the supplied course template. Added actual names/IDs to PROTOTYPE.md. Reconciled existing AI-log entries with dated Tool/Asked for/Kept/Changed/Rejected fields while preserving history. Appended the actual continuation/roster replies to brief.md.
+- Rejected: Copying the template's IA#1 example weights or example score of 78; interpreting roster/template supply as approval of the proposed score; fabricating member commits, student tests, resolved direct-file checks or a final submission.
+- Checks: Re-read the actual rubric and both new templates; verified the seven maxima and arithmetic, roster spelling/ascending IDs, existing per-page/responsive commits and current source/evidence identities. The system Python lacked pypdf, so the bundled document runtime was used for read-only extraction; no runtime dependency was added to the prototype. Repository/package-readiness results follow below after the audit runs.
+- Pending: Team review of proposed score, actual direct-file observations, final archive/entry/extraction verification and external submission. A score proposal is not a team-approved mark.
+
+### Stage-6 repository audit outcome
+
+- Checks: Seven score rows total 91 within maxima; all evidence links resolve; both names/IDs match the user reply; all twelve dated log entries have the five course-template fields. The source/screenshot hashes and three validator responses match the final evidence manifest. Initial rules/per-page/responsive commits contain their named files; local .git exists and git fsck passed. See checks/submission-audit.md and submission-inventory.json. This is structural/readiness evidence, not a ZIP result.
+- Changed/corrected: The template-heading assertion caught the draft heading "What we did not manage / limitations" rather than the supplied template's "What I did not manage". Renamed it to the template field and reran the audit successfully. No application code changed.
+- Pending: Proposed 91/100 still needs team review; no final ZIP created. Direct-file checks remain unverified. Candidate inventory counts describe the pre-assessment-commit snapshot and will be refreshed for actual packaging.
+
+Stage-6 tracking: the OpenSpec CLI confirmed task 6.1 at 24/30 and task 6.3 at 25/30. Task 6.2 remains open for team score review; 6.4/6.5 remain open for the actual archive and handoff. Tasks 2.3/5.1 remain open for direct-file checking.

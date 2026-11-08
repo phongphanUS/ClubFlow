@@ -1,0 +1,1476 @@
+{
+  "status": "readiness inventory only; no ZIP created",
+  "root": "D:\\PA2",
+  "proposedArchiveName": "24127099-24127510_91.zip",
+  "archiveNameFinal": false,
+  "teamReviewedTotal": null,
+  "team": [
+    {
+      "name": "Phan Tuấn Phong",
+      "studentId": "24127099"
+    },
+    {
+      "name": "Nguyễn Kim Thiên Phước",
+      "studentId": "24127510"
+    }
+  ],
+  "proposedScore": 91,
+  "gitHeadAtAudit": "f770cd833bfc46dd686574d592e05e39ed07991d",
+  "rootRulesAndPageHistoryVerified": [
+    [
+      "c3acdf1",
+      "AGENTS.md"
+    ],
+    [
+      "ac92991",
+      "index.html"
+    ],
+    [
+      "90fc254",
+      "review.html"
+    ],
+    [
+      "587a544",
+      "schedule.html"
+    ],
+    [
+      "3cb9774",
+      "checks/final-checks.md"
+    ]
+  ],
+  "excludedDirectories": [
+    ".venv",
+    "__pycache__",
+    "node_modules",
+    "submission",
+    "tmp"
+  ],
+  "excludedFiles": [
+    "*.zip"
+  ],
+  "fileCount": 283,
+  "gitMetadataCount": 198,
+  "items": [
+    {
+      "file": ".gitignore",
+      "bytes": 57,
+      "gitMetadata": false
+    },
+    {
+      "file": "AGENTS.md",
+      "bytes": 8281,
+      "gitMetadata": false
+    },
+    {
+      "file": "AI-LOG.md",
+      "bytes": 29650,
+      "gitMetadata": false
+    },
+    {
+      "file": "AILOG-Template.txt",
+      "bytes": 2257,
+      "gitMetadata": false
+    },
+    {
+      "file": "Claude_slide.txt",
+      "bytes": 53,
+      "gitMetadata": false
+    },
+    {
+      "file": "ClubFlow-final-project-brief.pdf",
+      "bytes": 750078,
+      "gitMetadata": false
+    },
+    {
+      "file": "PA2-rubric-responsive-prototype.pdf",
+      "bytes": 127111,
+      "gitMetadata": false
+    },
+    {
+      "file": "PROTOTYPE.md",
+      "bytes": 14318,
+      "gitMetadata": false
+    },
+    {
+      "file": "SELF_ASSESSMENT_REPORT template (1).pdf",
+      "bytes": 86794,
+      "gitMetadata": false
+    },
+    {
+      "file": "SELF_ASSESSMENT_REPORT.md",
+      "bytes": 7237,
+      "gitMetadata": false
+    },
+    {
+      "file": "brief.md",
+      "bytes": 12512,
+      "gitMetadata": false
+    },
+    {
+      "file": "index.html",
+      "bytes": 18013,
+      "gitMetadata": false
+    },
+    {
+      "file": "review.html",
+      "bytes": 38496,
+      "gitMetadata": false
+    },
+    {
+      "file": "schedule.html",
+      "bytes": 19617,
+      "gitMetadata": false
+    },
+    {
+      "file": "styles.css",
+      "bytes": 15440,
+      "gitMetadata": false
+    },
+    {
+      "file": ".agents/skills/.openspec-target",
+      "bytes": 6,
+      "gitMetadata": false
+    },
+    {
+      "file": ".agents/skills/openspec-apply-change/SKILL.md",
+      "bytes": 11579,
+      "gitMetadata": false
+    },
+    {
+      "file": ".agents/skills/openspec-archive-change/SKILL.md",
+      "bytes": 16645,
+      "gitMetadata": false
+    },
+    {
+      "file": ".agents/skills/openspec-explore/SKILL.md",
+      "bytes": 23819,
+      "gitMetadata": false
+    },
+    {
+      "file": ".agents/skills/openspec-propose/SKILL.md",
+      "bytes": 16749,
+      "gitMetadata": false
+    },
+    {
+      "file": ".agents/skills/openspec-sync-specs/SKILL.md",
+      "bytes": 15826,
+      "gitMetadata": false
+    },
+    {
+      "file": ".agents/skills/openspec-update-change/SKILL.md",
+      "bytes": 11777,
+      "gitMetadata": false
+    },
+    {
+      "file": ".git/COMMIT_EDITMSG",
+      "bytes": 63,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/HEAD",
+      "bytes": 23,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/config",
+      "bytes": 130,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/description",
+      "bytes": 73,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/index",
+      "bytes": 7052,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/hooks/applypatch-msg.sample",
+      "bytes": 478,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/hooks/commit-msg.sample",
+      "bytes": 896,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/hooks/fsmonitor-watchman.sample",
+      "bytes": 4726,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/hooks/post-update.sample",
+      "bytes": 189,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/hooks/pre-applypatch.sample",
+      "bytes": 424,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/hooks/pre-commit.sample",
+      "bytes": 1649,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/hooks/pre-merge-commit.sample",
+      "bytes": 416,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/hooks/pre-push.sample",
+      "bytes": 1374,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/hooks/pre-rebase.sample",
+      "bytes": 4898,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/hooks/pre-receive.sample",
+      "bytes": 544,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/hooks/prepare-commit-msg.sample",
+      "bytes": 1492,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/hooks/push-to-checkout.sample",
+      "bytes": 2783,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/hooks/sendemail-validate.sample",
+      "bytes": 2308,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/hooks/update.sample",
+      "bytes": 3650,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/info/exclude",
+      "bytes": 240,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/logs/HEAD",
+      "bytes": 2149,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/logs/refs/heads/master",
+      "bytes": 2149,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/00/e01291ab6b2fbb6adf646e7f8fcf0861d768df",
+      "bytes": 4960,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/02/3e34d975a8f9d1a3f96804049290c7356a489a",
+      "bytes": 187,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/03/2b0466e15c06bd7d0d74a0e1e3ae6f3e644b8d",
+      "bytes": 115,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/04/4c6da972f173d6c07383ae9de4d7355a8c918b",
+      "bytes": 5299,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/06/844289d35432ec7a7fe7eed2f897e8008e2f78",
+      "bytes": 64,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/08/865a60d749d6a917fbf416e014f5b44c6cde86",
+      "bytes": 120,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/08/a332cbd5689968f3038dfd5d47b85787cad2df",
+      "bytes": 52,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/08/e384f235648bb54114bef5c1a34a891e80b778",
+      "bytes": 5705,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/0a/1e7ef8d1177dbe3f03a719d334899bdf4deb7a",
+      "bytes": 17048,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/0b/0bf1a7839ccb79f12b4fd7c59ef4b22c8a2e96",
+      "bytes": 445,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/0e/0e9e20c3383d71465bcb0478dcdf7d46ecc841",
+      "bytes": 281,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/0e/c8d2d0cc91e9e2b19749d593b13d628887e9ce",
+      "bytes": 5409,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/1a/0130bb2512fb2b5fe9c50d920bb1e9500b7d08",
+      "bytes": 195,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/1a/b7509e06a8b809d1a77bac2647a64828e4cdd6",
+      "bytes": 80883,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/1a/e9601de417b4ad247a54bb511c21aeace4e09b",
+      "bytes": 187,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/1d/188cf8a53e3bf8ca6316ce72b6edab2c8edd08",
+      "bytes": 5705,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/1d/86805a8e96f1bad12b03ed8806f8affb095444",
+      "bytes": 497933,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/1f/252e69253c2f44cc15ee412ce975b5b5652d8c",
+      "bytes": 141,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/20/21854514262c6b385c05269d9edd078dbbfeff",
+      "bytes": 89,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/20/67b173534bb7822ec5f189e5abef788f68109f",
+      "bytes": 3027,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/21/f26ef0cfb36c7a7ce90951d81c9aaebb4dfe01",
+      "bytes": 1708,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/23/171d2e301cff3c4cd4d9b0c7ff0fb000d3afc6",
+      "bytes": 4960,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/25/0b6334a2c28ebebddcb20c565b650ab422001f",
+      "bytes": 4957,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/27/59d9fc5ebbc30fe2aa48fa619d5b1e4d7e09c2",
+      "bytes": 2947,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/28/05cb671454f2a67816aaaafdb898888e7f11c6",
+      "bytes": 515,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/28/2d0b2c30e1e89590f9a06bcd050914cd47163c",
+      "bytes": 5011,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/28/9665b53cc57458adffd5e344fa2288f7dba229",
+      "bytes": 1921,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/29/1baa36053734800ff2968f6d59c09fc26cbb23",
+      "bytes": 493442,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/29/5bd9cf644d67608dfb30f2eecf5bd33a537f91",
+      "bytes": 3125,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/2a/07523e41dc676a4f1686a17cc7b4939a97a8f1",
+      "bytes": 204,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/2b/63984ba87da2bc4f5927637f3ceaec9555ee72",
+      "bytes": 64,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/30/aafbeb333dd50be5e8e7b8717c9d9ffb2c17d0",
+      "bytes": 2085,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/30/c372d0cf9a1e1cb1304934ec6ba7952822f5e1",
+      "bytes": 352,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/31/684a3ba4880061cdca65443ad2f7f20cbc2035",
+      "bytes": 11077,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/31/cc69f802db5473113f91259c36b032ef9f1d76",
+      "bytes": 6626,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/31/eeaed37a082fce4a2ddd38a71116f8c5077c89",
+      "bytes": 2966,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/33/0674dce9a28409e134209ea4371bb8fb1a0cd9",
+      "bytes": 108,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/34/10891db219a739f8a0f4082ff39ddeb2c337bb",
+      "bytes": 7811,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/34/feaf5176d5be36e61eafa526e9b910d7bc9ce5",
+      "bytes": 1190,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/36/a8bf8ca089929b9abb25cec59b65a2b482f566",
+      "bytes": 4782,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/3c/b9774c5db515c3f0738cc5e6c376ca9256fd50",
+      "bytes": 210,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/3d/6a234de56876637b7778a408625eecc3f834e5",
+      "bytes": 64,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/3f/1e97c9668d3b452dada91c93e49910a9a4b62f",
+      "bytes": 280,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/40/6be92e7a740333ddbaba0be7fc5813828623d9",
+      "bytes": 2452,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/45/c9e20d0dbe23b6fdaef11c3255258d13919944",
+      "bytes": 4959,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/47/f97e6180c6e088b9a3f6fc9c54fc0a913a941e",
+      "bytes": 5708,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/48/91662bf64411d4b788ffe1f18acabc54eb389c",
+      "bytes": 64,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/4a/955321bb690d40ce740833cd503e4aa56c530c",
+      "bytes": 3263,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/4b/3442c72b106231b1313b9ea92ba0e47fd4424e",
+      "bytes": 8424,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/4b/4ac13048b10a7eaa2f5ff8df8fce20e0e0ee16",
+      "bytes": 349,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/4c/2006641dc62864d30ab473a555c46f99c2ca30",
+      "bytes": 89,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/4c/2423fffdb6aba60b659984c4844b6b70ba2818",
+      "bytes": 4959,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/4f/0bdd50914f2a9a1b7abf449b54beeac9d111d0",
+      "bytes": 4845,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/52/40f0e90d49786882e087bb4f6a34d252b3ef60",
+      "bytes": 269,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/56/61c80685a776096451fd84495994add6963536",
+      "bytes": 89,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/57/7209082f76f06cd4e4b386e12a989780adff5e",
+      "bytes": 1752,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/57/99157b24ec59f99d8fcc11ca11d37927cedfbf",
+      "bytes": 4124,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/57/bf5336dfa271e8411505857f427eccddc39fce",
+      "bytes": 90,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/58/7a5443a161bb5eab745c5a52e606c57165eb21",
+      "bytes": 216,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/59/143037ba9b00c76953cb7fe58488c970da1ea8",
+      "bytes": 2400,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/5b/98d793de61880c901d4b0c1abfd94f31332716",
+      "bytes": 52,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/5f/c650466c3229e1e0aa93f6fff913771c3b0d3c",
+      "bytes": 954,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/64/583657a3d8d9e0583a145c15e5658877205aca",
+      "bytes": 1245,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/65/022e7f84a6096cee973dd1e20fa7b1dfdf0061",
+      "bytes": 255425,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/65/84e342c778ec74d4a34ce11dfb1c981605f83c",
+      "bytes": 252749,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/69/723e68ab602c78cf59c66551b29bf95219cc71",
+      "bytes": 68,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/6c/1561902d4193738ec60172dd53de726602d2b1",
+      "bytes": 188,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/6c/5270d5d3f693ecf02151474178ddbe29630561",
+      "bytes": 1680,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/70/50dfcad43677e2c17e040573995bacd6870ccb",
+      "bytes": 4782,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/70/97e6f771483af309aa115038727efb055dd93c",
+      "bytes": 411,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/77/052744e89284af15229f320fec4a068880822c",
+      "bytes": 3726,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/78/0d211b52352cbc185c45dffbfb15d27dac1259",
+      "bytes": 10937,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/83/14c0b2a0a06e5fe6942f54091f3dc228d18c96",
+      "bytes": 6251,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/83/3d9a1881c4cde7154ac4cf4e5cfd15a42be466",
+      "bytes": 90,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/83/7a32e69ab8afe7081d2fe88ce43e2ff83c4407",
+      "bytes": 3031,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/84/5c2fc224a7c2f7cd5c7d9c49922cc2fdf04bd3",
+      "bytes": 3535,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/86/50a9ed7938374423639eeab892f2e801327189",
+      "bytes": 364196,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/8a/ddaf14de358e9c16a77dba7306800ca3cc10ba",
+      "bytes": 3321,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/8b/0f99efd7f4e031d3d03df29b4aebe471b30cbc",
+      "bytes": 684,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/8b/522c5a8343122e314e6fb628a7cafea9acbb84",
+      "bytes": 535,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/8c/638788070fb11abf157dba5eb775ffc7ff5a1b",
+      "bytes": 350,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/8d/c3c64753ec5cfde8ce1ddece646d61bafecd78",
+      "bytes": 325,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/8e/00436b10b055061d2b5d02a40d85ad4750aff0",
+      "bytes": 71780,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/90/fc254ddd881f629de2f2410eee71e1cedf257f",
+      "bytes": 218,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/92/b6ce0d8743f46808d63ab6e222fa172592c086",
+      "bytes": 208,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/93/3cb1a1f4c04cf8153ea509280b533f7d9c9264",
+      "bytes": 51,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/93/591ced163232fa750cc13e82b11ce7c84a3566",
+      "bytes": 8226,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/95/d90340705dd38475198d8703c5c0dfd021fa3e",
+      "bytes": 442,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/95/e662c998926217154cfdd8680f5a6109d10d55",
+      "bytes": 290,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/96/15f77b01838d2811a931e2416c879681cf4b15",
+      "bytes": 2764,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/96/30e4f0a9ab9ebfafe46a3aa1ec61ea8a65a6e4",
+      "bytes": 198,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/96/d3306911a59db75adbba0ea395a4eefb17164a",
+      "bytes": 4957,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/97/7e16ff4dc3faa426f4e4b416c77ecca1836ef1",
+      "bytes": 10033,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/99/bfe3ce770a4b8b81062d4e67e9721a8ebe3a7c",
+      "bytes": 4957,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/9b/2c782b0267080f32b1dcc13008d37f12e66406",
+      "bytes": 187,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/9b/9ce9f665b984b08d822d3a61625279caa72727",
+      "bytes": 6425,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/9c/70c1bef907cd30a64db603d1232756c450940e",
+      "bytes": 4732,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/9c/839f3dc27980cc14075bdde72157c600f96c8a",
+      "bytes": 73,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/9e/6598c36317c82eb6911bd9ba11c46fca516e0d",
+      "bytes": 378,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/9e/a08a3bbcc43965a44a382e10dc98260113b5bd",
+      "bytes": 414334,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/9f/173d765a2a59ef6da6d19e26efe99c7e55b46a",
+      "bytes": 4114,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/9f/bb86cebd26df20d67485cd027ca4b7e7ac4cf5",
+      "bytes": 9604,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/a0/2238e87904c8175c291f7b53d88c58796fe209",
+      "bytes": 443,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/a0/82e31f8592742ead4d27cbb981cd5ebd0807b3",
+      "bytes": 351849,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/a4/648d2c79d141046e35b9f2c0fb4ce1d23c3d70",
+      "bytes": 197,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/a5/505cb85d652cde8def0442f80a030fa53a1245",
+      "bytes": 384936,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/a5/71afc84b819841017a39046e84f31cca38ed7d",
+      "bytes": 188,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/a8/42e0a8f215303b572a02119ee4298cd6afc585",
+      "bytes": 187,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/a8/8e42b6f7bd05eecd701a7003e7dbdf8d2313ac",
+      "bytes": 64,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/a9/20335e721b60644ea94be7101f3173227a748c",
+      "bytes": 64,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/ab/883414f504da6c2f9c3aaf855a3124013920c0",
+      "bytes": 3708,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/ac/92991cd14a7b22a3f60353809f26f4d2ba43f3",
+      "bytes": 215,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/ac/a193c01588ae38c93d50dbc9ba55edaba32d86",
+      "bytes": 1190,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/ad/6fb554673c0850e0397c876d84de24feee82d5",
+      "bytes": 442127,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/ae/e2b7466b5cdbbf567acb58202013213b83de26",
+      "bytes": 6115,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/af/4ad8bed9e65add38a4a8c6b08eff7a6b445cda",
+      "bytes": 1167,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/b0/97eab458a3908266736a612ce708de3ad63245",
+      "bytes": 5218,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/b2/ad7a03605c3367b2d6116d9d432dd966328359",
+      "bytes": 4182,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/b3/8c406dfed62edbe674211291d59cb141206025",
+      "bytes": 2979,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/b5/6e41465adeadc05dbf2eaf8271ea576b349765",
+      "bytes": 1003,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/b7/0a8fa88bf8d11a3a45ef433e5b7ce0be0e680f",
+      "bytes": 187,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/ba/996f319aefadbf2ae406ba60eb059aa1afb991",
+      "bytes": 89,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/be/ef2f96c8a696973dd9db02e2bd2f3fab01fbc1",
+      "bytes": 2357,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/c0/ad5ed4ddd76cfbcbe0305fb342023fb1f59e7e",
+      "bytes": 56,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/c0/bb36e74dd989a96c966c2e227d8e3a4123c675",
+      "bytes": 514948,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/c1/7bdffaa1611b500d7bb5bf0f82ecb9dc57f412",
+      "bytes": 9861,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/c2/31e080882a4f38d489a9e9438036f229f7d07c",
+      "bytes": 3245,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/c3/acdf135311de17fbfbf89b4d5721eaee871519",
+      "bytes": 176,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/c4/3030fd1a47bba992e9fba3c0688dd19998df52",
+      "bytes": 4850,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/c5/0419ed96fcb76117dd6099b8cdc76c391dd5a6",
+      "bytes": 3276,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/c5/c8847e0bc6dc2e51741cf649fe1ee97c278dda",
+      "bytes": 89,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/c8/e98f71ecc2a27a49321f201f94ba78daf610e4",
+      "bytes": 133,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/c8/f8e3ba6691dab55e10ddd1ac9e7a4884b6ee54",
+      "bytes": 445,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/c9/88df1c3a10eb6e7374611affd95cb8c573d24c",
+      "bytes": 64,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/ca/43ac60b8bde6d71f78629b32692e39f5ee5b18",
+      "bytes": 955,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/ce/311aa542cc0be87fe593abeb62fa1a529e830b",
+      "bytes": 338,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/ce/4363ede82c7cf76a5e66724f050fbeb97dae90",
+      "bytes": 187,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/ce/e01f0b2591e54ed230b97ff1215993d79fbfec",
+      "bytes": 294,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/cf/6aeaf0214f7458b5935e09450d90438e7b9b6c",
+      "bytes": 424171,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/d2/a951eb5eaf01c727ed92b23f6ac62484675610",
+      "bytes": 535,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/d6/5968937bd637eba760a050e552b76f45ba2674",
+      "bytes": 4472,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/d7/d3ef42bb0c2c0f6da7eaf7989170434b8b9201",
+      "bytes": 2117,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/d9/393093c2b54189481930204c32f627562494f8",
+      "bytes": 866,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/d9/6a9a69696cb471db4be2fab38264dea3b8a25e",
+      "bytes": 5965,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/da/0be6323958d4a2b2cd3717da9a48c1a6c70b8f",
+      "bytes": 52,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/dd/27cd247b664a37feb76f8e1a2184862985a552",
+      "bytes": 445,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/de/1494927439e5789dd4f1de94ab6b2757c0c6cf",
+      "bytes": 89,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/e0/1361a0383a04c76064e5268d3d1ca676d23daf",
+      "bytes": 187,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/e0/dfa51dbc136fb36b93b586e84424a405b3f538",
+      "bytes": 227,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/e0/fe1249e3e1d4c9df7278e77970c167e6fdd3cc",
+      "bytes": 86369,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/e2/9a4502cde4d3bcd5534f0bd585993dd1e4b04a",
+      "bytes": 867,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/e2/d071ccb7adfe2de7a73f3a080c310aaf5289cd",
+      "bytes": 411,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/e3/232584e15b8153b51f61b9e1767e64392368eb",
+      "bytes": 3661,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/e5/289b1555df50dff6a2a690b310a78191dfd3cb",
+      "bytes": 1302,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/e6/179592163b26ffd76316c34b17f7d784290d4a",
+      "bytes": 5424,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/e6/bb2f6f586c6a89ec5760dc2983dcb74059e22d",
+      "bytes": 89,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/e9/52adee22514b7110f7babacaa34db8f7ac5f8b",
+      "bytes": 31110,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/ea/2e80d6834acde591cc8e4e7a4070b5b3c83e3c",
+      "bytes": 5103,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/ea/40dc468c25496de00521af6b994e028fcd5b94",
+      "bytes": 263962,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/eb/93e5cc782df698e4ef8f78f617dd76a94e2d15",
+      "bytes": 23524,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/ed/76b2382afdc8b6e7a27ccad2fbb3868d0e3de0",
+      "bytes": 3465,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/ef/8460338437bb6eea82d5e1d47c3cf99141e652",
+      "bytes": 52,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/f1/8f370eb3afc5ae92a70e6005f70eff378a5889",
+      "bytes": 444,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/f2/32bf7a8f4633addc465a0c72ab2476b57664e7",
+      "bytes": 64,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/f3/7a9c2c33c9a538be2d95e30c71e7241477e45e",
+      "bytes": 64,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/f4/60ff540e30997a0954d059d017fd0854181f6d",
+      "bytes": 3889,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/f4/c8b2e9e9c9e192833d564b2d9ef06426b85689",
+      "bytes": 2878,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/f5/196bb17abfe052f0aefaf96b01710916b8dfd9",
+      "bytes": 3480,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/f7/70cd833bfc46dd686574d592e05e39ed07991d",
+      "bytes": 209,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/f8/96493bd3ebc5117add12044f45e02bd6a989de",
+      "bytes": 1087,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/f9/8ba242370a79a96ecd8859eacfdca43bcf06e2",
+      "bytes": 3282,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/f9/b2ac9d276dc75d045ff4e988ca46e4ed7875fc",
+      "bytes": 3046,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/fa/7ccaecd0c20502605c1c38d6ec6e209f93d30e",
+      "bytes": 1102,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/fc/ac7fe1712b1e5b1000ad1691aaacbfdd0e8fb2",
+      "bytes": 282,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/objects/fd/6b484e6326db0192fb78a860d86e9eabf88d9c",
+      "bytes": 60,
+      "gitMetadata": true
+    },
+    {
+      "file": ".git/refs/heads/master",
+      "bytes": 41,
+      "gitMetadata": true
+    },
+    {
+      "file": "assets/applications-sample.csv",
+      "bytes": 675,
+      "gitMetadata": false
+    },
+    {
+      "file": "assets/timetable-draft.csv",
+      "bytes": 617,
+      "gitMetadata": false
+    },
+    {
+      "file": "checks/brief-page-7.png",
+      "bytes": 127714,
+      "gitMetadata": false
+    },
+    {
+      "file": "checks/brief-page-8.png",
+      "bytes": 165476,
+      "gitMetadata": false
+    },
+    {
+      "file": "checks/brief-page-9.png",
+      "bytes": 187436,
+      "gitMetadata": false
+    },
+    {
+      "file": "checks/direct-file-checklist.md",
+      "bytes": 2234,
+      "gitMetadata": false
+    },
+    {
+      "file": "checks/final-browser-matrix.json",
+      "bytes": 109385,
+      "gitMetadata": false
+    },
+    {
+      "file": "checks/final-checks.md",
+      "bytes": 6443,
+      "gitMetadata": false
+    },
+    {
+      "file": "checks/final-desktop-preview.png",
+      "bytes": 90253,
+      "gitMetadata": false
+    },
+    {
+      "file": "checks/final-evidence-manifest.json",
+      "bytes": 3785,
+      "gitMetadata": false
+    },
+    {
+      "file": "checks/final-feature-audit.md",
+      "bytes": 9654,
+      "gitMetadata": false
+    },
+    {
+      "file": "checks/final-focus.json",
+      "bytes": 3236,
+      "gitMetadata": false
+    },
+    {
+      "file": "checks/final-index-accessibility.txt",
+      "bytes": 13129,
+      "gitMetadata": false
+    },
+    {
+      "file": "checks/final-keyboard.json",
+      "bytes": 78207,
+      "gitMetadata": false
+    },
+    {
+      "file": "checks/final-review-accessibility.txt",
+      "bytes": 10457,
+      "gitMetadata": false
+    },
+    {
+      "file": "checks/final-schedule-accessibility.txt",
+      "bytes": 16161,
+      "gitMetadata": false
+    },
+    {
+      "file": "checks/foundation-checkpoint.md",
+      "bytes": 2024,
+      "gitMetadata": false
+    },
+    {
+      "file": "checks/foundation-styles.txt",
+      "bytes": 2409,
+      "gitMetadata": false
+    },
+    {
+      "file": "checks/index-browser.json",
+      "bytes": 41032,
+      "gitMetadata": false
+    },
+    {
+      "file": "checks/index-checks.md",
+      "bytes": 6535,
+      "gitMetadata": false
+    },
+    {
+      "file": "checks/index-desktop-preview.png",
+      "bytes": 90253,
+      "gitMetadata": false
+    },
+    {
+      "file": "checks/interaction-checklist.md",
+      "bytes": 8151,
+      "gitMetadata": false
+    },
+    {
+      "file": "checks/review-actions.json",
+      "bytes": 14156,
+      "gitMetadata": false
+    },
+    {
+      "file": "checks/review-browser.json",
+      "bytes": 13175,
+      "gitMetadata": false
+    },
+    {
+      "file": "checks/review-checks.md",
+      "bytes": 7670,
+      "gitMetadata": false
+    },
+    {
+      "file": "checks/review-desktop-preview.png",
+      "bytes": 84437,
+      "gitMetadata": false
+    },
+    {
+      "file": "checks/review-mobile-details.png",
+      "bytes": 33409,
+      "gitMetadata": false
+    },
+    {
+      "file": "checks/review-navigation.json",
+      "bytes": 659,
+      "gitMetadata": false
+    },
+    {
+      "file": "checks/review-test-plan.md",
+      "bytes": 7249,
+      "gitMetadata": false
+    },
+    {
+      "file": "checks/schedule-accessibility.txt",
+      "bytes": 19339,
+      "gitMetadata": false
+    },
+    {
+      "file": "checks/schedule-actions.json",
+      "bytes": 114505,
+      "gitMetadata": false
+    },
+    {
+      "file": "checks/schedule-browser.json",
+      "bytes": 1207,
+      "gitMetadata": false
+    },
+    {
+      "file": "checks/schedule-checks.md",
+      "bytes": 5079,
+      "gitMetadata": false
+    },
+    {
+      "file": "checks/schedule-colors.json",
+      "bytes": 1327,
+      "gitMetadata": false
+    },
+    {
+      "file": "checks/schedule-desktop-preview.png",
+      "bytes": 75587,
+      "gitMetadata": false
+    },
+    {
+      "file": "checks/schedule-export.json",
+      "bytes": 52,
+      "gitMetadata": false
+    },
+    {
+      "file": "checks/schedule-keyboard.json",
+      "bytes": 156,
+      "gitMetadata": false
+    },
+    {
+      "file": "checks/schedule-source.json",
+      "bytes": 3576,
+      "gitMetadata": false
+    },
+    {
+      "file": "checks/schedule-test-plan.md",
+      "bytes": 3551,
+      "gitMetadata": false
+    },
+    {
+      "file": "checks/validator-index.txt",
+      "bytes": 659,
+      "gitMetadata": false
+    },
+    {
+      "file": "checks/validator-review.txt",
+      "bytes": 660,
+      "gitMetadata": false
+    },
+    {
+      "file": "checks/validator-schedule.txt",
+      "bytes": 2443,
+      "gitMetadata": false
+    },
+    {
+      "file": "openspec/config.yaml",
+      "bytes": 998,
+      "gitMetadata": false
+    },
+    {
+      "file": "openspec/changes/archive/.gitkeep",
+      "bytes": 0,
+      "gitMetadata": false
+    },
+    {
+      "file": "openspec/changes/clubflow-pa2-prototype/.openspec.yaml",
+      "bytes": 40,
+      "gitMetadata": false
+    },
+    {
+      "file": "openspec/changes/clubflow-pa2-prototype/design.md",
+      "bytes": 22786,
+      "gitMetadata": false
+    },
+    {
+      "file": "openspec/changes/clubflow-pa2-prototype/proposal.md",
+      "bytes": 4281,
+      "gitMetadata": false
+    },
+    {
+      "file": "openspec/changes/clubflow-pa2-prototype/tasks.md",
+      "bytes": 11478,
+      "gitMetadata": false
+    },
+    {
+      "file": "openspec/changes/clubflow-pa2-prototype/specs/application-review/spec.md",
+      "bytes": 5284,
+      "gitMetadata": false
+    },
+    {
+      "file": "openspec/changes/clubflow-pa2-prototype/specs/campaign-setup/spec.md",
+      "bytes": 4278,
+      "gitMetadata": false
+    },
+    {
+      "file": "openspec/changes/clubflow-pa2-prototype/specs/interview-scheduling/spec.md",
+      "bytes": 8781,
+      "gitMetadata": false
+    },
+    {
+      "file": "openspec/changes/clubflow-pa2-prototype/specs/responsive-prototype/spec.md",
+      "bytes": 6279,
+      "gitMetadata": false
+    },
+    {
+      "file": "openspec/changes/clubflow-pa2-prototype/specs/submission-evidence/spec.md",
+      "bytes": 6713,
+      "gitMetadata": false
+    },
+    {
+      "file": "openspec/specs/.gitkeep",
+      "bytes": 0,
+      "gitMetadata": false
+    },
+    {
+      "file": "screenshots/index-1280.png",
+      "bytes": 414956,
+      "gitMetadata": false
+    },
+    {
+      "file": "screenshots/index-360.png",
+      "bytes": 374047,
+      "gitMetadata": false
+    },
+    {
+      "file": "screenshots/index-768.png",
+      "bytes": 393545,
+      "gitMetadata": false
+    },
+    {
+      "file": "screenshots/review-1280.png",
+      "bytes": 282142,
+      "gitMetadata": false
+    },
+    {
+      "file": "screenshots/review-360.png",
+      "bytes": 273887,
+      "gitMetadata": false
+    },
+    {
+      "file": "screenshots/review-768.png",
+      "bytes": 278381,
+      "gitMetadata": false
+    },
+    {
+      "file": "screenshots/schedule-1280.png",
+      "bytes": 482934,
+      "gitMetadata": false
+    },
+    {
+      "file": "screenshots/schedule-360.png",
+      "bytes": 444765,
+      "gitMetadata": false
+    },
+    {
+      "file": "screenshots/schedule-768.png",
+      "bytes": 453742,
+      "gitMetadata": false
+    }
+  ],
+  "outstanding": [
+    "team score review",
+    "direct-file/offline browser verification",
+    "final ZIP creation and .git/entry inspection",
+    "extraction and direct-opening verification"
+  ]
+}

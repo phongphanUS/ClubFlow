@@ -162,6 +162,18 @@ English explanation: proceed to stage 4, Interview Scheduling, using the accepte
 
 English explanation: proceed to stage 5, the integrated responsive/accessibility and feature audit. Preserve unresolved direct-file verification and stop before assessment/package work.
 
+### 23. Continue to assessment and package preparation
+
+> Tiếp tục đi
+
+English explanation: continue stage 6. Prepare the evidence-based self-assessment and repository/package audit. Missing actual roster, course template, direct-file observations and team score review remain explicit inputs; do not invent them or submit externally.
+
+### 24. Supply the team roster and course templates
+
+> Phan Tuấn Phong 24127099. Nguyễn Kim Thiên Phước 24127510 . Đã thêm template của Self assesment và AIlog
+
+English explanation: use these actual two team identities in the documents. Read SELF_ASSESSMENT_REPORT template (1).pdf and AILOG-Template.txt and reconcile the report/log with them. This reply does not approve a score or report a completed direct-file test.
+
 ## Current implementation brief derived from the reviewed change
 
 This is an assistant-authored consolidation of the accepted plan, not a retrospective replacement for the original prompts. The authoritative details and acceptance scenarios are the OpenSpec artifacts.

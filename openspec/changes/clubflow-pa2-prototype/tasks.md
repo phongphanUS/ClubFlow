@@ -46,9 +46,9 @@ Stage-2 verification note: task 2.3 remains open for direct-file browser inspect
 
 ## 6. Assessment and local submission package
 
-- [ ] 6.1 Obtain the actual team names/IDs and course self-assessment template when available, finalize all six English PROTOTYPE.md sections and check every link/evidence reference; verify no identity placeholders or unexplained static behavior remain in the proposed final submission.
+- [x] 6.1 Obtain the actual team names/IDs and course self-assessment template when available, finalize all six English PROTOTYPE.md sections and check every link/evidence reference; verify no identity placeholders or unexplained static behavior remain in the proposed final submission.
 - [ ] 6.2 Prepare English SELF_ASSESSMENT_REPORT.md with one evidence-backed row per rubric criterion, maxima 20/25/20/10/10/10/5 and unfinished-work notes; verify arithmetic and evidence, disclose any missing course template/check, and obtain the team's score review before finalizing the ZIP total.
-- [ ] 6.3 Audit the repository and Git log against the deliverables, ensuring the initial rules commit, one descriptive commit per page and real responsive-pass commit exist under truthful authorship; verify the four required English documents, three pages/CSS, nine screenshots and three validator results are present.
+- [x] 6.3 Audit the repository and Git log against the deliverables, ensuring the initial rules commit, one descriptive commit per page and real responsive-pass commit exist under truthful authorship; verify the four required English documents, three pages/CSS, nine screenshots and three validator results are present.
 - [ ] 6.4 Create the correctly named ZIP outside the packaged repository using the supplied ascending student IDs and reviewed total, with one enclosing project folder and hidden .git included; inspect its entries for required files and excluded node_modules, then extract to a temporary location and verify local opening and relative navigation.
 - [ ] 6.5 Present the local archive, reviewed self-assessment and any remaining limitations; verify no Classroom submission or public deployment occurred and only mark implementation tasks complete when their stated checks actually passed.
 
