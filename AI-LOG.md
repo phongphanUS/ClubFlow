@@ -192,3 +192,12 @@ Stage-5 scoped handoff: audit commit `3cb9774` exists. CLI individually confirme
 - Pending: Proposed 91/100 still needs team review; no final ZIP created. Direct-file checks remain unverified. Candidate inventory counts describe the pre-assessment-commit snapshot and will be refreshed for actual packaging.
 
 Stage-6 tracking: the OpenSpec CLI confirmed task 6.1 at 24/30 and task 6.3 at 25/30. Task 6.2 remains open for team score review; 6.4/6.5 remain open for the actual archive and handoff. Tasks 2.3/5.1 remain open for direct-file checking.
+
+## 2026-11-08 - 13. Confirm score and prepare the repository ZIP
+
+- Tool: Codex; local document/Git tools and Python standard-library ZIP verification.
+- Asked for: The user requested Markdown reading in VS Code, then confirmed "Chốt 91 đi" in response to the concrete 91-point proposal.
+- Kept: The seven criterion values and supplied roster; genuine existing browser/W3C evidence; all unresolved direct-file qualifications.
+- Changed: Recorded the actual user approval of 91/100 in the report, guide and prompt history. Prepared the approved filename 24127099-24127510_91.zip outside the source repository, including one enclosing PA2 folder and hidden .git. Actual archive checks will be recorded after execution.
+- Rejected: Asking for the same score approval again, fabricating a second member's commit/test, treating approval as proof of file:// behavior, excluding .git via git archive, or submitting to Classroom.
+- Checks: Before assembly, rechecked the seven-row arithmetic, exact two IDs in ascending order and current task sources. Final CRC/entry/byte/extraction/Git/relative-target results follow after execution; direct-file browser opening remains unavailable and must not be marked passed.

@@ -174,6 +174,18 @@ English explanation: continue stage 6. Prepare the evidence-based self-assessmen
 
 English explanation: use these actual two team identities in the documents. Read SELF_ASSESSMENT_REPORT template (1).pdf and AILOG-Template.txt and reconcile the report/log with them. This reply does not approve a score or report a completed direct-file test.
 
+### 25. Open the assessment for reading
+
+> đọc .md trên VS code
+
+English explanation: open SELF_ASSESSMENT_REPORT.md in VS Code and explain Markdown preview shortcuts. The file-opening command succeeded; no score or document content was changed in that step.
+
+### 26. Confirm the self-assessment score
+
+> Chốt 91 đi
+
+English explanation: confirm the proposed total of 91/100 and proceed with the previously requested local archive named 24127099-24127510_91.zip. This is not a report of a completed direct-file test and does not authorize external submission.
+
 ## Current implementation brief derived from the reviewed change
 
 This is an assistant-authored consolidation of the accepted plan, not a retrospective replacement for the original prompts. The authoritative details and acceptance scenarios are the OpenSpec artifacts.

@@ -1,13 +1,13 @@
 # Self-assessment - PA#2
 
-Status: DRAFT FOR TEAM REVIEW. Prepared on 8 November 2026 (Asia/Saigon). The proposed total is 91/100; it has not been approved by the team and must not yet be used as a final ZIP total. These are proposed claims, not a prediction or award of marks by the lecturer.
+Status: USER-CONFIRMED SELF-ASSESSMENT. On 8 November 2026 (Asia/Saigon), the user confirmed "Chốt 91 đi" after reviewing the proposed score. The claimed total is 91/100. This is the team self-score confirmed in this conversation, not a prediction or award of marks by the lecturer.
 
 Submitted by:
 
 - 24127099 - Phan Tuấn Phong
 - 24127510 - Nguyễn Kim Thiên Phước
 
-Total I claim (proposed, awaiting team review): **91 / 100**.
+Total I claim: **91 / 100**.
 
 Template: SELF_ASSESSMENT_REPORT template (1).pdf, supplied by the user. Its assignment-example title/criteria were adapted to PA#2 and its actual seven rubric criteria; its example score of 78 was not copied. The required submitter lines, four-column evidence table, unfinished-work section and reflection are included.
 
@@ -22,24 +22,24 @@ Template: SELF_ASSESSMENT_REPORT template (1).pdf, supplied by the user. Its ass
 | The brief and the rules file | 10 | 6 | [Actual ordered prompts and attributed decisions](brief.md), [root rules](AGENTS.md), first rules commit `c3acdf1`, reviewed foundation commit `2a07523`. The original request did not itself enumerate the full spacing, breakpoint and semantic never-list; these details were proposed by the assistant and approved later. The premature initial setup and the student's stop/step-by-step correction remain disclosed. This claim reflects that limitation instead of presenting the later assistant consolidation as the original student brief. |
 | AI-LOG.md | 10 | 9 | [Task-specific AI log](AI-LOG.md), with tool/request/Changed/Rejected/checks; actual automation issues and stale-document corrections; [stage-5 observations](checks/final-checks.md). No interface defect was invented when the scoped checks found none. Checks were performed by the assistant; this is not evidence that the student personally performed them. |
 | Commit history | 5 | 5 | Initial rules `c3acdf1`; campaign `ac92991`; review `90fc254`; scheduling `587a544`; integrated responsive/accessibility pass `3cb9774`. Each contains the corresponding real files/evidence and descriptive message, under configured authentic authorship. The local .git exists. Final archive inclusion of .git is still a packaging check, not yet passed. |
-| **Total** | **100** | **91** | **19 + 24 + 19 + 9 + 6 + 9 + 5 = 91. Team review pending.** |
+| **Total** | **100** | **91** | **19 + 24 + 19 + 9 + 6 + 9 + 5 = 91. User confirmed 91/100 on 8 November 2026.** |
 
-The proposed claims for criteria 1-4 are within the rubric's highest bands based on the achieved localhost/W3C evidence. The points below each maximum are a provisional calibration choice while final direct-file/team review is missing, not a fixed deduction prescribed by the lecturer or evidence of an observed overflow/HTML defect. The lecturer's own browser run takes precedence over these observations.
+The claims for criteria 1-4 are within the rubric's highest bands based on the achieved localhost/W3C evidence. The points below each maximum are a calibration choice with direct-file verification still missing, not a fixed deduction prescribed by the lecturer or evidence of an observed overflow/HTML defect. The lecturer's own browser run takes precedence over these observations.
 
 ## What I did not manage
 
 - Direct opening of all three HTML files from the folder, offline and with JavaScript disabled, is not verified. The assistant browser tool previously rejected file:// access; no workaround was used. [Nine-case manual checklist](checks/direct-file-checklist.md) remains NOT RUN. OpenSpec tasks 2.3 and 5.1 remain unchecked.
-- The full team roster and both course templates have now been supplied and incorporated. They do not establish completion of the missing direct-file test or score review.
-- The team has not reviewed the proposed score or personally confirmed the documented browser checks. Do not silently label assistant tests as student testing.
+- The full team roster and both course templates have now been supplied and incorporated. The score has since been confirmed by the user; direct-file verification remains outstanding.
+- The user confirmed the self-score of 91/100. No independently performed student browser-check results were supplied; assistant checks are not relabelled as student testing.
 - The final correctly named repository ZIP, its .git/entry audit and extraction/direct-opening check are not complete. No Classroom submission or public deployment has occurred.
 - Live search/filter/sort, persistent notes/decisions, automatic scheduling and actual save/confirm/notification transactions are outside this reviewed static milestone approach. Native forms, local links and disclosures reach explicitly labelled predefined outcomes; these limitations are documented in PROTOTYPE.md and must be considered during team score review.
 
 ## Team review and finalization
 
-Reviewing team: Phan Tuấn Phong (24127099) and Nguyễn Kim Thiên Phước (24127510). Reviewed score: pending. Review date: pending. Course-template reconciliation: completed against the supplied PDF.
+Reviewing team: Phan Tuấn Phong (24127099) and Nguyễn Kim Thiên Phước (24127510). Reviewed score: 91/100, confirmed by the user with "Chốt 91 đi". Review date: 8 November 2026 (Asia/Saigon). Course-template reconciliation: completed against the supplied PDF.
 
-Before finalizing: complete or explicitly resolve the missing direct-file checks; review every proposed criterion claim against the supplied evidence; and approve or revise the total. Only then use ascending student IDs and the reviewed total in the archive name. A draft score is not an approved submission filename.
+Approved archive name: `24127099-24127510_91.zip`, with ascending student IDs and the confirmed total. The direct-file limitation remains disclosed; score approval did not supply the missing browser test or authorize Classroom submission.
 
 ## What I would do differently
 
-Agree on the stack, constraints and stage checkpoint before the assistant writes project files. Keep the original requests separate from later assistant recommendations. Arrange direct-file and offline browser checks early enough to resolve tool limitations before the packaging stage. Review and explain the generated code as a team; assistant-performed checks do not replace that review. These are proposed reflections for team review, not a claim that either member already performed the missing checks.
+Agree on the stack, constraints and stage checkpoint before the assistant writes project files. Keep the original requests separate from later assistant recommendations. Arrange direct-file and offline browser checks early enough to resolve tool limitations before the packaging stage. Review and explain the generated code as a team; assistant-performed checks do not replace that review. These reflections do not claim that either member already performed the missing checks.
