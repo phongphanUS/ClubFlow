@@ -201,3 +201,11 @@ Stage-6 tracking: the OpenSpec CLI confirmed task 6.1 at 24/30 and task 6.3 at 2
 - Changed: Recorded the actual user approval of 91/100 in the report, guide and prompt history. Prepared the approved filename 24127099-24127510_91.zip outside the source repository, including one enclosing PA2 folder and hidden .git. Actual archive checks will be recorded after execution.
 - Rejected: Asking for the same score approval again, fabricating a second member's commit/test, treating approval as proof of file:// behavior, excluding .git via git archive, or submitting to Classroom.
 - Checks: Before assembly, rechecked the seven-row arithmetic, exact two IDs in ascending order and current task sources. Final CRC/entry/byte/extraction/Git/relative-target results follow after execution; direct-file browser opening remains unavailable and must not be marked passed.
+
+### Archive verification outcome
+
+- Changed: Created D:/PA2-delivery/24127099-24127510_91.zip from the working folder with one PA2/ enclosure and all hidden .git metadata. Saved an initial assembly receipt and package-checks.md; updated the report/guide to the confirmed score and actual package results. A rebuilt archive will include these records and the latest commit; its complete final receipt is delivered alongside the ZIP to avoid a self-referential archive hash.
+- Checks: Initial assembly contained 310 entries including 223 Git metadata files; CRC and every archived/extracted byte hash matched. Nine captures/three validator results and all required files were present. All 95 extracted relative references/fragment targets resolved; extracted git fsck passed. Those counts/HEAD describe the labelled first assembly only, not the later final archive.
+- Remaining: Browser direct-file opening was not tested or bypassed. Tasks 2.3, 5.1 and 6.4 remain unchecked for that condition. No Classroom submission or public deployment occurred; score approval was not relabelled as browser evidence.
+
+Final package tracking: OpenSpec confirmed 27/30 tasks complete; only 2.3, 5.1 and 6.4 remain unchecked for direct-file browser verification. The user also asked whether PROTOTYPE.md is required; its six sections and inclusion in the selected archive set were verified. No new scope or approval was inferred from that question.

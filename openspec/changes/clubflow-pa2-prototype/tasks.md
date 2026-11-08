@@ -50,7 +50,7 @@ Stage-2 verification note: task 2.3 remains open for direct-file browser inspect
 - [x] 6.2 Prepare English SELF_ASSESSMENT_REPORT.md with one evidence-backed row per rubric criterion, maxima 20/25/20/10/10/10/5 and unfinished-work notes; verify arithmetic and evidence, disclose any missing course template/check, and obtain the team's score review before finalizing the ZIP total.
 - [x] 6.3 Audit the repository and Git log against the deliverables, ensuring the initial rules commit, one descriptive commit per page and real responsive-pass commit exist under truthful authorship; verify the four required English documents, three pages/CSS, nine screenshots and three validator results are present.
 - [ ] 6.4 Create the correctly named ZIP outside the packaged repository using the supplied ascending student IDs and reviewed total, with one enclosing project folder and hidden .git included; inspect its entries for required files and excluded node_modules, then extract to a temporary location and verify local opening and relative navigation.
-- [ ] 6.5 Present the local archive, reviewed self-assessment and any remaining limitations; verify no Classroom submission or public deployment occurred and only mark implementation tasks complete when their stated checks actually passed.
+- [x] 6.5 Present the local archive, reviewed self-assessment and any remaining limitations; verify no Classroom submission or public deployment occurred and only mark implementation tasks complete when their stated checks actually passed.
 
 ## Workflow follow-up
 
@@ -58,3 +58,5 @@ Stage-2 verification note: task 2.3 remains open for direct-file browser inspect
 - Keep OpenSpec task boxes accurate as each authorized stage is completed; do not mark implementation complete merely because planning validation passes.
 - Archive with the OpenSpec archive workflow only after implementation/evidence are complete and the user asks to finalize; do not archive during proposal creation.
 - Classroom submission remains the user's action, due 9 November 2026 at 22:00 Asia/Saigon per the assignment.
+
+Packaging verification note (8 November 2026): task 6.4 has passed ZIP assembly, hidden .git/entry/byte inspection, extraction, extracted Git integrity and relative-target existence. It remains unchecked because browser direct-file opening/navigation has not been verified under the previously observed URL policy restriction. Tasks 2.3 and 5.1 likewise remain open. The approved 91-point archive is presented locally with these limits; no external submission or OpenSpec archival occurred.

@@ -1,0 +1,26 @@
+{
+  "archive": "D:\\PA2-delivery\\24127099-24127510_91.zip",
+  "sha256": "3888c4b3d12928a9fec40b4b99f66cacbf13e03179abbbc1cd8142693d687913",
+  "bytes": 10625767,
+  "entryCount": 310,
+  "gitMetadataEntries": 223,
+  "enclosingFolder": "PA2/",
+  "confirmedScore": 91,
+  "studentIds": [
+    "24127099",
+    "24127510"
+  ],
+  "crc": "PASS",
+  "entrySetAndByteHashes": "PASS",
+  "screenshots": 9,
+  "validatorResults": 3,
+  "extractedByteHashes": "PASS",
+  "extractedRelativeTargetsChecked": 95,
+  "extractedRelativeTargets": "PASS (file and fragment existence; not browser activation)",
+  "extractedGitFsck": "PASS",
+  "extractedGitHead": "3d3d6f202696ba9d521cbb195bfee3cd5d1bdb3e",
+  "extractedFolder": "D:\\PA2-delivery\\verify-is0vbhtp\\PA2",
+  "browserDirectFileOpening": "NOT VERIFIED - existing browser URL policy restriction; no workaround attempted",
+  "externalSubmission": false,
+  "scope": "Initial verified assembly before packaging-record commit; final receipt is delivered beside rebuilt ZIP"
+}

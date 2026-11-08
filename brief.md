@@ -186,6 +186,12 @@ English explanation: open SELF_ASSESSMENT_REPORT.md in VS Code and explain Markd
 
 English explanation: confirm the proposed total of 91/100 and proceed with the previously requested local archive named 24127099-24127510_91.zip. This is not a report of a completed direct-file test and does not authorize external submission.
 
+### 27. Confirm the prototype-guide deliverable
+
+> Thấy yêu cầu có Prototype.md?
+
+English explanation: ask whether the required guide is present. The assistant confirmed root PROTOTYPE.md, its six rubric sections and inclusion in the local archive.
+
 ## Current implementation brief derived from the reviewed change
 
 This is an assistant-authored consolidation of the accepted plan, not a retrospective replacement for the original prompts. The authoritative details and acceptance scenarios are the OpenSpec artifacts.
