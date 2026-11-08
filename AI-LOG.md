@@ -209,3 +209,12 @@ Stage-6 tracking: the OpenSpec CLI confirmed task 6.1 at 24/30 and task 6.3 at 2
 - Remaining: Browser direct-file opening was not tested or bypassed. Tasks 2.3, 5.1 and 6.4 remain unchecked for that condition. No Classroom submission or public deployment occurred; score approval was not relabelled as browser evidence.
 
 Final package tracking: OpenSpec confirmed 27/30 tasks complete; only 2.3, 5.1 and 6.4 remain unchecked for direct-file browser verification. The user also asked whether PROTOTYPE.md is required; its six sections and inclusion in the selected archive set were verified. No new scope or approval was inferred from that question.
+
+## 2026-11-08 - 14. Remove unrelated inputs and tools from the submission ZIP
+
+- Tool: Codex; local ZIP inventory, document edits, Git and standard-library archive verification.
+- Asked for: The user attached the submission requirements and asked why the ZIP contained additional files.
+- Kept: Runtime pages/CSS/assets, rules/four deliverable documents, nine screenshots, actual evidence, complete authentic .git and the tracked active OpenSpec plan needed by existing documentation references. Kept the approved self-score 91/100.
+- Changed: Replaced the overly broad folder walk with an explicit submission allowlist. Excluded original assignment PDFs, teacher-template files, .agents tooling, Claude_slide.txt, unused/untracked OpenSpec samples and PDF reference renders; retained all originals in the workspace. Updated current package documentation and planned a backup of the previous ZIP before replacing it.
+- Rejected: Deleting working files, rewriting or omitting .git history, removing required HTML/CSS/assets, or breaking existing Markdown references by stripping the active OpenSpec plan. Historical tracked template versions may remain inside Git objects because complete history is required; they are not exposed as root submission documents.
+- Checks: The user's review caught the initial packaging-scope mistake. The corrected archive must pass exact allowlist, excluded-path, CRC, byte/extraction, Markdown/HTML target and Git-integrity checks; results are recorded in the external companion receipt. This is a packaging correction, not a UI defect. Direct-file browser checks remain outstanding.

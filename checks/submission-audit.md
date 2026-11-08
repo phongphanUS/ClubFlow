@@ -32,7 +32,7 @@ AILOG-Template.txt was read. All twelve task entries in AI-LOG.md now expose dat
 | Responsive audit commit | PASS: 3cb9774 contains the actual integrated report/evidence and refreshed captures |
 | Authentic local history | PASS: configured contributor retained; no member participation fabricated; git fsck completed successfully |
 | Hidden Git metadata | PASS for repository presence: .git/HEAD and .git/objects exist. ZIP inclusion and extracted Git integrity passed; see package-checks.md |
-| Package selection | Planned inclusion of repository files and hidden .git; exclude node_modules, tmp, .venv, __pycache__, submission and existing ZIPs. Temporary authoring helpers are not runtime dependencies |
+| Package selection | Explicit submission selection with hidden .git, runtime files, required documents/evidence and referenced active OpenSpec plan; excludes input PDFs/template originals, .agents, slide link, unused OpenSpec samples, PDF reference renders and development caches |
 | Direct-file / offline browser checks | NOT VERIFIED: tasks 2.3 and 5.1 remain unchecked; direct-file-checklist.md remains NOT RUN |
 | Team score review | PASS: user explicitly confirmed 91/100 on 8 November 2026 |
 | ZIP and extraction | PASS for CRC, entry/byte identity, extracted Git and target existence; browser direct opening NOT VERIFIED. See package-checks.md and the final companion receipt |
@@ -41,8 +41,10 @@ AILOG-Template.txt was read. All twelve task entries in AI-LOG.md now expose dat
 
 submission-inventory.json is a preparation-time path/size snapshot, including hidden Git metadata. It has 283 candidate files, including 198 Git metadata files, before the assessment/readiness commits. These counts will change with further commits and are not a promised final ZIP entry count. Rebuild the inventory from the final working folder at packaging time.
 
-Confirmed filename: `24127099-24127510_91.zip`, approved by the user at 91/100. The final archive must live outside D:/PA2, contain one enclosing PA2/ repository folder with .git, include the working-folder documents/templates/reference assets, and omit the listed development caches. Use a ZIP routine that includes hidden files; do not use git archive or GitHub Download ZIP. After creation, inspect entries and compare extracted bytes/paths, then record the separate direct-opening result honestly.
+Confirmed filename: `24127099-24127510_91.zip`, approved by the user at 91/100. The final archive must live outside D:/PA2, contain one enclosing PA2/ repository folder with .git, include the selected deliverables and referenced active OpenSpec plan, and omit input/template originals, tooling, unused examples and development caches. Use a ZIP routine that includes hidden files; do not use git archive or GitHub Download ZIP. After creation, inspect entries and compare extracted bytes/paths, then record the separate direct-opening result honestly.
 
 ## Remaining work and boundaries
 
 The roster/template/guide task and repository/history/presence audit are complete. Self-assessment task 6.2 is complete after user confirmation. Actual archive creation, entry/byte checks and extraction succeeded. Task 6.4 remains unchecked solely for its unverified browser opening/navigation condition; the local archive is presented with that limitation. Direct-file tasks 2.3/5.1 remain unresolved independently. No public deployment, Classroom submission, Git history rewrite or made-up testing occurred.
+
+Selection correction after user review: the earlier broad package contained unnecessary input/tool files. The corrected allowlist and removed-path audit are recorded in package-checks.md and the final external verification receipt. Original source/reference/template files are retained in the working folder, and full authentic Git history is preserved.

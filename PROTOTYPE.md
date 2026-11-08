@@ -11,7 +11,7 @@ Status: all three screens are implemented. All three delivered pages have passed
 
 Roster supplied by the user on 8 November 2026. IDs are listed in ascending order. Git authorship remains the configured contributor; no participation is inferred or fabricated.
 
-Course templates supplied: SELF_ASSESSMENT_REPORT template (1).pdf and AILOG-Template.txt. The report and log have been reconciled with their required fields. The user confirmed 91/100 on 8 November 2026; the approved ZIP name is 24127099-24127510_91.zip.
+Course templates supplied in the working folder: SELF_ASSESSMENT_REPORT template (1).pdf and AILOG-Template.txt. The template originals and source assignment PDFs are excluded from the submission ZIP; their required content is incorporated into the four English deliverable documents. The report and log have been reconciled with their required fields. The user confirmed 91/100 on 8 November 2026; the approved ZIP name is 24127099-24127510_91.zip.
 
 ## 2. How to open it
 
@@ -95,7 +95,7 @@ Foundation color calculation: 19 opaque text/button token pairs passed 4.5:1, wi
 - Review checked: exact three-width layout with details open, no short visible targets or protruding elements, nine labelled controls, keyboard skip/CV operation and the browser accessibility tree. All six details, 12 decision previews, sample list controls and the byte-matching native CSV download were exercised. See [review results](checks/review-checks.md).
 - [W3C file-upload validation for review.html](checks/validator-review.txt): no errors or warnings; three full-page review captures are present. Eight computed review color pairs passed 4.5:1.
 - Final localhost integrated nine-case matrix, keyboard flow, feature/data reconciliation and evidence correspondence passed; see [final results](checks/final-checks.md). Outstanding: direct-file opening and its required nine-case pass. Task 2.3 remains open specifically for the unverified direct-file condition.
-- Source-PDF renders `checks/brief-page-*.png` are reference material, not screenshots of the prototype or validator evidence.
+- Source-PDF renders `checks/brief-page-*.png` are working reference material; they are excluded from the submission ZIP and never counted as prototype or validator evidence.
 - Preserve the initial rules commit; make real descriptive page commits and a responsive-pass commit as those stages finish. The rubric does not require a commit from every member.
 - [English self-assessment draft](SELF_ASSESSMENT_REPORT.md) records the user-confirmed 91/100, with evidence and explicit unfinished work. The repository ZIP (including hidden .git, excluding node_modules) has been assembled with the supplied roster and confirmed total; package entry/extraction checks passed, while direct-file browser inspection remains unverified. Classroom submission is left to the user.
 
@@ -108,3 +108,5 @@ Assessment/package preparation: [self-assessment draft](SELF_ASSESSMENT_REPORT.m
 Repository readiness: [stage-6 audit](checks/submission-audit.md) verifies required documents/evidence, roster/template fields and authentic Git history. [Package inventory](checks/submission-inventory.json) is a preparation snapshot including hidden .git, not a final ZIP or extraction result. The approved name is 24127099-24127510_91.zip following the user score confirmation.
 
 Local delivery: 24127099-24127510_91.zip is produced outside the repository in D:/PA2-delivery. It contains one PA2/ folder with .git and excludes node_modules and development caches. See [package checks](checks/package-checks.md). The companion 24127099-24127510_91-verification.json beside the ZIP records the final checksum and extracted Git HEAD; the in-repository initial assembly receipt is an earlier snapshot. Direct-file browser opening remains outstanding; tasks 2.3, 5.1 and the opening part of 6.4 are not passed.
+
+Package selection correction: the submission ZIP includes root pages/CSS/.gitignore/rules/four English deliverable documents, assets/, nine screenshots, actual checks, full hidden .git and the tracked active OpenSpec plan referenced by this guide. It excludes source PDFs, course-template originals, Claude_slide.txt, .agents/, unused/untracked OpenSpec samples, source-PDF reference renders and development caches. Working-folder originals and Git history remain intact.

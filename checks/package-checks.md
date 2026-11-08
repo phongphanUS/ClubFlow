@@ -5,8 +5,8 @@
 ## Delivered artifact
 
 - Name: 24127099-24127510_91.zip, outside D:/PA2 in D:/PA2-delivery.
-- One enclosing PA2/ directory with the working-folder files, hidden .git, source references/templates, local pages/assets, required English documents, nine screenshots and three genuine validator results.
-- Excluded directories: node_modules, tmp, .venv, __pycache__, submission; existing ZIPs also excluded. No source file was moved or deleted.
+- One enclosing PA2/ directory with the selected submission files: hidden .git, local pages/assets, rules/four required English documents, nine screenshots, actual checks and the tracked active OpenSpec plan referenced by the documents.
+- Excluded: node_modules, tmp, .venv, __pycache__, submission, existing ZIPs, .agents, source assignment PDFs, course-template originals, Claude_slide.txt, unused/untracked OpenSpec samples and checks/brief-page-*.png. No working source file was moved or deleted.
 - Final SHA-256, exact entry count, byte size, extracted folder and Git HEAD are in 24127099-24127510_91-verification.json delivered beside the ZIP. The final receipt is external to avoid a checksum that would have to include itself.
 
 ## Actual verification
@@ -30,3 +30,7 @@ checks/package-initial-verification.json records the first successful assembly, 
 ## Accurate task status
 
 Task 6.2 is complete after the user's score confirmation. Task 6.4 has passed assembly/entry/extraction/source-target checks but remains unchecked because its browser opening/navigation check has not run. Tasks 2.3 and 5.1 remain unchecked for the same direct-file condition. The archive and reviewed report are presented under task 6.5 with the remaining limitation disclosed. Do not describe the entire OpenSpec change as complete or archive it.
+
+## User-requested packaging correction
+
+The user noticed extra input/tool files in the first ZIP. The initial selection was too broad. The replacement uses an explicit submission allowlist, keeps the complete authentic .git, and includes the active tracked OpenSpec artifacts to preserve existing documentation/rules references. It omits the original PDFs/templates, slide link, local skills, unused OpenSpec samples and PDF reference renders. The previous ZIP is backed up outside the source repository; final checks and removed paths are in the companion verification receipt. Historical initial-assembly receipts and inventory snapshots describe the earlier package and do not define the corrected entry set. The approved total remains 91.

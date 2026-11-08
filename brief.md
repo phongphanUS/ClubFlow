@@ -192,6 +192,12 @@ English explanation: confirm the proposed total of 91/100 and proceed with the p
 
 English explanation: ask whether the required guide is present. The assistant confirmed root PROTOTYPE.md, its six rubric sections and inclusion in the local archive.
 
+### 28. Question extra files in the submitted package
+
+> Đây là yêu cầu nộp bài mà? sao tôi mở file zip lên lại gồm các file khác nữa vậy?
+
+English explanation: the user attached the assignment screenshot again and questioned unrelated files in the ZIP. The assistant acknowledged including source PDFs/template originals/tool files too broadly, then narrowed ZIP selection while preserving the original working folder and full .git history. Runtime HTML/CSS/assets and the active referenced OpenSpec plan remain included. This does not change the approved 91-point score or establish a direct-file browser test.
+
 ## Current implementation brief derived from the reviewed change
 
 This is an assistant-authored consolidation of the accepted plan, not a retrospective replacement for the original prompts. The authoritative details and acceptance scenarios are the OpenSpec artifacts.
