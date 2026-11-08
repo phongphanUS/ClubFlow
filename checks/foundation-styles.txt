@@ -1,0 +1,47 @@
+ClubFlow foundation source/color checks
+Date: 8 November 2026, Asia/Saigon
+Performed by: Codex assistant; no independent student check claimed
+Source: styles.css
+SHA-256: 31dceb90931e516911ac56ca9e35c551e428315e0bb9ea7560863302d72eb17c
+
+Method: sRGB relative luminance; (L_lighter + 0.05) / (L_darker + 0.05).
+Values below are calculated from opaque stylesheet color tokens, not sampled from a rendered page.
+Threshold: 4.5:1 for all listed text/button combinations.
+
+body/surface | #18332f on #ffffff | 13.52:1 | PASS
+body/canvas | #18332f on #f5f7f4 | 12.55:1 | PASS
+muted/surface | #50635c on #ffffff | 6.40:1 | PASS
+muted/canvas | #50635c on #f5f7f4 | 5.94:1 | PASS
+primary link/surface | #13634f on #ffffff | 7.18:1 | PASS
+primary button | #ffffff on #13634f | 7.18:1 | PASS
+primary hover | #ffffff on #0c4d3d | 9.79:1 | PASS
+secondary hover | #0c4d3d on #e5f3ec | 8.56:1 | PASS
+success | #13634f on #e5f3ec | 6.28:1 | PASS
+warning | #805018 on #fff2dc | 6.17:1 | PASS
+danger | #9c3036 on #fbecee | 6.34:1 | PASS
+danger button hover | #ffffff on #9c3036 | 7.27:1 | PASS
+info | #284f82 on #eaf1fa | 7.29:1 | PASS
+disabled | #58665e on #e8ede8 | 5.09:1 | PASS
+sidebar | #d5e4db on #16382e | 9.73:1 | PASS
+brand/sidebar | #ffffff on #16382e | 12.81:1 | PASS
+selected sidebar | #18332f on #c4e8d4 | 10.20:1 | PASS
+muted badge | #50635c on #edf2ee | 5.65:1 | PASS
+readonly | #18332f on #edf2ee | 11.93:1 | PASS
+
+Static source-policy checks:
+PASS | No external import or asset URL
+PASS | No !important
+PASS | No horizontal overflow masking
+PASS | Both planned breakpoints present
+PASS | Body token is 1rem and root is 100%
+PASS | 44px target token present
+PASS | No fixed page inline size in body/shell/workspace/main rules
+PASS | Balanced declaration blocks (not full syntax validation)
+PASS | Disabled hover has explicit override
+
+Source review: fixed dimensions are limited to controls/icons/sidebar tracks; the page uses flexible tracks and a max-inline-size.
+All component padding/gaps use the documented shared spacing properties.
+Result: all 19 token pairs pass; minimum 5.09:1.
+
+NOT RUN: browser layout at 360/768/1280, actual control activation, computed browser text/contrast, accessibility inspection, screenshots, W3C HTML validation.
+Reason: foundation only; no HTML page has been authored. Balanced blocks is not a CSS parser or browser validation.
