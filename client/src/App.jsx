@@ -1,9 +1,14 @@
 import { startTransition } from 'react';
 import { Link, Navigate, Outlet, Route, Routes, useLocation, useNavigate } from 'react-router';
 import { roleHomes, useAuth } from './auth.jsx';
-import { ApplicationEntry, PublicCampaign } from './Campaign.jsx';
+import { PublicCampaign } from './Campaign.jsx';
+import { CampaignEditor, NewCampaign } from './CampaignEditor.jsx';
+import { InterviewSetup } from './InterviewSetup.jsx';
+import { ApplicationEntry, MyApplication, MyApplications } from './Applicant.jsx';
 import { SignIn } from './SignIn.jsx';
 import { Arrow, PageState, usePageTitle } from './ui.jsx';
+import { useResource } from './useResource.js';
+import { executiveCampaignPath } from './workflow.js';
 
 const roleLabels = {
   executive: 'Executive',
@@ -82,6 +87,7 @@ function Workspace({ role }) {
           <div><dt>Role</dt><dd>{roleLabels[role]}</dd></div>
         </dl>
       </section>
+      <WorkspaceLinks role={role} />
       {verificationError && (
         <div className="session-error">
           <p role="alert">We could not verify your session. {verificationError}</p>
@@ -90,6 +96,38 @@ function Workspace({ role }) {
       )}
     </section>
   );
+}
+
+function ExecutiveLinks() {
+  const { authorizedRequest } = useAuth();
+  const { data, loading, error, retry } = useResource('/api/campaigns', authorizedRequest);
+  if (loading) return <p role="status">Loading your campaign…</p>;
+  if (error) return <div className="session-error">
+    <p role="alert">{error.message}</p>
+    <button type="button" className="button button-secondary" onClick={retry}>Retry campaign list</button>
+  </div>;
+  const campaign = data.items[0];
+  if (!campaign) return <div className="stack"><p>No campaign is listed.</p>
+    <Link className="button" to="/executive/campaigns/new">New campaign</Link></div>;
+  const route = executiveCampaignPath(campaign.id);
+  return <section className="form-section">
+    <h2>{campaign.name || 'Campaign draft'}</h2>
+    <nav className="actions" aria-label="Manage campaign">
+      <Link className="button" to={route}>Campaign editor</Link>
+      <Link className="button button-secondary" to={route + '/interview-setup'}>Interview setup</Link>
+    </nav>
+  </section>;
+}
+
+function WorkspaceLinks({ role }) {
+  if (role === 'executive') return <ExecutiveLinks />;
+  if (role === 'applicant') return <Link className="button button-secondary" to="/applicant/applications">My applications</Link>;
+  return null;
+}
+
+function ApplicationDetailsRoute() {
+  const { state } = useLocation();
+  return <MyApplication notice={state?.notice} />;
 }
 
 function NotFound() {
@@ -109,10 +147,15 @@ export function App() {
         <Route path="sign-in" element={<SignIn />} />
         <Route element={<RequireRole role="executive" />}>
           <Route path="executive" element={<Workspace role="executive" />} />
+          <Route path="executive/campaigns/new" element={<NewCampaign />} />
+          <Route path="executive/campaigns/:campaignId" element={<CampaignEditor />} />
+          <Route path="executive/campaigns/:campaignId/interview-setup" element={<InterviewSetup />} />
         </Route>
         <Route element={<RequireRole role="applicant" />}>
           <Route path="applicant" element={<Workspace role="applicant" />} />
           <Route path="applicant/apply/:campaignId/:positionId" element={<ApplicationEntry />} />
+          <Route path="applicant/applications" element={<MyApplications />} />
+          <Route path="applicant/applications/:applicationId" element={<ApplicationDetailsRoute />} />
         </Route>
         <Route element={<RequireRole role="interviewer" />}>
           <Route path="interviewer" element={<Workspace role="interviewer" />} />

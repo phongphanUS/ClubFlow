@@ -48,6 +48,12 @@ The user requested the mock against the committed API, all four mode checks and 
 
 The user invoked the next staged OpenSpec group. The scope was React/Vite setup, public campaign, role sign-in and browser checks for C1–C2.
 
+## 8. Apply the remaining PA3 work in order
+
+> Tự động apply hết đi
+
+Continue the remaining OpenSpec groups in order with separate checks and commits, through the integrated build and submission preparation. Team approval of the evidence and score is part of the delivery checklist.
+
 ## Current project references
 
 Use the [project rules](AGENTS.md), [OpenSpec tasks](openspec/changes/clubflow-pa3/tasks.md), [PA3 design and grading matrix](openspec/changes/clubflow-pa3/design.md), and [API contract](docs/api/README.md) as project references for the agreed stack and checks. The Git history keeps the contract, mock and frontend in that order.

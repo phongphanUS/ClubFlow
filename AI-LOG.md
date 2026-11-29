@@ -282,3 +282,11 @@ Final package tracking: OpenSpec confirmed 27/30 tasks complete; only 2.3, 5.1 a
 - Rejected: The first browser run found that clearing the session during sign-out could allow the protected route to redirect to sign-in. Coordinated session clearing and campaign navigation in one transition, then verified sign-out and Back. A later test read the retry result before the request completed. Corrected the test to wait for the session API response and restored workspace before checking the log.
 - Checks: Codex verified the Vite build, Dev proxy and production Preview against the committed mock in all four modes. Edge passed 24 viewport cases at 360, 768 and 1280 px, all three sign-in roles, direct links, denied roles, invalid credentials, reload, sign-out and Back. The campaign issued one request per tested slow, error and empty visit. Recovery issued one campaign request and one session request without another login. The run recorded zero uncaught browser errors and zero non-loopback requests. Evidence and screenshots are in `checks/pa3-c1-c2/`.
 - Open: The C5 application form, remaining C3–C11 screens, integrated walkthrough, rendered HTML validation and independent student checks are pending.
+
+### 2026-11-29 — Continue the remaining PA3 groups
+
+- Tool: Codex, OpenSpec, React/Vite, Playwright with Microsoft Edge, Node.js, PowerShell and Git.
+- Asked for (original Vietnamese): "Tự động apply hết đi"
+- Changed: Implemented C3–C6 against the committed contract, including campaign preview and publication, interview setup, multipart application submission, direct application routes and the applicant's own list.
+- Rejected: The first viewport test measured the native checkbox square as the entire control. Rechecked the associated clickable label rather than the inner square, and included select and textarea labels in the layout checks.
+- Checks: Codex passed 18 viewport cases for C3–C6. The browser exercised draft privacy, corrected publication, 15/20/30 minute setup, multiple eligible positions, two distinct applications, invalid CVs and motivation, duplicate recovery, closed submissions, ownership, and all four mock modes. Results are in `checks/pa3-group5.json`.

@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { Link } from 'react-router';
 
 export function usePageTitle(title) {
   useEffect(() => {
@@ -22,4 +23,28 @@ export function PageState({ title, children, retry, kind }) {
 
 export function Arrow() {
   return <span className="arrow" aria-hidden="true" />;
+}
+
+export function PageHeading({ title, children, back, actions }) {
+  usePageTitle(title);
+  return (
+    <header className="workflow-heading">
+      {back && <Link className="text-link" to={back.to}>{back.label}</Link>}
+      <div className="heading-row">
+        <div><h1>{title}</h1>{children && <p>{children}</p>}</div>
+        {actions && <div className="actions">{actions}</div>}
+      </div>
+    </header>
+  );
+}
+
+export function ResourceState({ resource, subject, missing, children }) {
+  if (resource.loading) return <PageState title={'Loading ' + subject} kind="loading" />;
+  if (resource.error?.status === 404 && missing) return <PageState title={missing.title}>{missing.content}</PageState>;
+  if (resource.error) return (
+    <PageState title={'Could not load ' + subject} kind="error" retry={resource.retry}>
+      <p>{resource.error.message}</p>
+    </PageState>
+  );
+  return children(resource.data);
 }

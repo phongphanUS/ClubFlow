@@ -36,10 +36,10 @@ All boxes track actual work. Work one numbered PA3 group at a time and return it
 
 ## 5. Campaign, interview setup and applicant journey (C3–C6)
 
-- [ ] 5.1 Deliver C3 campaign draft, preview and successful or refused publication with dynamic department and position rows. Check field errors and that invalid dates and quotas preserve entered values.
-- [ ] 5.2 Deliver C4 interview setup and verify multi-position eligibility, slots, room selections and all allowed durations after save and reload.
-- [ ] 5.3 Deliver C5–C6 submission and own-application views. Check valid PDF, non-PDF and size rejection, motivation length, available slots, separate positions, duplicates, closed application state and ownership on a direct route.
-- [ ] 5.4 Verify this group's direct routes, forms and applicable mock modes, document routes and calls, and record a descriptive commit and actual checks.
+- [x] 5.1 Deliver C3 campaign draft, preview and successful or refused publication with dynamic department and position rows. Check field errors and that invalid dates and quotas preserve entered values.
+- [x] 5.2 Deliver C4 interview setup and verify multi-position eligibility, slots, room selections and all allowed durations after save and reload.
+- [x] 5.3 Deliver C5–C6 submission and own-application views. Check valid PDF, non-PDF and size rejection, motivation length, available slots, separate positions, duplicates, closed application state and ownership on a direct route.
+- [x] 5.4 Verify this group's direct routes, forms and applicable mock modes, document routes and calls, and record a descriptive commit and actual checks.
 
 ## 6. Executive review, scheduling and confirmation (C7–C9)
 

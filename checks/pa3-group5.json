@@ -1,0 +1,212 @@
+{
+  "checks": [
+    "C3 create, remove a position, preview, save and reload draft, refuse invalid dates and quota locally with values retained, publish and reveal C1",
+    "C4 saved and reloaded 15, 30 and 20 minute durations, slots, two eligible positions for one interviewer, availability and room selection",
+    "C5–C6 multipart PDF, MIME, signature, size, words and availability checks, two separate applications, duplicate opens original, direct ownership refusal, close before and after submit",
+    "C3–C6 preview with four mock modes, delayed single campaign request, retry with retained sign-in, empty application and setup lists"
+  ],
+  "widths": [
+    {
+      "label": "new-campaign",
+      "actual": 360,
+      "scroll": 360,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 15,
+      "inputs": 15,
+      "minTap": 44,
+      "outside": 0
+    },
+    {
+      "label": "new-campaign",
+      "actual": 768,
+      "scroll": 768,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 15,
+      "inputs": 15,
+      "minTap": 44,
+      "outside": 0
+    },
+    {
+      "label": "new-campaign",
+      "actual": 1280,
+      "scroll": 1280,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 15,
+      "inputs": 15,
+      "minTap": 44,
+      "outside": 0
+    },
+    {
+      "label": "campaign-editor",
+      "actual": 360,
+      "scroll": 360,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 15,
+      "inputs": 15,
+      "minTap": 44,
+      "outside": 0
+    },
+    {
+      "label": "campaign-editor",
+      "actual": 768,
+      "scroll": 768,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 15,
+      "inputs": 15,
+      "minTap": 44,
+      "outside": 0
+    },
+    {
+      "label": "campaign-editor",
+      "actual": 1280,
+      "scroll": 1280,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 15,
+      "inputs": 15,
+      "minTap": 44,
+      "outside": 0
+    },
+    {
+      "label": "interview-setup",
+      "actual": 360,
+      "scroll": 360,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 13,
+      "inputs": 13,
+      "minTap": 44,
+      "outside": 0
+    },
+    {
+      "label": "interview-setup",
+      "actual": 768,
+      "scroll": 768,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 13,
+      "inputs": 13,
+      "minTap": 44,
+      "outside": 0
+    },
+    {
+      "label": "interview-setup",
+      "actual": 1280,
+      "scroll": 1280,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 13,
+      "inputs": 13,
+      "minTap": 44,
+      "outside": 0
+    },
+    {
+      "label": "application-form",
+      "actual": 360,
+      "scroll": 360,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 8,
+      "inputs": 8,
+      "minTap": 44,
+      "outside": 0
+    },
+    {
+      "label": "application-form",
+      "actual": 768,
+      "scroll": 768,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 8,
+      "inputs": 8,
+      "minTap": 44,
+      "outside": 0
+    },
+    {
+      "label": "application-form",
+      "actual": 1280,
+      "scroll": 1280,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 8,
+      "inputs": 8,
+      "minTap": 44,
+      "outside": 0
+    },
+    {
+      "label": "application-details",
+      "actual": 360,
+      "scroll": 360,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0
+    },
+    {
+      "label": "application-details",
+      "actual": 768,
+      "scroll": 768,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0
+    },
+    {
+      "label": "application-details",
+      "actual": 1280,
+      "scroll": 1280,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0
+    },
+    {
+      "label": "my-applications",
+      "actual": 360,
+      "scroll": 360,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0
+    },
+    {
+      "label": "my-applications",
+      "actual": 768,
+      "scroll": 768,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0
+    },
+    {
+      "label": "my-applications",
+      "actual": 1280,
+      "scroll": 1280,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0
+    }
+  ],
+  "modeRequests": {},
+  "mockRequestLog": {},
+  "outsideRequests": [],
+  "browserErrors": []
+}

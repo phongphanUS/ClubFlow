@@ -1,30 +1,17 @@
-import { Link, useParams } from 'react-router';
+import { Link } from 'react-router';
 import { useResource } from './useResource.js';
 import { Arrow, PageState, usePageTitle } from './ui.jsx';
+import { campaignPhases, dateTime } from './workflow.js';
 
 const campaignApi = '/api/campaigns/current';
-
-const phaseLabels = {
-  open: 'Applications open',
-  not_open: 'Applications not yet open',
-  closed: 'Applications closed',
-};
 
 function positionPath(campaignId, positionId) {
   return '/applicant/apply/' + encodeURIComponent(campaignId) + '/' + encodeURIComponent(positionId);
 }
 
-function dateTime(value, timeZone) {
-  return new Intl.DateTimeFormat('en-GB', {
-    timeZone,
-    year: 'numeric', month: 'short', day: 'numeric',
-    hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
-  }).format(new Date(value));
-}
-
-function CampaignDetails({ campaign }) {
+export function CampaignDetails({ campaign, preview = false }) {
   usePageTitle(campaign.name);
-  const { applicationState, closedAt, closesAt, departments, opensAt, timeZone } = campaign;
+  const { applicationState, closedAt, closesAt, departments, opensAt } = campaign;
   const positionCount = departments.reduce((sum, department) => sum + department.positions.length, 0);
   const earlyClosure = closedAt && Date.parse(closedAt) < Date.parse(closesAt);
   const deadline = earlyClosure ? closedAt : closesAt;
@@ -41,17 +28,17 @@ function CampaignDetails({ campaign }) {
         </div>
         <div className="campaign-dates">
           <p className={'phase-label phase-' + applicationState}>
-            <span aria-hidden="true" />{phaseLabels[applicationState]}
+            <span aria-hidden="true" />{preview ? 'Preview' : campaignPhases[applicationState]}
           </p>
           <h2>Application dates</h2>
           <dl>
             <div>
               <dt>Opens</dt>
-              <dd><time dateTime={opensAt}>{dateTime(opensAt, timeZone)}</time></dd>
+              <dd>{opensAt ? <time dateTime={opensAt}>{dateTime(opensAt)}</time> : 'Not set'}</dd>
             </div>
             <div>
               <dt>{earlyClosure ? 'Closed early' : 'Closes'}</dt>
-              <dd><time dateTime={deadline}>{dateTime(deadline, timeZone)}</time></dd>
+              <dd>{deadline ? <time dateTime={deadline}>{dateTime(deadline)}</time> : 'Not set'}</dd>
             </div>
           </dl>
           <p className="time-zone">Vietnam time <span>(UTC+07:00)</span></p>
@@ -84,8 +71,8 @@ function CampaignDetails({ campaign }) {
                     <p><strong>Requirements</strong><br />{position.requirements}</p>
                   </div>
                   <div className="position-action">
-                    <p>{position.quota} {position.quota === 1 ? 'place' : 'places'}</p>
-                    {applicationState === 'open' && (
+                    <p>{position.quota == null ? 'Quota not set' : position.quota + (position.quota === 1 ? ' place' : ' places')}</p>
+                    {!preview && applicationState === 'open' && (
                       <Link className="button" to={positionPath(campaign.id, position.id)} aria-label={'Apply for ' + position.name}>
                         Apply <Arrow />
                       </Link>
@@ -107,30 +94,4 @@ export function PublicCampaign() {
   if (error) return <PageState title="Campaign unavailable" kind="error" retry={retry}><p>{error.message}</p></PageState>;
   if (!data.campaign) return <PageState title="No published campaign"><p>Recruitment details will appear here after a campaign is published.</p></PageState>;
   return <CampaignDetails campaign={data.campaign} />;
-}
-
-export function ApplicationEntry() {
-  const { campaignId, positionId } = useParams();
-  const { loading, data, error, retry } = useResource(campaignApi);
-  if (loading) return <PageState title="Loading position" kind="loading" />;
-  if (error) return <PageState title="Position unavailable" kind="error" retry={retry}><p>{error.message}</p></PageState>;
-  const campaign = data.campaign;
-  const position = campaign?.id === campaignId
-    ? campaign.departments.flatMap((department) => department.positions).find(({ id }) => id === positionId)
-    : null;
-  if (!position) return (
-    <PageState title="Position unavailable">
-      <p>This position is not listed in the published campaign.</p>
-      <Link className="button button-secondary" to="/">Back to campaign</Link>
-    </PageState>
-  );
-  return (
-    <PageState title={'Apply for ' + position.name}>
-      <p>{campaign.name}</p>
-      <p>{campaign.applicationState === 'open'
-        ? 'The application form is not available in this build yet.'
-        : phaseLabels[campaign.applicationState] + '.'}</p>
-      <Link className="button button-secondary" to="/">Back to campaign</Link>
-    </PageState>
-  );
 }

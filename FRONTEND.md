@@ -1,6 +1,6 @@
 # ClubFlow PA3 frontend guide
 
-The PA3 React foundation, public campaign and role sign-in are available. The mock serves all 29 documented endpoints.
+The PA3 React app uses the documented recruitment API. The mock serves all 29 endpoints.
 
 ## Team
 
@@ -39,13 +39,19 @@ The values below are fictional PA3 demo credentials. The name in examples is the
 | --- | --- | --- | --- |
 | `/` | Public | C1 | `GET /api/campaigns/current` |
 | `/sign-in` | Signed out | C2 | `POST /api/auth/login`. Accepts an optional `next` path for a protected route. |
-| `/executive` | Executive | C2 | `GET /api/auth/me` when checking a restored session. |
+| `/executive` | Executive | C2–C3 | `GET /api/auth/me` to check a restored session and `GET /api/campaigns` for the campaign workspace. |
 | `/applicant` | Applicant | C2 | `GET /api/auth/me` when checking a restored session. |
 | `/interviewer` | Interviewer | C2 | `GET /api/auth/me` when checking a restored session. |
-| `/applicant/apply/:campaignId/:positionId` | Applicant | C1–C2 handoff | `GET /api/campaigns/current` for the selected position. The C5 form is pending. |
+| `/executive/campaigns/new` | Executive | C3 | `POST /api/campaigns`. Start the live-demo fixture to create a new campaign. |
+| `/executive/campaigns/:campaignId` | Executive | C3 | `GET/PATCH /api/campaigns/:campaignId`, `POST .../publish`, `POST .../close`. |
+| `/executive/campaigns/:campaignId/interview-setup` | Executive | C4 | `GET/PUT /api/campaigns/:campaignId/interview-setup`. Save new slots before assigning interviewer availability to them. |
+| `/applicant/apply/:campaignId/:positionId` | Applicant | C5 | `GET /api/campaigns/current`, `GET .../application-slots`, multipart `POST .../applications`. |
+| `/applicant/applications` | Applicant | C6 | `GET /api/campaigns/current` and `GET /api/campaigns/:campaignId/applications` for own records. |
+| `/applicant/applications/:applicationId` | Applicant | C6 | `GET /api/applications/:applicationId` for an owned record. |
 | Unmatched route | Public | C2 navigation | Shows a not-found page. No route-specific API call. |
 
 The [C1–C2 browser evidence](checks/pa3-c1-c2/README.md) records the tested routes, viewports, sign-in behavior and mock modes.
+The [C3–C6 browser evidence](checks/pa3-group5.json) records the live-demo campaign, applicant submission and mode checks.
 
 ## Product owner decisions
 
@@ -57,4 +63,4 @@ The client uses React and React DOM, React Router with BrowserRouter, and Vite. 
 
 ## Not done
 
-C3–C11 and the final integrated browser and HTML-validation checks are pending. The current build covers C1–C2 only.
+C7–C11 and the final integrated browser and HTML-validation checks are pending.
