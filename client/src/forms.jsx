@@ -78,7 +78,7 @@ export function useFormAction() {
   function clearField(name) {
     if (!error?.fields?.[name]) return;
     const { [name]: cleared, ...fields } = error.fields;
-    setError({ ...error, message: error.message, fields });
+    setError(Object.keys(fields).length ? { ...error, message: error.message, fields } : null);
   }
 
   return { pending, error, notice, run, clearField, setError };

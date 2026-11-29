@@ -55,10 +55,10 @@ button { cursor: pointer; }
   padding: 0.6rem 1rem;
   border-radius: var(--small-radius);
   background: var(--surface);
-  transform: translateY(-160%);
+  clip-path: inset(50%);
 }
 
-.skip-link:focus { transform: translateY(0); }
+.skip-link:focus { clip-path: none; }
 
 .site-header { background: var(--surface); border-block-end: 1px solid var(--border); }
 .header-inner {
@@ -259,7 +259,17 @@ dt, .time-zone { color: var(--muted); font-size: 0.875rem; }
 .heading-row > div { min-inline-size: 0; }
 .heading-row p { margin-block-start: 0.5rem; color: var(--muted); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem 0.85rem; min-inline-size: 0; }
-button.text-link { background: transparent; font: inherit; font-weight: 650; cursor: pointer; }
+button.text-link {
+  padding-inline: 0.2rem;
+  border: 0;
+  background: transparent;
+  color: var(--primary);
+  font: inherit;
+  font-weight: 650;
+  text-decoration: underline;
+  cursor: pointer;
+}
+button.text-link:disabled { color: var(--muted); cursor: default; }
 .actions > * { max-inline-size: 100%; }
 .form-section, .form-row, .choices { min-inline-size: 0; margin: 0; }
 .form-section, .form-row { display: grid; gap: 0.95rem; padding: clamp(0.85rem, 2.8vw, 1.4rem); }
