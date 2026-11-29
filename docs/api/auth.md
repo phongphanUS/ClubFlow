@@ -78,6 +78,20 @@ Content-Type: application/json; charset=utf-8
 {"token":"...","user":{"id":"I01","name":"Interviewer Content","email":"content@clubflow.test","role":"interviewer"}}
 ```
 
+```http
+POST /api/auth/login
+Content-Type: application/json
+
+{"email":"4","password":"4"}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+
+{"token":"...","user":{"id":"I02","name":"Interviewer Communications","email":"comms@clubflow.test","role":"interviewer"}}
+```
+
 ## GET /api/auth/me
 
 Any authenticated role. Returns 200 with `{user}`. Missing or invalid authorization returns 401. The response contains no password or replacement token.
@@ -109,3 +123,4 @@ Content-Type: application/json; charset=utf-8
 
 - 2026-11-29 — Defined the initial PA3 contract.
 - 2026-11-30 — Added numbered demo logins for Executive, Student A and Interviewer Content at the user's request. Email credentials and response fields still work as documented.
+- 2026-11-30 — Added demo login `4` for Interviewer Communications so both interviewer accounts can be tested with numbered credentials.
