@@ -20,6 +20,7 @@ If port 3001 is occupied, set `PORT` in the mock terminal and set `CLUBFLOW_API_
 For the live creation walkthrough, restart the mock with `MOCK_SCENARIO=live-demo`. It starts without a campaign or applications. Return to the standard fixture for the lecturer checker and seeded direct-route checks.
 
 The [API contract](docs/api/README.md) explains how to run the lecturer's checker. The [mock verification](checks/pa3-mock.md) records the local runs and download checks.
+The [repository checks](checks/pa3-ci.md) document the format, lint, mock integration and production build commands used by GitHub Actions.
 
 ## Demo accounts
 

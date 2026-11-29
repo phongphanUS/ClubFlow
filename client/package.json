@@ -7,6 +7,9 @@
     "node": "^20.19.0 || >=22.12.0"
   },
   "scripts": {
+    "format:check": "node scripts/quality.mjs format",
+    "lint": "node scripts/quality.mjs lint",
+    "test": "node --test ../mock/mock.test.mjs",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview"

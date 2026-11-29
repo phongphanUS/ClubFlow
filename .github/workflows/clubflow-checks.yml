@@ -1,0 +1,29 @@
+name: ClubFlow checks
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: client/package-lock.json
+      - name: Install locked client dependencies
+        run: npm --prefix client ci
+      - name: Check formatting
+        run: npm --prefix client run format:check
+      - name: Lint
+        run: npm --prefix client run lint
+      - name: Run mock HTTP integration tests
+        run: npm --prefix client test
+      - name: Verify production build
+        run: npm --prefix client run build
