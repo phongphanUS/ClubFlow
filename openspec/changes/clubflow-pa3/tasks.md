@@ -23,10 +23,10 @@ All boxes track actual work. Work one numbered PA3 group at a time and return it
 
 ## 3. Mock and contract verification
 
-- [ ] 3.1 Build the dependency-free mock entry point and reproducible fixtures. Verify the seed, required role accounts, separate A01/A02 records, direct-route fixtures, restart behavior, and one method/path/status line per request.
-- [ ] 3.2 Implement the contract's authorization and recruitment transitions. Exercise invalid publish, duplicate and closed applications, per-record screening, schedule conflicts and lock, assigned CV access, assessment and published notification.
-- [ ] 3.3 Exercise all four modes, including nested empty lists, restart-stable tokens, sign-in during error mode, and expected delays. Save actual command output or observations.
-- [ ] 3.4 Run the lecturer checker against a fresh mock, verify file downloads separately where needed, and compare request logs against the inventory. Record actual results, including the team's own run, and commit the verified mock before frontend callers.
+- [x] 3.1 Build the dependency-free mock entry point and reproducible fixtures. Verify the seed, required role accounts, separate A01/A02 records, direct-route fixtures, restart behavior, and one method/path/status line per request.
+- [x] 3.2 Implement the contract's authorization and recruitment transitions. Exercise invalid publish, duplicate and closed applications, per-record screening, schedule conflicts and lock, assigned CV access, assessment and published notification.
+- [x] 3.3 Exercise all four modes, including nested empty lists, restart-stable tokens, sign-in during error mode, and expected delays. Save actual command output or observations.
+- [x] 3.4 Run the lecturer checker against a fresh mock, verify file downloads separately where needed, and compare request logs against the inventory. Record actual results, including the team's own run, and commit the verified mock before frontend callers.
 
 ## 4. React foundation and C1–C2
 
