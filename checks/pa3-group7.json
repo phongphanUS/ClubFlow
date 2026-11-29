@@ -1,0 +1,157 @@
+{
+  "checks": [
+    "C10 own confirmed list and CV, labelled validation, valid single submission, stale-tab duplicate refusal and recovery, other interviewer denied",
+    "C11 requires assessment, validates decision, draft stays private, publishes only A01, repeat creates no extra notification, A02 remains unreleased",
+    "C10–C11 normal, slow with one notification request, error/retry retaining session and empty role lists"
+  ],
+  "widths": [
+    {
+      "label": "assigned-interviews",
+      "actual": 360,
+      "scroll": 360,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "assigned-interviews",
+      "actual": 768,
+      "scroll": 768,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "assigned-interviews",
+      "actual": 1280,
+      "scroll": 1280,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "assessment-form",
+      "actual": 360,
+      "scroll": 360,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 2,
+      "inputs": 2,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "assessment-form",
+      "actual": 768,
+      "scroll": 768,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 2,
+      "inputs": 2,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "assessment-form",
+      "actual": 1280,
+      "scroll": 1280,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 2,
+      "inputs": 2,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "result-draft",
+      "actual": 360,
+      "scroll": 360,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 1,
+      "inputs": 1,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "result-draft",
+      "actual": 768,
+      "scroll": 768,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 1,
+      "inputs": 1,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "result-draft",
+      "actual": 1280,
+      "scroll": 1280,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 1,
+      "inputs": 1,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "result-notifications",
+      "actual": 360,
+      "scroll": 360,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "result-notifications",
+      "actual": 768,
+      "scroll": 768,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "result-notifications",
+      "actual": 1280,
+      "scroll": 1280,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    }
+  ],
+  "modeRequests": {},
+  "mockRequestLog": {},
+  "outsideRequests": [],
+  "browserErrors": []
+}

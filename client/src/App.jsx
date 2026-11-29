@@ -7,6 +7,8 @@ import { InterviewSetup } from './InterviewSetup.jsx';
 import { ApplicationEntry, MyApplication, MyApplications } from './Applicant.jsx';
 import { ApplicationReview } from './Review.jsx';
 import { Schedule } from './Schedule.jsx';
+import { Interviews } from './Interviews.jsx';
+import { Notifications, Results } from './Results.jsx';
 import { SignIn } from './SignIn.jsx';
 import { Arrow, PageState, usePageTitle } from './ui.jsx';
 import { useResource } from './useResource.js';
@@ -119,14 +121,18 @@ function ExecutiveLinks() {
       <Link className="button button-secondary" to={route + '/interview-setup'}>Interview setup</Link>
       <Link className="button button-secondary" to={route + '/applications'}>Application review</Link>
       <Link className="button button-secondary" to={route + '/schedule'}>Interview scheduling</Link>
+      <Link className="button button-secondary" to={route + '/results'}>Recruitment results</Link>
     </nav>
   </section>;
 }
 
 function WorkspaceLinks({ role }) {
   if (role === 'executive') return <ExecutiveLinks />;
-  if (role === 'applicant') return <Link className="button button-secondary" to="/applicant/applications">My applications</Link>;
-  return null;
+  if (role === 'applicant') return <nav className="actions" aria-label="Applicant tasks">
+    <Link className="button button-secondary" to="/applicant/applications">My applications</Link>
+    <Link className="button button-secondary" to="/applicant/notifications">Notifications</Link>
+  </nav>;
+  return <Link className="button button-secondary" to="/interviewer/interviews">My interviews</Link>;
 }
 
 function ApplicationDetailsRoute() {
@@ -157,15 +163,18 @@ export function App() {
           <Route path="executive/campaigns/:campaignId/applications/:applicationId?" element={<ApplicationReview />} />
           <Route path="executive/campaigns/:campaignId/schedule" element={<Schedule key="draft" />} />
           <Route path="executive/campaigns/:campaignId/schedule/confirm" element={<Schedule key="confirm" confirmation />} />
+          <Route path="executive/campaigns/:campaignId/results/:applicationId?" element={<Results />} />
         </Route>
         <Route element={<RequireRole role="applicant" />}>
           <Route path="applicant" element={<Workspace role="applicant" />} />
           <Route path="applicant/apply/:campaignId/:positionId" element={<ApplicationEntry />} />
           <Route path="applicant/applications" element={<MyApplications />} />
           <Route path="applicant/applications/:applicationId" element={<ApplicationDetailsRoute />} />
+          <Route path="applicant/notifications" element={<Notifications />} />
         </Route>
         <Route element={<RequireRole role="interviewer" />}>
           <Route path="interviewer" element={<Workspace role="interviewer" />} />
+          <Route path="interviewer/interviews/:interviewId?" element={<Interviews />} />
         </Route>
         <Route path="*" element={<NotFound />} />
       </Route>

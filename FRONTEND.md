@@ -53,11 +53,17 @@ The values below are fictional PA3 demo credentials. The name in examples is the
 | `/executive/campaigns/:campaignId/applications/:applicationId` | Executive | C7 | Review list calls plus `GET /api/applications/:applicationId`, `GET .../cv`, `PATCH .../screening`. |
 | `/executive/campaigns/:campaignId/schedule` | Executive | C8 | `GET .../schedule`, `GET .../interview-setup`, `GET /api/applications/:applicationId`, `POST .../schedule/generate`, `PATCH .../schedule/assignments/:applicationId`, `PUT .../schedule/draft`, `GET .../schedule.csv`. |
 | `/executive/campaigns/:campaignId/schedule/confirm` | Executive | C9 | `GET .../schedule` and `POST .../schedule/confirm`. A fresh fixture has no generated draft. |
+| `/interviewer/interviews` | Interviewer | C10 | `GET /api/me/interviews` for assigned and confirmed interviews only. |
+| `/interviewer/interviews/:interviewId` | Interviewer | C10 | `GET /api/me/interviews`, authorized PDF from returned `cvPath`, `POST /api/interviews/:interviewId/assessment`. A direct detail route requires a confirmed assignment to the signed-in account. |
+| `/executive/campaigns/:campaignId/results` | Executive | C11 | `GET /api/campaigns/:campaignId/applications?status=shortlisted` for the results list. |
+| `/executive/campaigns/:campaignId/results/:applicationId` | Executive | C11 | `GET /api/applications/:applicationId`, `PUT .../result`, `POST .../result/publish`. Recording requires a confirmed interview with an assessment. |
+| `/applicant/notifications` | Applicant | C11 | `GET /api/me/notifications`. Each notification links to the owned application. |
 | Unmatched route | Public | C2 navigation | Shows a not-found page. No route-specific API call. |
 
 The [C1–C2 browser evidence](checks/pa3-c1-c2/README.md) records the tested routes, viewports, sign-in behavior and mock modes.
 The [C3–C6 browser evidence](checks/pa3-group5.json) records the live-demo campaign, applicant submission and mode checks.
 The [C7–C9 browser evidence](checks/pa3-group6.json) records the review, scheduling, confirmation and mode checks.
+The [C10–C11 browser evidence](checks/pa3-group7.json) records assigned interviews, assessment and duplicate refusal, private drafts and result release.
 
 ## Product owner decisions
 
@@ -69,4 +75,4 @@ The client uses React and React DOM, React Router with BrowserRouter, and Vite. 
 
 ## Not done
 
-C10–C11 and the final integrated browser and HTML-validation checks are pending.
+The final integrated browser and HTML-validation checks are pending.

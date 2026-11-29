@@ -79,7 +79,9 @@ function Detail({ id, campaign, onSaved, close }) {
         {resource.error.status !== 404 && <button className="button" type="button" onClick={resource.retry}>Retry application details</button>}
       </div>}
       {resource.data && (resource.data.application.summary.campaignId === campaign.id
-        ? <ScreenApplication key={id} application={resource.data.application} locked={campaign.locked} onSaved={onSaved} />
+        ? <><ScreenApplication key={id} application={resource.data.application} locked={campaign.locked} onSaved={onSaved} />
+          {resource.data.application.summary.interview && <Link className="text-link"
+            to={executiveCampaignPath(campaign.id) + '/results/' + idPath(id)}>Review recruitment result</Link>}</>
         : <p>This application does not belong to the selected campaign.</p>)}
     </section>
   );

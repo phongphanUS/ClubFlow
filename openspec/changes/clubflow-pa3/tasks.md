@@ -50,9 +50,9 @@ All boxes track actual work. Work one numbered PA3 group at a time and return it
 
 ## 7. Assessments and results (C10–C11)
 
-- [ ] 7.1 Deliver C10 list, assigned CV access and a single assessment. Verify a confirmed assigned interview, duplicate refusal and access refusal for another Interviewer.
-- [ ] 7.2 Deliver C11 draft result, publication and applicant notification. Verify unpublished data stays private, publication changes one application, repeated publication yields no duplicate, and Student A sees the result on the correct record.
-- [ ] 7.3 Verify this group's direct routes, forms and applicable mock modes, document routes and calls, and record a descriptive commit and actual checks.
+- [x] 7.1 Deliver C10 list, assigned CV access and a single assessment. Verify a confirmed assigned interview, duplicate refusal and access refusal for another Interviewer.
+- [x] 7.2 Deliver C11 draft result, publication and applicant notification. Verify unpublished data stays private, publication changes one application, repeated publication yields no duplicate, and Student A sees the result on the correct record.
+- [x] 7.3 Verify this group's direct routes, forms and applicable mock modes, document routes and calls, and record a descriptive commit and actual checks.
 
 ## 8. Integrated acceptance on the submitted build
 
