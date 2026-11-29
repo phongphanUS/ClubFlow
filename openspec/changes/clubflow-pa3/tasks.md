@@ -62,8 +62,8 @@ All boxes track actual work. Work one numbered PA3 group at a time and return it
 
 ## 9. Submission readiness
 
-- [ ] 9.1 Cross-check the English brief, project rules, `FRONTEND.md`, AI log and Git history against all nine criteria. For real assistant mistakes, verify the check, correction request and fix commit. Record incomplete evidence accurately.
-- [ ] 9.2 Have the team review its nine evidence-backed self-assessment rows, verified roster and total. Verify the claimed total matches the final ZIP name.
+- [x] 9.1 Cross-check the English brief, project rules, `FRONTEND.md`, AI log and Git history against all nine criteria. For real assistant mistakes, verify the check, correction request and fix commit. Record incomplete evidence accurately.
+- [x] 9.2 Have the team review its nine evidence-backed self-assessment rows, verified roster and total. Verify the claimed total matches the final ZIP name.
 - [ ] 9.3 Build after the final code change and assemble the PA3 ZIP using the list below. Extract it to a fresh folder and verify all paths, Git history, build files, documented startup and the evidence cited in self-assessment.
 
 ### PA3 ZIP contents
