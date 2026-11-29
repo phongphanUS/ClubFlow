@@ -1,0 +1,299 @@
+{
+  "checks": [
+    "Vite dev proxy returns live campaign JSON",
+    "Public API content, section link, keyboard skip/focus, preserved Apply target, field validation, invalid credentials, single in-flight submit, reload and Back after sign-out",
+    "All three roles, wrong-role refusal, safe return path, session rejection on 401, protected direct links, unknown route",
+    "Slow has one request; error shows retry; public and protected session retry without navigation or re-login",
+    "Empty fixture hides Apply with zero positions; draft stays private"
+  ],
+  "widths": [
+    {
+      "label": "campaign",
+      "actual": 360,
+      "scroll": 360,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0
+    },
+    {
+      "label": "campaign",
+      "actual": 768,
+      "scroll": 768,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0
+    },
+    {
+      "label": "campaign",
+      "actual": 1280,
+      "scroll": 1280,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0
+    },
+    {
+      "label": "sign-in",
+      "actual": 360,
+      "scroll": 360,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 2,
+      "inputs": 2,
+      "minTap": 44,
+      "outside": 0
+    },
+    {
+      "label": "sign-in",
+      "actual": 768,
+      "scroll": 768,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 2,
+      "inputs": 2,
+      "minTap": 44,
+      "outside": 0
+    },
+    {
+      "label": "sign-in",
+      "actual": 1280,
+      "scroll": 1280,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 2,
+      "inputs": 2,
+      "minTap": 44,
+      "outside": 0
+    },
+    {
+      "label": "apply-destination",
+      "actual": 360,
+      "scroll": 360,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0
+    },
+    {
+      "label": "apply-destination",
+      "actual": 768,
+      "scroll": 768,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0
+    },
+    {
+      "label": "apply-destination",
+      "actual": 1280,
+      "scroll": 1280,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0
+    },
+    {
+      "label": "applicant",
+      "actual": 360,
+      "scroll": 360,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0
+    },
+    {
+      "label": "applicant",
+      "actual": 768,
+      "scroll": 768,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0
+    },
+    {
+      "label": "applicant",
+      "actual": 1280,
+      "scroll": 1280,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0
+    },
+    {
+      "label": "role-refusal",
+      "actual": 360,
+      "scroll": 360,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0
+    },
+    {
+      "label": "role-refusal",
+      "actual": 768,
+      "scroll": 768,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0
+    },
+    {
+      "label": "role-refusal",
+      "actual": 1280,
+      "scroll": 1280,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0
+    },
+    {
+      "label": "executive",
+      "actual": 360,
+      "scroll": 360,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0
+    },
+    {
+      "label": "executive",
+      "actual": 768,
+      "scroll": 768,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0
+    },
+    {
+      "label": "executive",
+      "actual": 1280,
+      "scroll": 1280,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0
+    },
+    {
+      "label": "interviewer",
+      "actual": 360,
+      "scroll": 360,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0
+    },
+    {
+      "label": "interviewer",
+      "actual": 768,
+      "scroll": 768,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0
+    },
+    {
+      "label": "interviewer",
+      "actual": 1280,
+      "scroll": 1280,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0
+    },
+    {
+      "label": "not-found",
+      "actual": 360,
+      "scroll": 360,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0
+    },
+    {
+      "label": "not-found",
+      "actual": 768,
+      "scroll": 768,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0
+    },
+    {
+      "label": "not-found",
+      "actual": 1280,
+      "scroll": 1280,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0
+    }
+  ],
+  "modeRequests": {
+    "slow": 1,
+    "error": 1,
+    "empty": 1
+  },
+  "mockRequestLog": {
+    "slow": [
+      "GET /api/campaigns/current 200"
+    ],
+    "error": [
+      "GET /api/campaigns/current 500",
+      "GET /api/auth/me 500",
+      "GET /api/auth/me 500"
+    ],
+    "recovered": [
+      "GET /api/campaigns/current 200",
+      "GET /api/auth/me 200"
+    ],
+    "empty": [
+      "GET /api/campaigns/current 200"
+    ]
+  },
+  "outsideRequests": [],
+  "browserErrors": []
+}

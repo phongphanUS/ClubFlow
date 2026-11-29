@@ -42,6 +42,12 @@ Complete and verify the contract for all 29 approved endpoints, then make its Gi
 
 The user requested the mock against the committed API, all four mode checks and a run of the lecturer's checker, followed by the mock commit. The frontend remains a separate stage.
 
+## 7. Build the React foundation and C1–C2
+
+> apply change clubflow-pa3
+
+The user invoked the next staged OpenSpec group. The scope was React/Vite setup, public campaign, role sign-in and browser checks for C1–C2.
+
 ## Current project references
 
 Use the [project rules](AGENTS.md), [OpenSpec tasks](openspec/changes/clubflow-pa3/tasks.md), [PA3 design and grading matrix](openspec/changes/clubflow-pa3/design.md), and [API contract](docs/api/README.md) as project references for the agreed stack and checks. The Git history keeps the contract, mock and frontend in that order.

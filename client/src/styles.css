@@ -1,0 +1,248 @@
+:root {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #18332f;
+  background: #f5f7f4;
+  font-synthesis: none;
+  line-height: 1.5;
+  --canvas: #f5f7f4;
+  --surface: #ffffff;
+  --muted-surface: #eaf3ed;
+  --ink: #18332f;
+  --muted: #4d6059;
+  --primary: #13634f;
+  --primary-hover: #0c4d3d;
+  --rail: #16382e;
+  --on-rail: #f8fbf7;
+  --on-rail-muted: #d8e7df;
+  --border: #c4d1c8;
+  --control: #70867a;
+  --focus: #8b401f;
+  --danger: #8c2930;
+  --danger-surface: #fbecee;
+  --radius: 1rem;
+  --small-radius: 0.5rem;
+  --target: 2.75rem;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-inline-size: 0; }
+h1, h2, h3, h4, p, dl, dd { margin: 0; }
+h1, h2, h3, h4 { overflow-wrap: anywhere; line-height: 1.15; }
+h1, h2 { text-wrap: balance; }
+h1 { font-size: clamp(2.1rem, 5vw, 3.85rem); letter-spacing: -0.035em; }
+h2 { font-size: clamp(1.3rem, 3vw, 1.75rem); letter-spacing: -0.025em; }
+h3 { font-size: 1.13rem; }
+h4 { font-size: 1.25rem; letter-spacing: -0.018em; }
+p, dd { overflow-wrap: anywhere; }
+button, input { font: inherit; }
+a { color: var(--primary); }
+a, button { touch-action: manipulation; }
+button { cursor: pointer; }
+::selection { color: var(--ink); background: #c4e8d4; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+
+.container {
+  inline-size: min(70rem, 100% - clamp(2rem, 7vw, 5rem));
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: fixed;
+  inset-block-start: 0.5rem;
+  inset-inline-start: 0.5rem;
+  z-index: 2;
+  min-block-size: var(--target);
+  padding: 0.6rem 1rem;
+  border-radius: var(--small-radius);
+  background: var(--surface);
+  transform: translateY(-160%);
+}
+
+.skip-link:focus { transform: translateY(0); }
+
+.site-header { background: var(--surface); border-block-end: 1px solid var(--border); }
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  column-gap: 0.75rem;
+  row-gap: 0.25rem;
+  min-block-size: 4.25rem;
+  padding-block: 0.45rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-block-size: var(--target);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 1.2rem;
+  font-weight: 780;
+  letter-spacing: -0.025em;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: 0.5rem;
+  color: var(--on-rail);
+  background: var(--rail);
+  font-size: 1.1rem;
+}
+
+.site-nav { display: flex; align-items: center; flex-wrap: wrap; gap: clamp(0.5rem, 2vw, 1.25rem); }
+
+.button, .text-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--target);
+  gap: 0.65rem;
+  font-weight: 670;
+  text-underline-offset: 0.25em;
+}
+
+.button {
+  padding: 0.58rem 1rem;
+  border: 1px solid transparent;
+  border-radius: var(--small-radius);
+  background: var(--primary);
+  color: #ffffff;
+  text-decoration: none;
+  text-align: center;
+}
+
+.button:hover { background: var(--primary-hover); }
+.button:disabled { cursor: wait; background: #dce9e0; color: #40554a; }
+.button-secondary { color: var(--primary); background: var(--surface); border-color: var(--control); }
+.button-secondary:hover { background: var(--muted-surface); }
+.button-light { background: #e2f1e7; color: #164838; }
+.button-light:hover { background: #c8e9d5; }
+.button-light:focus-visible { outline-color: #ffedc5; }
+.text-link:hover { color: var(--primary-hover); }
+.arrow { flex: none; inline-size: 0.5em; block-size: 0.5em; border: solid currentColor; border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); }
+
+.main-content { padding-block: clamp(1.25rem, 4vw, 3rem) clamp(3rem, 6vw, 5rem); }
+
+.campaign-hero {
+  display: grid;
+  gap: clamp(1.5rem, 4.8vw, 4rem);
+  padding: clamp(1.35rem, 5vw, 3.65rem);
+  border-radius: var(--radius);
+  background: var(--rail);
+  color: var(--on-rail);
+}
+
+.campaign-intro { align-self: center; }
+.campaign-intro h1 { max-inline-size: 16ch; }
+.campaign-intro p { max-inline-size: 58ch; margin-block: 1rem 1.5rem; color: var(--on-rail-muted); font-size: 1.12rem; }
+.campaign-dates {
+  padding: clamp(1rem, 2.4vw, 1.5rem);
+  align-self: center;
+  border-radius: var(--small-radius);
+  background: #eef6f0;
+  color: var(--ink);
+}
+
+.phase-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block-end: 0.65rem;
+  color: var(--primary-hover);
+  font-size: 0.875rem;
+  font-weight: 720;
+}
+
+.phase-label span { inline-size: 0.45rem; block-size: 0.45rem; border-radius: 50%; background: currentColor; }
+.phase-closed { color: var(--danger); }
+.phase-not_open { color: #694915; }
+.campaign-dates h2 { font-size: 1.27rem; text-wrap: wrap; }
+.campaign-dates dl { margin-block: 0.85rem 0.65rem; }
+.campaign-dates dl > div { padding-block: 0.5rem; border-block-end: 1px solid var(--border); }
+.campaign-dates dd { font-weight: 650; font-variant-numeric: tabular-nums; }
+dt, .time-zone { color: var(--muted); font-size: 0.875rem; }
+
+.instructions {
+  display: grid;
+  gap: 0.4rem 2rem;
+  align-items: baseline;
+  padding-block: 1.5rem;
+  border-block-end: 1px solid var(--border);
+}
+.instructions h2 { font-size: 1.25rem; }
+.instructions p { color: var(--muted); white-space: pre-line; max-inline-size: 70ch; }
+
+.positions { margin-block-start: 2.25rem; scroll-margin-block-start: 1rem; }
+.section-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.3rem 1rem; }
+.section-heading p { color: var(--muted); font-variant-numeric: tabular-nums; }
+.department { margin-block-start: 1.25rem; }
+.department h3 { margin-block-end: 0.65rem; }
+.position-list { margin: 0; padding: 0; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); list-style: none; }
+.position-row { display: grid; gap: 1rem; padding: clamp(1.05rem, 3.2vw, 1.6rem); }
+.position-row + .position-row { border-block-start: 1px solid var(--border); }
+.position-info p { margin-block-start: 0.5rem; color: var(--muted); white-space: pre-line; }
+.position-info strong { color: var(--ink); font-weight: 650; }
+.position-action { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.position-action p { color: var(--muted); font-weight: 620; font-variant-numeric: tabular-nums; }
+.empty-positions { padding-block: 1.2rem; color: var(--muted); }
+
+.auth-page, .page-state, .workspace {
+  display: grid;
+  gap: 1.5rem;
+  margin-block-start: clamp(0.5rem, 3vw, 2.25rem);
+}
+.auth-page { max-inline-size: 31rem; margin-inline: auto; }
+.auth-header h1 { margin-block-start: 0.5rem; }
+.auth-header p, .page-state p, .workspace-intro p { margin-block-start: 0.6rem; color: var(--muted); max-inline-size: 65ch; }
+.sign-in-form, .account-details {
+  display: grid;
+  gap: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: clamp(1.05rem, 4vw, 1.85rem);
+}
+.field { display: grid; gap: 0.35rem; min-inline-size: 0; }
+.field label { font-weight: 660; }
+.field input {
+  inline-size: 100%;
+  min-block-size: 3rem;
+  border: 1px solid var(--control);
+  border-radius: var(--small-radius);
+  color: var(--ink);
+  background: var(--surface);
+  caret-color: var(--primary);
+  padding: 0.6rem 0.75rem;
+}
+.field input[aria-invalid="true"] { border-color: var(--danger); }
+.field-error, .form-error { color: var(--danger); }
+.form-error { padding: 0.65rem 0.85rem; border-radius: var(--small-radius); background: var(--danger-surface); }
+.sign-in-action .button { inline-size: 100%; }
+.page-state, .workspace { max-inline-size: 48rem; }
+.page-state .button, .workspace .button { justify-self: start; }
+.page-state p + .button, .workspace-intro .button { margin-block-start: 1rem; }
+.account-details dl { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; }
+.account-details dd { font-weight: 650; }
+.session-error { display: grid; gap: 0.75rem; padding: 1rem; border-radius: var(--small-radius); background: var(--danger-surface); color: var(--danger); }
+
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+@media (min-width: 44rem) {
+  .campaign-hero { grid-template-columns: minmax(0, 1.55fr) minmax(14rem, 1fr); }
+  .instructions { grid-template-columns: 10rem minmax(0, 1fr); }
+  .position-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .position-action { flex-direction: column; align-items: flex-end; align-self: center; }
+}

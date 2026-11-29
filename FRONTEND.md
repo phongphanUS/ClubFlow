@@ -1,6 +1,6 @@
 # ClubFlow PA3 frontend guide
 
-The local PA3 mock serves all 29 documented endpoints. The React build is pending.
+The PA3 React foundation, public campaign and role sign-in are available. The mock serves all 29 documented endpoints.
 
 ## Team
 
@@ -13,7 +13,9 @@ The local PA3 mock serves all 29 documented endpoints. The React build is pendin
 
 Run `node mock/server.mjs` from the repository root. It starts on loopback port 3001 in normal mode with the standard fixture. Set `PORT` before launch if the default port is occupied. Set `MOCK_MODE` to `normal`, `slow`, `error` or `empty` before launch. Restarting resets the records and preserves the demo tokens. Run `node --test mock/mock.test.mjs` for the local HTTP checks.
 
-When the client is available, enter `client/` in a separate terminal and run `npm ci` then `npm run dev`. For the submission build, use `npm run build` then `npx vite preview` in `client/`.
+Use Node 22.12 or newer. Start the mock, then enter `client/` in a separate terminal and run `npm ci` followed by `npm run dev`. For the built frontend, run `npm run build` and then `npm run preview`. Open the loopback address printed by Vite. Both servers proxy `/api` to `http://127.0.0.1:3001` by default.
+
+If port 3001 is occupied, set `PORT` in the mock terminal and set `CLUBFLOW_API_TARGET` to the matching loopback URL in the client terminal before starting Dev or Preview. In PowerShell, for example, set `$env:PORT = '3301'` in the mock terminal and `$env:CLUBFLOW_API_TARGET = 'http://127.0.0.1:3301'` in the client terminal.
 
 For the live creation walkthrough, restart the mock with `MOCK_SCENARIO=live-demo`. It starts without a campaign or applications. Return to the standard fixture for the lecturer checker and seeded direct-route checks.
 
@@ -33,7 +35,17 @@ The values below are fictional PA3 demo credentials. The name in examples is the
 
 ## Routes
 
-Add the verified browser paths, roles, C1–C11 steps and endpoint dependencies as the screens are delivered.
+| Route | Access | Step | API |
+| --- | --- | --- | --- |
+| `/` | Public | C1 | `GET /api/campaigns/current` |
+| `/sign-in` | Signed out | C2 | `POST /api/auth/login`. Accepts an optional `next` path for a protected route. |
+| `/executive` | Executive | C2 | `GET /api/auth/me` when checking a restored session. |
+| `/applicant` | Applicant | C2 | `GET /api/auth/me` when checking a restored session. |
+| `/interviewer` | Interviewer | C2 | `GET /api/auth/me` when checking a restored session. |
+| `/applicant/apply/:campaignId/:positionId` | Applicant | C1–C2 handoff | `GET /api/campaigns/current` for the selected position. The C5 form is pending. |
+| Unmatched route | Public | C2 navigation | Shows a not-found page. No route-specific API call. |
+
+The [C1–C2 browser evidence](checks/pa3-c1-c2/README.md) records the tested routes, viewports, sign-in behavior and mock modes.
 
 ## Product owner decisions
 
@@ -41,8 +53,8 @@ The contract uses the PA3 rubric and the final brief. No separately posted produ
 
 ## Libraries
 
-The mock uses only Node's built-in modules. React, Vite and React Router are planned for the client. Record their actual use when the client is implemented.
+The client uses React and React DOM, React Router with BrowserRouter, and Vite. Styles are plain CSS. The browser bundle needs no external resources. The mock uses only Node's built-in modules.
 
 ## Not done
 
-The C1–C11 browser routes, browser acceptance and compiled frontend are pending.
+C3–C11 and the final integrated browser and HTML-validation checks are pending. The current build covers C1–C2 only.

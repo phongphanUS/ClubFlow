@@ -1,0 +1,123 @@
+import { useEffect, useRef, useState } from 'react';
+import { Link, Navigate, useLocation } from 'react-router';
+import { roleHomes, useAuth } from './auth.jsx';
+import { Arrow, PageState, usePageTitle } from './ui.jsx';
+
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const fields = ['email', 'password'];
+const protectedPath = /^\/(?:executive|interviewer|applicant)(?:\/|$)/;
+
+function returnPath(search) {
+  const requested = new URLSearchParams(search).get('next');
+  if (!requested || !protectedPath.test(requested.split(/[?#]/, 1)[0]) || requested.includes('\\')) return null;
+  const url = new URL(requested, window.location.origin);
+  return url.origin === window.location.origin && protectedPath.test(url.pathname)
+    ? url.pathname + url.search + url.hash
+    : null;
+}
+
+function validate({ email, password }) {
+  const issues = {};
+  if (!email) issues.email = 'Enter your email address.';
+  else if (email.length > 254 || !emailPattern.test(email)) issues.email = 'Enter a valid email address.';
+  if (!password) issues.password = 'Enter your password.';
+  else if (Array.from(password).length > 128) issues.password = 'Use a password of 128 characters or fewer.';
+  return issues;
+}
+
+function SignInForm({ signIn, returning }) {
+  usePageTitle('Sign in');
+  const [credentials, setCredentials] = useState({ email: '', password: '' });
+  const [errors, setErrors] = useState({});
+  const [message, setMessage] = useState('');
+  const [pending, setPending] = useState(false);
+  const form = useRef(null);
+  const pendingRequest = useRef(null);
+
+  useEffect(() => () => pendingRequest.current?.abort(), []);
+
+  function edit(event) {
+    const { name, value } = event.target;
+    setCredentials((current) => ({ ...current, [name]: value }));
+    setErrors((current) => ({ ...current, [name]: undefined }));
+    setMessage('');
+  }
+
+  function focusError(issues) {
+    const first = fields.find((name) => issues[name]);
+    if (first) form.current?.elements.namedItem(first)?.focus();
+  }
+
+  async function submit(event) {
+    event.preventDefault();
+    if (pendingRequest.current) return;
+    const input = { email: credentials.email.trim(), password: credentials.password };
+    const issues = validate(input);
+    setErrors(issues);
+    setMessage('');
+    if (Object.keys(issues).length) {
+      focusError(issues);
+      return;
+    }
+
+    const controller = new AbortController();
+    pendingRequest.current = controller;
+    setPending(true);
+    try {
+      await signIn(input, controller.signal);
+    } catch (error) {
+      if (!controller.signal.aborted) {
+        const fieldErrors = error.fields ?? {};
+        setErrors(fieldErrors);
+        setMessage(error.message);
+        focusError(fieldErrors);
+      }
+    } finally {
+      pendingRequest.current = null;
+      if (!controller.signal.aborted) setPending(false);
+    }
+  }
+
+  return (
+    <section className="auth-page" aria-labelledby="sign-in-heading">
+      <div className="auth-header">
+        <Link className="text-link" to="/">Back to campaign</Link>
+        <h1 id="sign-in-heading">Sign in</h1>
+        <p>{returning
+          ? 'Sign in to continue to the page you were trying to open.'
+          : 'Use your ClubFlow account to open your workspace.'}</p>
+      </div>
+      <form className="sign-in-form" ref={form} noValidate onSubmit={submit} aria-busy={pending}>
+        <div className="field">
+          <label htmlFor="email">Email address</label>
+          <input id="email" name="email" type="email" autoComplete="username" required value={credentials.email}
+            onChange={edit} aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? 'email-error' : undefined} />
+          {errors.email && <p className="field-error" id="email-error" role="alert">{errors.email}</p>}
+        </div>
+        <div className="field">
+          <label htmlFor="password">Password</label>
+          <input id="password" name="password" type="password" autoComplete="current-password" required
+            value={credentials.password} onChange={edit} aria-invalid={Boolean(errors.password)}
+            aria-describedby={errors.password ? 'password-error' : undefined} />
+          {errors.password && <p className="field-error" id="password-error" role="alert">{errors.password}</p>}
+        </div>
+        {message && <p className="form-error" role="alert">{message}</p>}
+        <div className="sign-in-action">
+          <button className="button" type="submit" disabled={pending}>
+            {pending ? 'Signing in…' : 'Sign in'} {!pending && <Arrow />}
+          </button>
+          <span role="status" className="visually-hidden">{pending ? 'Signing in, please wait.' : ''}</span>
+        </div>
+      </form>
+    </section>
+  );
+}
+
+export function SignIn() {
+  const { search } = useLocation();
+  const { user, checking, signIn } = useAuth();
+  const returning = returnPath(search);
+  if (checking) return <PageState title="Checking session" kind="loading" />;
+  if (user) return <Navigate to={returning ?? roleHomes[user.role]} replace />;
+  return <SignInForm signIn={signIn} returning={Boolean(returning)} />;
+}
