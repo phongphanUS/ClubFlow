@@ -89,6 +89,7 @@ function SignInForm({ signIn, returning }) {
           ? 'Sign in to continue to the page you were trying to open.'
           : 'Use your ClubFlow account to open your workspace.'}</p>
       </div>
+      <div className="auth-body">
       <form className="sign-in-form" ref={form} noValidate onSubmit={submit} aria-busy={pending}>
         <div className="field">
           <label htmlFor="email">Email address or demo ID</label>
@@ -111,6 +112,15 @@ function SignInForm({ signIn, returning }) {
           <span role="status" className="visually-hidden">{pending ? 'Signing in, please wait.' : ''}</span>
         </div>
       </form>
+      <aside className="auth-workspaces" aria-labelledby="auth-workspaces-heading">
+        <h2 id="auth-workspaces-heading">What you can do after signing in</h2>
+        <dl>
+          <div><dt>Applicant</dt><dd>Apply for a position and track your application.</dd></div>
+          <div><dt>Executive</dt><dd>Run the recruitment campaign and publish results.</dd></div>
+          <div><dt>Interviewer</dt><dd>View assigned interviews and submit assessments.</dd></div>
+        </dl>
+      </aside>
+      </div>
     </section>
   );
 }

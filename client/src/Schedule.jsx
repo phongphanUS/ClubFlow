@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { useAuth } from './auth.jsx';
 import { FileAction } from './FileAction.jsx';
@@ -7,7 +7,6 @@ import { PageHeading, ResourceState } from './ui.jsx';
 import { useResource } from './useResource.js';
 import { applicationApiPath, campaignApiPath, dateTime, executiveCampaignPath, idPath, localDateTime, slotLabel } from './workflow.js';
 
-const scheduleLabels = { not_generated: 'Not generated', draft: 'Draft', confirmed: 'Confirmed' };
 const rowLabels = { proposed: 'Proposed', unassigned: 'Unassigned', conflict: 'Conflict', confirmed: 'Confirmed' };
 const blockerLabels = {
   applications_open: 'Close applications before confirming.',
@@ -50,6 +49,7 @@ function ScheduleRows({ rows, onEdit }) {
                 </ul>}
               </td>
               {onEdit && <td><button type="button" className="button button-secondary"
+                id={'assignment-control-' + idPath(applicationId)}
                 aria-label={key + ' ' + applicationId} onClick={() => onEdit(applicationId)}>{key}</button></td>}
             </tr>;
           })}
@@ -193,9 +193,14 @@ function AssignmentForm({ row, application, setup, schedule, path, onUpdated, cl
 function AssignmentPanel({ row, close, ...props }) {
   const { authorizedRequest } = useAuth();
   const resource = useResource(applicationApiPath(row.applicationId), authorizedRequest);
+  const heading = useRef(null);
+  useEffect(() => {
+    heading.current?.focus({ preventScroll: true });
+    heading.current?.scrollIntoView({ block: 'nearest' });
+  }, []);
   return (
     <section className="form-section" aria-labelledby="assignment-heading">
-      <h2 id="assignment-heading">{row.status === 'unassigned' ? 'Assign a slot to ' : 'Edit assignment for '}{row.applicationId}</h2>
+      <h2 id="assignment-heading" ref={heading} tabIndex={-1}>{row.status === 'unassigned' ? 'Assign a slot to ' : 'Edit assignment for '}{row.applicationId}</h2>
       {resource.loading && <p role="status">Loading the applicant's availability…</p>}
       {resource.error && <div className="stack"><p className="form-error" role="alert">{resource.error.message}</p>
         <button className="button button-secondary" type="button" onClick={resource.retry}>Retry availability</button>
@@ -214,6 +219,12 @@ function Draft({ initial, setup, path, reload }) {
   const root = executiveCampaignPath(schedule.campaignId);
   const row = schedule.rows.find(({ applicationId }) => applicationId === editId);
   const readOnly = schedule.state === 'confirmed';
+  const hasDraft = schedule.state !== 'not_generated';
+
+  function closeAssignment() {
+    document.getElementById('assignment-control-' + idPath(editId))?.focus();
+    setEditId(null);
+  }
 
   function save() {
     action.run(async () => {
@@ -224,34 +235,40 @@ function Draft({ initial, setup, path, reload }) {
 
   return <div className="workflow">
     <PageHeading title="Interview scheduling" back={{ to: root + '/applications', label: 'Application review' }}
-      actions={<Link className="button button-secondary" to={root + '/schedule/confirm'}>Review confirmation</Link>}>
-      {readOnly ? 'Confirmed schedule · read only' : scheduleLabels[schedule.state]}
+      actions={hasDraft && <Link className="button button-secondary" to={root + '/schedule/confirm'}>Review confirmation</Link>}>
+      {readOnly ? 'Confirmed schedule · read only' : hasDraft ? 'Review draft assignments before confirming the schedule.'
+        : 'Generate a draft to start assigning interviews to shortlisted candidates.'}
     </PageHeading>
-    <Counts schedule={schedule} />
+    {hasDraft && <Counts schedule={schedule} />}
     {!readOnly && <GenerateForm schedule={schedule} setup={setup} setSchedule={setSchedule} path={path}
       onGenerate={() => { setEditId(null); setNotice(''); }} />}
-    <section className="stack" aria-labelledby="schedule-rows">
+    {!hasDraft && <div>
+      <p className="hint">No shortlisted applications are scheduled in this view.</p>
+      <Link className="text-link" to={root + '/schedule/confirm'}>Review confirmation</Link>
+    </div>}
+    {hasDraft && <section className="stack" aria-labelledby="schedule-rows">
       <div className="heading-row"><h2 id="schedule-rows">{readOnly ? 'Confirmed interviews' : 'Draft assignments'}</h2>
-        {schedule.state !== 'not_generated' && <FileAction path={path + '.csv'} filename="interview-schedule.csv" label="Export schedule CSV" />}
+        <FileAction path={path + '.csv'} filename="interview-schedule.csv" label="Export schedule CSV" />
       </div>
       {(schedule.settings || schedule.confirmedAt) && <p>
         {schedule.settings.date} · {schedule.settings.startTime}–{schedule.settings.endTime} Vietnam time · {schedule.settings.durationMinutes} minute slots
       </p>}
       {schedule.state === 'draft' && <p>{schedule.savedRevision === schedule.revision ? 'Current revision saved.' : 'Changes are not saved to the draft.'}</p>}
       <ScheduleRows rows={schedule.rows} onEdit={schedule.state === 'draft' ? setEditId : undefined} />
-    </section>
+    </section>}
     {row && !readOnly && <AssignmentPanel key={row.applicationId} row={row} setup={setup} schedule={schedule} path={path}
-      close={() => setEditId(null)} reload={reload} onUpdated={(updated, message) => {
-        setSchedule(updated); setEditId(null); setNotice(message);
+      close={closeAssignment} reload={reload} onUpdated={(updated, message) => {
+        setSchedule(updated); closeAssignment(); setNotice(message);
       }} />}
     {notice && <p className="notice" role="status">{notice}</p>}
     {schedule.state === 'draft' && <>
       <FormFeedback action={action} />
-      <div className="actions">
+      <div className="actions action-footer">
         <button className="button" type="button" disabled={action.pending} onClick={save}>{action.pending ? 'Saving…' : 'Save Changes'}</button>
         {action.error?.code === 'stale_schedule' && <button className="button button-secondary" type="button" onClick={reload}>Reload schedule</button>}
       </div>
     </>}
+    {readOnly && <div><Link className="button" to={root + '/results'}>Continue to recruitment results</Link></div>}
   </div>;
 }
 
@@ -272,7 +289,6 @@ function Confirm({ initial, path, reload }) {
     <PageHeading title="Schedule confirmation" back={{ to: root + '/schedule', label: 'Interview scheduling' }}>
       {locked ? 'Confirmed · read only' : 'Review readiness before confirming the interview schedule.'}
     </PageHeading>
-    <Counts schedule={schedule} />
     <section className="form-section">
       <h2>{locked ? 'Confirmed schedule' : 'Confirmation readiness'}</h2>
       {locked ? <p>Confirmed at {dateTime(schedule.confirmedAt)} Vietnam time. Applicants and assigned interviewers can now see their interview details.</p>
@@ -290,6 +306,7 @@ function Confirm({ initial, path, reload }) {
       </button>}
       {action.error?.code === 'stale_schedule' && <button className="button button-secondary" type="button" onClick={reload}>Reload schedule</button>}
     </section>
+    {schedule.state !== 'not_generated' && <Counts schedule={schedule} />}
     <section className="stack"><h2>Assignments</h2><ScheduleRows rows={schedule.rows} /></section>
   </div>;
 }

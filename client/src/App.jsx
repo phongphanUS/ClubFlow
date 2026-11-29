@@ -1,5 +1,5 @@
-import { startTransition } from 'react';
-import { Link, Navigate, Outlet, Route, Routes, useLocation, useNavigate } from 'react-router';
+import { startTransition, useId, useState } from 'react';
+import { Link, matchPath, NavLink, Navigate, Outlet, Route, Routes, useLocation, useMatch, useNavigate, useOutletContext } from 'react-router';
 import { roleHomes, useAuth } from './auth.jsx';
 import { PublicCampaign } from './Campaign.jsx';
 import { CampaignEditor, NewCampaign } from './CampaignEditor.jsx';
@@ -10,14 +10,32 @@ import { Schedule } from './Schedule.jsx';
 import { Interviews } from './Interviews.jsx';
 import { Notifications, Results } from './Results.jsx';
 import { SignIn } from './SignIn.jsx';
-import { Arrow, PageState, usePageTitle } from './ui.jsx';
+import { Arrow, PageHeading, PageState } from './ui.jsx';
 import { useResource } from './useResource.js';
-import { executiveCampaignPath } from './workflow.js';
+import { campaignPhases, executiveCampaignPath } from './workflow.js';
 
 const roleLabels = {
   executive: 'Executive',
   applicant: 'Applicant',
   interviewer: 'Interviewer',
+};
+
+const campaignSteps = [
+  { path: '', menu: 'Campaign settings', label: 'Campaign editor', description: 'Set the application dates, positions and quotas, then publish the campaign.' },
+  { path: '/interview-setup', menu: 'Slots and interviewers', label: 'Interview setup', description: 'Set the interview slots, eligible interviewers and rooms.' },
+  { path: '/applications', menu: 'Screening', label: 'Application review', description: 'Read CVs, record notes and shortlist candidates.' },
+  { path: '/schedule', menu: 'Schedule', label: 'Interview scheduling', description: 'Assign shortlisted candidates and confirm the schedule after applications close.' },
+  { path: '/results', menu: 'Results', label: 'Recruitment results', description: 'Review interview assessments and publish applicant decisions.' },
+];
+
+const roleTasks = {
+  applicant: [
+    { path: '/applicant/applications', menu: 'Applications', label: 'My applications', description: 'Track each application, interview details and your result.' },
+    { path: '/applicant/notifications', menu: 'Updates', label: 'Notifications', description: 'Read updates about interview schedules and published results.' },
+  ],
+  interviewer: [
+    { path: '/interviewer/interviews', menu: 'Assigned interviews', label: 'My interviews', description: 'Open your confirmed interviews, download CVs and record assessments.' },
+  ],
 };
 
 function Layout() {
@@ -30,18 +48,24 @@ function Layout() {
       navigate('/', { replace: true });
     });
   }
+  function skipWorkspaceMenu(event) {
+    const content = document.getElementById('workspace-content');
+    if (!content) return;
+    event.preventDefault();
+    content.focus();
+  }
   return (
     <>
-      <a className="skip-link" href="#main-content">Skip to content</a>
+      <a className="skip-link" href="#main-content" onClick={skipWorkspaceMenu}>Skip to content</a>
       <header className="site-header">
         <div className="container header-inner">
           <Link className="brand" to="/" aria-label="ClubFlow campaign">
             <span className="brand-mark" aria-hidden="true">C</span>ClubFlow
           </Link>
-          <nav className="site-nav" aria-label="Main navigation">
+          <nav className="site-nav" aria-label="Site navigation">
             {user && !checking ? (
               <>
-                <Link className="text-link" to={roleHomes[user.role]}>Workspace</Link>
+                <NavLink className="header-link" to={roleHomes[user.role]} end>Workspace</NavLink>
                 <button type="button" className="button button-secondary" onClick={leave}>Sign out</button>
               </>
             ) : !checking && pathname !== '/sign-in' && <Link className="button button-secondary" to="/sign-in">Sign in</Link>}
@@ -66,74 +90,152 @@ function RequireRole({ role }) {
   if (user.role !== role) {
     return <Navigate to={roleHomes[user.role]} replace state={{ restrictedRoute: true }} />;
   }
-  return <Outlet />;
+  return <WorkspaceShell role={role} />;
+}
+
+function WorkspaceMenu({ user, campaignRoot, isNew }) {
+  const [expanded, setExpanded] = useState(false);
+  const role = user.role;
+  const steps = role === 'executive' ? (campaignRoot ? campaignSteps : []) : roleTasks[role];
+
+  function followLink(event) {
+    if (!expanded || !event.target.closest('a') || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    setExpanded(false);
+    window.requestAnimationFrame(() => {
+      const content = document.getElementById('workspace-content') ?? document.getElementById('main-content');
+      content?.focus();
+    });
+  }
+
+  return (
+    <div className="workspace-menu">
+      <div className="workspace-identity">
+        <strong>{roleLabels[role]}</strong>
+        <span>{user.name}</span>
+        <span className="workspace-email">{user.email}</span>
+      </div>
+      <button type="button" className="workspace-menu-toggle"
+        aria-controls="workspace-navigation" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
+        Workspace menu <span aria-hidden="true" />
+      </button>
+      <nav className={'workspace-navigation' + (expanded ? ' is-expanded' : '')}
+        id="workspace-navigation" aria-label={roleLabels[role] + ' workspace navigation'} onClick={followLink}>
+        <NavLink end to={roleHomes[role]}>Overview</NavLink>
+        {steps.length > 0 && <ul className="workspace-menu-list">
+          {steps.map(({ path, menu }) => (
+            <li key={path}>
+              <NavLink to={(campaignRoot ?? '') + path} end={!path}>
+                {menu}
+              </NavLink>
+            </li>
+          ))}
+        </ul>}
+        {isNew && <NavLink to="/executive/campaigns/new" end>Create campaign</NavLink>}
+        <NavLink className="workspace-public" to="/" end>Public campaign <Arrow /></NavLink>
+      </nav>
+    </div>
+  );
+}
+
+function WorkspaceShell({ role }) {
+  const { user, authorizedRequest } = useAuth();
+  const { pathname } = useLocation();
+  const campaignMatch = useMatch('/executive/campaigns/:campaignId/*');
+  const home = Boolean(matchPath(roleHomes[role], pathname));
+  const campaigns = useResource(role === 'executive' && home ? '/api/campaigns' : null, authorizedRequest);
+  const draft = Boolean(matchPath('/executive/campaigns/new', pathname));
+  const campaignId = home ? campaigns.data?.items[0]?.id
+    : role === 'executive' && !draft ? campaignMatch?.params.campaignId
+    : null;
+  const campaignRoot = campaignId ? executiveCampaignPath(campaignId) : null;
+
+  return (
+    <div className="workspace-shell">
+      <WorkspaceMenu key={pathname} user={user} campaignRoot={campaignRoot}
+        isNew={draft || (role === 'executive' && home && campaigns.data?.items.length === 0)} />
+      <div className="workspace-content" id="workspace-content" tabIndex={-1}>
+        <Outlet context={campaigns} />
+      </div>
+    </div>
+  );
 }
 
 function Workspace({ role }) {
-  const title = roleLabels[role] + ' workspace';
-  const { user, verificationError, retryVerification } = useAuth();
+  const { verificationError, retryVerification } = useAuth();
   const { state } = useLocation();
-  usePageTitle(title);
+  const title = roleLabels[role] + ' workspace';
 
   return (
-    <section className="workspace" aria-labelledby="workspace-heading">
-      <div className="workspace-intro">
-        <h1 id="workspace-heading">{title}</h1>
-        <p>Signed in as <strong>{user.name}</strong>.</p>
-        <Link className="button" to="/">View public campaign <Arrow /></Link>
-      </div>
+    <div className="workflow workspace-overview">
+      <PageHeading title={title} actions={role !== 'applicant' &&
+        <Link className="button button-secondary" to="/">View public campaign <Arrow /></Link>}>
+        {role === 'executive' ? 'Manage recruitment from the campaign draft to published results.'
+          : role === 'applicant' ? 'Find a position or check the progress of an application.'
+          : 'See confirmed interviews and complete candidate assessments.'}
+      </PageHeading>
       {state?.restrictedRoute && <p className="notice" role="status">
         This page is restricted to another role. You are back in your workspace.
       </p>}
-      <section className="account-details" aria-labelledby="account-heading">
-        <h2 id="account-heading">Your account</h2>
-        <dl>
-          <div><dt>Email</dt><dd>{user.email}</dd></div>
-          <div><dt>Role</dt><dd>{roleLabels[role]}</dd></div>
-        </dl>
-      </section>
-      <WorkspaceLinks role={role} />
       {verificationError && (
         <div className="session-error">
           <p role="alert">We could not verify your session. {verificationError}</p>
           <button className="button button-secondary" type="button" onClick={retryVerification}>Try again</button>
         </div>
       )}
-    </section>
+      {role === 'executive' ? <ExecutiveOverview /> : <PersonalOverview role={role} />}
+    </div>
   );
 }
 
-function ExecutiveLinks() {
-  const { authorizedRequest } = useAuth();
-  const { data, loading, error, retry } = useResource('/api/campaigns', authorizedRequest);
+function ExecutiveOverview() {
+  const { data, loading, error, retry } = useOutletContext();
   if (loading) return <p role="status">Loading your campaign…</p>;
   if (error) return <div className="session-error">
     <p role="alert">{error.message}</p>
     <button type="button" className="button button-secondary" onClick={retry}>Retry campaign list</button>
   </div>;
   const campaign = data.items[0];
-  if (!campaign) return <div className="stack"><p>No campaign is listed.</p>
-    <Link className="button" to="/executive/campaigns/new">New campaign</Link></div>;
+  if (!campaign) return <section className="form-section workspace-empty">
+    <h2>No campaign is listed.</h2>
+    <p>Set the application dates and add positions to your first draft.</p>
+    <div><Link className="button" to="/executive/campaigns/new">New campaign <Arrow /></Link></div>
+  </section>;
   const route = executiveCampaignPath(campaign.id);
-  return <section className="form-section">
-    <h2>{campaign.name || 'Campaign draft'}</h2>
-    <nav className="actions" aria-label="Manage campaign">
-      <Link className="button" to={route}>Campaign editor</Link>
-      <Link className="button button-secondary" to={route + '/interview-setup'}>Interview setup</Link>
-      <Link className="button button-secondary" to={route + '/applications'}>Application review</Link>
-      <Link className="button button-secondary" to={route + '/schedule'}>Interview scheduling</Link>
-      <Link className="button button-secondary" to={route + '/results'}>Recruitment results</Link>
-    </nav>
+  return <section className="campaign-workflow has-steps" aria-labelledby="campaign-workflow-title">
+    <div className="campaign-workflow-heading">
+      <h2 id="campaign-workflow-title">{campaign.name || 'Campaign draft'}</h2>
+      <p className="status-chip">
+        {campaign.locked ? 'Schedule confirmed' : campaign.status === 'draft' ? 'Draft campaign' : campaignPhases[campaign.applicationState]}
+      </p>
+    </div>
+    <ol className="task-list numbered">
+      {campaignSteps.map(({ path, label, description }) => (
+        <TaskRow key={path} to={route + path} label={label} description={description} />
+      ))}
+    </ol>
   </section>;
 }
 
-function WorkspaceLinks({ role }) {
-  if (role === 'executive') return <ExecutiveLinks />;
-  if (role === 'applicant') return <nav className="actions" aria-label="Applicant tasks">
-    <Link className="button button-secondary" to="/applicant/applications">My applications</Link>
-    <Link className="button button-secondary" to="/applicant/notifications">Notifications</Link>
-  </nav>;
-  return <Link className="button button-secondary" to="/interviewer/interviews">My interviews</Link>;
+function TaskRow({ to, label, description }) {
+  const descriptionId = useId();
+  return <li>
+    <Link to={to} aria-label={label} aria-describedby={descriptionId}>
+      <span><strong>{label}</strong><span className="task-description" id={descriptionId}>{description}</span></span>
+      <Arrow />
+    </Link>
+  </li>;
+}
+
+function PersonalOverview({ role }) {
+  return <section className="campaign-workflow" aria-labelledby="personal-tasks">
+    <div className="campaign-workflow-heading"><h2 id="personal-tasks">Your next steps</h2></div>
+    <ul className="task-list">
+      {roleTasks[role].map(({ path, label, description }) => (
+        <TaskRow key={path} to={path} label={label} description={description} />
+      ))}
+      {role === 'applicant' && <TaskRow to="/" label="View public campaign" description="Browse the open positions and start an application." />}
+    </ul>
+  </section>;
 }
 
 function ApplicationDetailsRoute() {

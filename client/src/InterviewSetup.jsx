@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useParams } from 'react-router';
 import { useAuth } from './auth.jsx';
 import { Choices, Field, FormFeedback, formIssue, useFormAction } from './forms.jsx';
-import { PageHeading, ResourceState } from './ui.jsx';
+import { PageHeading, ResourceState, SectionLinks } from './ui.jsx';
 import { useResource } from './useResource.js';
 import { addMinutes, campaignApiPath, executiveCampaignPath, localDateTime, timestamp } from './workflow.js';
 
@@ -79,9 +79,13 @@ function SetupForm({ initial, path }) {
       <PageHeading title="Interview setup" back={{ to: executiveCampaignPath(initial.campaignId), label: 'Campaign editor' }}>
         {setup.locked ? 'Read only after schedule confirmation.' : 'Configure slots, eligible interviewers and rooms in Vietnam time.'}
       </PageHeading>
-      <form className="stack" onSubmit={submit} noValidate aria-busy={action.pending}>
-        <fieldset className="form-section" disabled={setup.locked || action.pending}>
-          <legend>Slot duration and availability</legend>
+      <SectionLinks sections={[
+        ['setup-slots', 'Time slots'], ['setup-interviewers', 'Interviewers'], ['setup-rooms', 'Rooms'],
+        ...(!setup.locked ? [['setup-actions', 'Save setup']] : []),
+      ]} />
+      <form className="stack editor-form" onSubmit={submit} noValidate aria-busy={action.pending}>
+        <fieldset id="setup-slots" tabIndex={-1} className="form-section" disabled={setup.locked || action.pending}>
+          <legend>Interview time slots</legend>
           <Field as="select" label="Slot duration" name="durationMinutes" value={form.durationMinutes} error={errors.durationMinutes}
             onChange={(event) => set('durationMinutes', Number(event.target.value))}>
             {[15, 20, 30].map((minutes) => <option value={minutes} key={minutes}>{minutes} minutes</option>)}
@@ -106,7 +110,7 @@ function SetupForm({ initial, path }) {
             onClick={() => set('slots', [...form.slots, { key: crypto.randomUUID(), start: '' }])}>Add slot</button>
           {form.slots.some(({ id }) => !id) && <p className="hint">Save new slots before selecting them for interviewers.</p>}
         </fieldset>
-        <fieldset className="form-section" disabled={setup.locked || action.pending}>
+        <fieldset id="setup-interviewers" tabIndex={-1} className="form-section" disabled={setup.locked || action.pending}>
           <legend>Interviewers</legend>
           {errors.interviewers && <p className="field-error">{errors.interviewers}</p>}
           {!setup.interviewerOptions.length && <p className="hint">No interviewers are available.</p>}
@@ -127,13 +131,14 @@ function SetupForm({ initial, path }) {
             );
           })}
         </fieldset>
-        <fieldset className="form-section" disabled={setup.locked || action.pending}>
+        <fieldset id="setup-rooms" tabIndex={-1} className="form-section" disabled={setup.locked || action.pending}>
           <legend>Rooms</legend>
           <Choices legend="Selected rooms" name="roomIds" options={setup.roomOptions} value={form.roomIds}
             onChange={(value) => set('roomIds', value)} error={errors.roomIds} />
         </fieldset>
         <FormFeedback action={action} />
-        {!setup.locked && <div><button className="button" type="submit" disabled={action.pending}>
+        {!setup.locked && <div className="action-footer" id="setup-actions" tabIndex={-1}>
+          <button className="button" type="submit" disabled={action.pending}>
           {action.pending ? 'Saving…' : 'Save interview setup'}
         </button></div>}
       </form>

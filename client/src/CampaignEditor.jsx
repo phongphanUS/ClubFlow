@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router';
 import { useAuth } from './auth.jsx';
 import { CampaignDetails } from './Campaign.jsx';
 import { Field, FormFeedback, formIssue, useFormAction } from './forms.jsx';
-import { PageHeading, ResourceState } from './ui.jsx';
+import { PageHeading, ResourceState, SectionLinks } from './ui.jsx';
 import { useResource } from './useResource.js';
 import { campaignApiPath, campaignPhases, executiveCampaignPath, localDateTime, timestamp } from './workflow.js';
 
@@ -156,23 +156,29 @@ function CampaignForm({ initial }) {
         actions={<button className="button button-secondary" type="button" onClick={() => setPreview(true)}>Preview campaign</button>}>
         {campaign ? (locked ? 'Locked after schedule confirmation.' : published ? campaignPhases[campaign.applicationState] : 'Draft campaign') : 'Save the draft before publishing.'}
       </PageHeading>
-      {campaign && <div className="actions"><Link className="text-link" to={executiveCampaignPath(campaign.id) + '/interview-setup'}>Interview setup</Link>
-        {published && <Link className="text-link" to="/">View public campaign</Link>}</div>}
-      <form className="stack" noValidate onSubmit={(event) => { event.preventDefault(); save('save'); }} aria-busy={action.pending}>
-        <fieldset className="form-section" disabled={locked || action.pending}>
+      <SectionLinks sections={[
+        ['campaign-details', 'Details'], ['campaign-positions', 'Departments and positions'],
+        ...(!locked ? [['campaign-actions', campaign && !published ? 'Save and publish' : 'Save']] : []),
+      ]} />
+      <form className="stack editor-form" noValidate onSubmit={(event) => { event.preventDefault(); save('save'); }} aria-busy={action.pending}>
+        <fieldset id="campaign-details" tabIndex={-1} className="form-section" disabled={locked || action.pending}>
           <legend>Campaign details</legend>
-          <div className="form-grid">
-            {campaignFields.map(([key, label, maxLength]) => (
+          <div className="form-grid campaign-fields">
+            {campaignFields.slice(0, 2).map(([key, label, maxLength]) => (
               <Field key={key} label={label} name={key} error={fieldError(key)} maxLength={maxLength} value={form[key]}
-                as={maxLength > 120 ? 'textarea' : 'input'} onChange={(event) => edit(key, event.target.value)} />
+                onChange={(event) => edit(key, event.target.value)} />
             ))}
             <Field label="Opens at (Vietnam time)" name="opensAt" type="datetime-local" value={form.opensAt}
               error={fieldError('opensAt')} onChange={(event) => edit('opensAt', event.target.value)} />
             <Field label="Closes at (Vietnam time)" name="closesAt" type="datetime-local" value={form.closesAt}
               error={fieldError('closesAt')} onChange={(event) => edit('closesAt', event.target.value)} />
+            {campaignFields.slice(2).map(([key, label, maxLength]) => (
+              <Field key={key} label={label} name={key} error={fieldError(key)} maxLength={maxLength} value={form[key]}
+                as="textarea" onChange={(event) => edit(key, event.target.value)} />
+            ))}
           </div>
         </fieldset>
-        <fieldset className="form-section" disabled={locked || action.pending}>
+        <fieldset id="campaign-positions" tabIndex={-1} className="form-section" disabled={locked || action.pending}>
           <legend>Departments and positions</legend>
           {fieldError('departments') && <p className="field-error">{fieldError('departments')}</p>}
           {!form.departments.length && <p className="hint">No departments have been added.</p>}
@@ -187,15 +193,13 @@ function CampaignForm({ initial }) {
                 {department.positions.map((position, positionIndex) => {
                   const prefix = departmentPath + '.positions.' + positionIndex + '.';
                   return (
-                    <fieldset className="form-row form-grid" key={position.key}>
+                    <fieldset className="form-row form-grid position-fields" key={position.key}>
                       <legend>Position {positionIndex + 1}</legend>
-                      {positionFields.map(([key, label, maxLength]) => (
+                      {[positionFields[0], ['quota', 'Quota'], ...positionFields.slice(1)].map(([key, label, maxLength]) => (
                         <Field key={key} label={label} name={prefix + key} value={position[key]} maxLength={maxLength}
-                          error={fieldError(prefix + key)} as={maxLength > 100 ? 'textarea' : 'input'}
+                          error={fieldError(prefix + key)} as={maxLength > 100 ? 'textarea' : 'input'} inputMode={key === 'quota' ? 'numeric' : undefined}
                           onChange={(event) => replacePosition(index, positionIndex, (row) => ({ ...row, [key]: event.target.value }))} />
                       ))}
-                      <Field label="Quota" name={prefix + 'quota'} value={position.quota} inputMode="numeric"
-                        error={fieldError(prefix + 'quota')} onChange={(event) => replacePosition(index, positionIndex, (row) => ({ ...row, quota: event.target.value }))} />
                       <button className="text-link" type="button" onClick={() => replacePosition(index, positionIndex, () => null)}>Remove position {positionIndex + 1}</button>
                     </fieldset>
                   );
@@ -211,25 +215,30 @@ function CampaignForm({ initial }) {
           <button className="button button-secondary" type="button" disabled={form.departments.length >= 20}
             onClick={() => edit('departments', [...form.departments, newDepartment()])}>Add department</button>
         </fieldset>
-        <FormFeedback action={action} />
-        {action.error?.code === 'campaign_exists' && action.error.details?.campaignId && (
-          <div><Link className="text-link" to={executiveCampaignPath(action.error.details.campaignId)}>Open existing campaign</Link></div>
-        )}
-        {!locked && <div className="actions">
-          <button className="button" type="submit" disabled={action.pending}>{action.pending && pendingKind === 'save' ? 'Saving…' : published ? 'Save changes' : 'Save draft'}</button>
-          {campaign && !published && <button className="button button-secondary" type="button"
-            disabled={action.pending} onClick={() => save('publish')}>{action.pending && pendingKind === 'publish' ? 'Publishing…' : 'Publish campaign'}</button>}
-          {campaign?.applicationState === 'open' && <button className="button button-secondary" type="button" disabled={action.pending}
-            onClick={() => setConfirmClose((current) => !current)}>Close applications</button>}
-        </div>}
-        {confirmClose && !locked && <div className="notice stack">
-          <p>Closing stops new applications immediately.</p>
-          <div className="actions">
-            <button className="button" type="button" disabled={action.pending} onClick={() => save('close')}>Confirm close</button>
-            <button className="text-link" type="button" disabled={action.pending} onClick={() => setConfirmClose(false)}>Cancel</button>
-          </div>
-        </div>}
+        <div id="campaign-actions" className="stack" tabIndex={-1}>
+          <FormFeedback action={action} />
+          {action.error?.code === 'campaign_exists' && action.error.details?.campaignId && (
+            <div><Link className="text-link" to={executiveCampaignPath(action.error.details.campaignId)}>Open existing campaign</Link></div>
+          )}
+          {!locked && <div className="actions action-footer">
+            <button className={'button' + (campaign && !published ? ' button-secondary' : '')}
+              type="submit" disabled={action.pending}>{action.pending && pendingKind === 'save' ? 'Saving…' : published ? 'Save changes' : 'Save draft'}</button>
+            {campaign && !published && <button className="button" type="button"
+              disabled={action.pending} onClick={() => save('publish')}>{action.pending && pendingKind === 'publish' ? 'Publishing…' : 'Publish campaign'}</button>}
+            {campaign?.applicationState === 'open' && <button className="button button-secondary" type="button" disabled={action.pending}
+              onClick={() => setConfirmClose((current) => !current)}>Close applications</button>}
+          </div>}
+          {confirmClose && !locked && <div className="notice stack">
+            <p>Closing stops new applications immediately.</p>
+            <div className="actions">
+              <button className="button" type="button" disabled={action.pending} onClick={() => save('close')}>Confirm close</button>
+              <button className="text-link" type="button" disabled={action.pending} onClick={() => setConfirmClose(false)}>Cancel</button>
+            </div>
+          </div>}
+        </div>
       </form>
+      {campaign && <div className="actions"><Link className="text-link" to={executiveCampaignPath(campaign.id) + '/interview-setup'}>Interview setup</Link>
+        {published && <Link className="text-link" to="/">View public campaign</Link>}</div>}
     </div>
   );
 }

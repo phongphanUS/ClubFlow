@@ -4,7 +4,7 @@ import { useAuth } from './auth.jsx';
 import { CandidateStatus } from './Applicant.jsx';
 import { FileAction } from './FileAction.jsx';
 import { Field, FormFeedback, formIssue, useFormAction } from './forms.jsx';
-import { PageHeading, ResourceState } from './ui.jsx';
+import { Arrow, PageHeading, ResourceState } from './ui.jsx';
 import { useResource } from './useResource.js';
 import { applicationApiPath, campaignApiPath, dateTime, executiveCampaignPath, idPath, screeningLabels } from './workflow.js';
 
@@ -66,12 +66,12 @@ function ScreenApplication({ application, locked, onSaved }) {
   );
 }
 
-function Detail({ id, campaign, onSaved, close }) {
+function Detail({ id, campaign, onSaved, close, headingRef }) {
   const { authorizedRequest } = useAuth();
   const resource = useResource(applicationApiPath(id), authorizedRequest);
   return (
     <section className="form-section review-detail" aria-labelledby="review-detail-title">
-      <div className="actions"><h2 id="review-detail-title">Application {id}</h2>
+      <div className="actions"><h2 id="review-detail-title" ref={headingRef} tabIndex={-1}>Application {id}</h2>
         <Link className="text-link" to={close}>Close details</Link></div>
       {resource.loading && <p role="status">Loading application…</p>}
       {resource.error && <div className="stack">
@@ -89,16 +89,17 @@ function Detail({ id, campaign, onSaved, close }) {
 
 function ReviewTable({ data, selected, query, listPath }) {
   return (
-    <div className="table-scroll" role="region" aria-label="Application review table" tabIndex={0}>
+    <div className="table-scroll review-table" role="region" aria-label="Application review table" tabIndex={0}>
       <table>
-        <thead><tr><th scope="col">Application</th><th scope="col">Position</th><th scope="col">Screening</th><th scope="col">Submitted</th></tr></thead>
+        <thead><tr><th scope="col">Application</th><th scope="col">Position</th><th scope="col">Screening</th>
+          <th scope="col" className="review-date">Submitted</th></tr></thead>
         <tbody>
           {data.items.map((record) => (
             <tr key={record.id} className={selected === record.id ? 'selected-row' : undefined}>
-              <th scope="row"><Link className="text-link" aria-current={selected === record.id ? 'page' : undefined}
+              <th scope="row"><Link className="text-link" id={'review-link-' + idPath(record.id)} aria-current={selected === record.id ? 'page' : undefined}
                 to={listPath + '/' + idPath(record.id) + query}>{record.applicantName} · {record.id}</Link></th>
-              <td>{record.positionName}</td><td><span className="status-chip">{screeningLabels[record.screeningStatus]}</span></td>
-              <td><time dateTime={record.submittedAt}>{dateTime(record.submittedAt)}</time></td>
+              <td>{record.positionName}</td><td><span className={'status-chip status-' + record.screeningStatus}>{screeningLabels[record.screeningStatus]}</span></td>
+              <td className="review-date"><time dateTime={record.submittedAt}>{dateTime(record.submittedAt)}</time></td>
             </tr>
           ))}
         </tbody>
@@ -112,9 +113,21 @@ function ReviewList({ campaign, selected }) {
   const [params, setParams] = useSearchParams();
   const q = params.get('q') ?? '';
   const [search, setSearch] = useState(q);
+  const [showFilters, setShowFilters] = useState(false);
   const debounce = useRef(null);
+  const detailHeading = useRef(null);
+  const listHeading = useRef(null);
+  const previousSelection = useRef(selected);
   useEffect(() => { setSearch(q); }, [q]);
   useEffect(() => () => window.clearTimeout(debounce.current), []);
+  useEffect(() => {
+    if (previousSelection.current === selected) return;
+    const target = selected ? detailHeading.current
+      : document.getElementById('review-link-' + idPath(previousSelection.current)) ?? listHeading.current;
+    previousSelection.current = selected;
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView({ block: 'nearest' });
+  }, [selected]);
 
   const apiPath = campaignApiPath(campaign.id) + '/applications';
   const root = executiveCampaignPath(campaign.id);
@@ -152,19 +165,25 @@ function ReviewList({ campaign, selected }) {
   const statistics = resource.data?.statistics;
   return (
     <div className="workflow">
-      <PageHeading title="Application review" back={{ to: '/executive', label: 'Executive workspace' }}
-        actions={statistics?.shortlisted > 0 && <Link className="button" to={root + '/schedule'}>Continue to Interview Scheduling</Link>}>
+      <PageHeading title="Application review" back={{ to: '/executive', label: 'Executive workspace' }}>
         {campaign.name}
       </PageHeading>
       {statistics && <dl className="statistics">
         {metrics.map(([key, label]) => <div key={key}><dt>{label}</dt><dd>{statistics[key]}</dd></div>)}
       </dl>}
-      <form className="form-section" role="search" aria-label="Filter applications" onSubmit={(event) => {
+      <form className="form-section review-controls" role="search" aria-label="Filter applications" onSubmit={(event) => {
         event.preventDefault(); change({ q: search.trim() });
       }}>
-        <div className="form-grid">
+        <div className="review-search">
           <Field label="Search applications" name="q" type="search" value={search} maxLength={100}
             onChange={(event) => changeSearch(event.target.value)} />
+          <button className="button button-secondary" type="submit">Search</button>
+        </div>
+        <button className="button button-secondary review-filter-toggle" type="button"
+          aria-controls="review-filters" aria-expanded={showFilters} onClick={() => setShowFilters(!showFilters)}>
+          {showFilters ? 'Hide filters' : 'Filters'}{!showFilters && (selection || status || order !== 'submittedAt:desc' || pageSize !== 20) && ' (active)'}
+        </button>
+        <div id="review-filters" className={'review-filters' + (showFilters ? ' is-expanded' : '')}>
           <Field label="Position" name="positionId" as="select" value={selection}
             onChange={(event) => change({ positionId: event.target.value, q: search.trim() })}>
             <option value="">All positions</option>
@@ -186,9 +205,6 @@ function ReviewList({ campaign, selected }) {
             onChange={(event) => change({ pageSize: event.target.value, q: search.trim() })}>
             {[...new Set([5, 10, 20, 50, pageSize])].sort((a, b) => a - b).map((count) => <option key={count} value={count}>{count}</option>)}
           </Field>
-        </div>
-        <div className="actions">
-          <button className="button button-secondary" type="submit">Search</button>
           <button className="text-link" type="button" onClick={() => {
             window.clearTimeout(debounce.current); setSearch(''); setParams({}, { replace: true });
           }}>Clear filters</button>
@@ -197,7 +213,7 @@ function ReviewList({ campaign, selected }) {
       <div className={selected ? 'review-layout with-detail' : 'review-layout'}>
         <section className="stack" aria-labelledby="review-list-title">
           <div className="heading-row">
-            <h2 id="review-list-title">Applications</h2>
+            <h2 id="review-list-title" ref={listHeading} tabIndex={-1}>Applications</h2>
             <FileAction path={csvPath} filename="applications.csv" label="Export applications CSV" />
           </div>
           {resource.loading && <p role="status">Loading applications…</p>}
@@ -217,8 +233,12 @@ function ReviewList({ campaign, selected }) {
             </nav>}
           </>}
         </section>
-        {selected && <Detail key={selected} id={selected} campaign={campaign} onSaved={resource.retry} close={listPath + query} />}
+        {selected && <Detail key={selected} id={selected} campaign={campaign} onSaved={resource.retry}
+          close={listPath + query} headingRef={detailHeading} />}
       </div>
+      {statistics?.shortlisted > 0 && <div className="action-footer">
+        <Link className="button button-secondary" to={root + '/schedule'}>Continue to Interview Scheduling <Arrow /></Link>
+      </div>}
     </div>
   );
 }

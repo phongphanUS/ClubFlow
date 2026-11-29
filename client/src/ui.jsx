@@ -29,12 +29,20 @@ export function PageHeading({ title, children, back, actions }) {
   usePageTitle(title);
   return (
     <header className="workflow-heading">
-      {back && <Link className="text-link" to={back.to}>{back.label}</Link>}
+      {back && <Link className="text-link back-link" to={back.to}><Arrow />{back.label}</Link>}
       <div className="heading-row">
         <div><h1>{title}</h1>{children && <p>{children}</p>}</div>
         {actions && <div className="actions">{actions}</div>}
       </div>
     </header>
+  );
+}
+
+export function SectionLinks({ sections }) {
+  return (
+    <nav className="section-links" aria-label="On this page">
+      {sections.map(([id, label]) => <a key={id} href={'#' + id}>{label}</a>)}
+    </nav>
   );
 }
 

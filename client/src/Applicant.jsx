@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import { useAuth } from './auth.jsx';
 import { Choices, Field, FormFeedback, formIssue, useFormAction } from './forms.jsx';
-import { PageHeading, PageState, ResourceState } from './ui.jsx';
+import { PageHeading, PageState, ResourceState, SectionLinks } from './ui.jsx';
 import { useResource } from './useResource.js';
 import {
   applicationApiPath, campaignApiPath, campaignPhases, dateTime, ownApplicationPath,
@@ -78,8 +78,11 @@ function ApplicationForm({ campaign, position, slots }) {
     <div className="workflow">
       <PageHeading title={'Apply for ' + position.name} back={publicBack}>{campaign.name}</PageHeading>
       {!slots.length && <p className="notice">No interview slots are available for this campaign. Check again before the application deadline.</p>}
-      <form className="stack" noValidate onSubmit={submit} aria-busy={action.pending}>
-        <fieldset className="form-section" disabled={action.pending}>
+      <SectionLinks sections={[
+        ['application-details', 'Student details'], ['application-materials', 'CV and motivation'], ['application-slots', 'Availability'],
+      ]} />
+      <form className="stack editor-form" noValidate onSubmit={submit} aria-busy={action.pending}>
+        <fieldset id="application-details" tabIndex={-1} className="form-section" disabled={action.pending}>
           <legend>Student details</legend>
           <div className="form-grid">
             {contactFields.map(([key, label, type, maxLength, autoComplete]) => (
@@ -88,7 +91,7 @@ function ApplicationForm({ campaign, position, slots }) {
             ))}
           </div>
         </fieldset>
-        <fieldset className="form-section" disabled={action.pending}>
+        <fieldset id="application-materials" tabIndex={-1} className="form-section" disabled={action.pending}>
           <legend>CV and motivation</legend>
           <Field label="CV PDF" name="cv" type="file" accept=".pdf,application/pdf" required
             hint="One PDF, up to 5 MB." error={errors.cv} onChange={(event) => {
@@ -99,7 +102,7 @@ function ApplicationForm({ campaign, position, slots }) {
             hint={wordCount(values.motivation) + ' / 300 words'} error={errors.motivation}
             onChange={(event) => edit('motivation', event.target.value)} />
         </fieldset>
-        <fieldset className="form-section" disabled={action.pending}>
+        <fieldset id="application-slots" tabIndex={-1} className="form-section" disabled={action.pending}>
           <legend>Interview availability (Vietnam time)</legend>
           <Choices legend="Slots you can attend" name="availabilitySlotIds" value={selection}
             options={slots.map((slot) => ({ id: slot.id, name: slotLabel(slot) }))}
@@ -109,7 +112,7 @@ function ApplicationForm({ campaign, position, slots }) {
             }} />
         </fieldset>
         <FormFeedback action={action} />
-        <div><button className="button" type="submit" disabled={action.pending || !slots.length || closed}>
+        <div className="action-footer"><button className="button" type="submit" disabled={action.pending || !slots.length || closed}>
           {action.pending ? 'Submitting…' : 'Submit application'}
         </button></div>
       </form>
