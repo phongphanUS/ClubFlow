@@ -88,6 +88,24 @@ test('normal fixture, stable roles, PDF/CSV downloads and one-line logs', async 
   assert.equal(logs.some((line) => line.includes(token) || line.includes('?status')), false);
 });
 
+test('numbered demo logins preserve identity and reject a mismatched password', async (t) => {
+  const { request, login } = await startMock(t);
+  for (const [id, email, password] of [
+    ['1', 'exec@clubflow.test', 'exec-demo'],
+    ['2', 'studenta@clubflow.test', 'studenta-demo'],
+    ['3', 'content@clubflow.test', 'content-demo'],
+  ]) {
+    const numbered = await login(id, id);
+    assert.deepEqual(numbered, await login(email, password));
+    const { data } = await request('/api/auth/me', { token: numbered.token });
+    assert.deepEqual(data.user, numbered.user);
+  }
+  const refused = await request('/api/auth/login', {
+    method: 'POST', status: 401, body: { email: '1', password: '2' },
+  });
+  assert.equal(refused.data.code, 'invalid_credentials');
+});
+
 test('restart preserves tokens, slow delays, error retains login, empty clears lists/counts', async (t) => {
   let execToken;
   await t.test('obtain token in normal mode and modify the seed copy', async (t) => {

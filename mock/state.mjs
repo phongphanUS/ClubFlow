@@ -74,10 +74,15 @@ export function authUser(state, authorization) {
 export function login({ state, body }) {
   const fields = new Fields();
   const input = fields.object(body, ['email', 'password']);
-  const email = fields.text(input.email, 'email', 254, { min: 1, test: isEmail }).toLowerCase();
+  const identifier = fields.text(input.email, 'email', 254, { min: 1 }).toLowerCase();
+  if (!isEmail(identifier) && !/^\d$/.test(identifier)) {
+    fields.add('email', 'Enter an email address or a one-digit demo ID.');
+  }
   const password = fields.text(input.password, 'password', 128, { min: 1, trim: false });
   fields.check();
-  const account = state.accounts.find((user) => user.email === email && user.password === password);
+  const account = state.accounts.find(({ email, password: emailPassword, demoLogin }) =>
+    (email === identifier && emailPassword === password) ||
+    (demoLogin?.id === identifier && demoLogin.password === password));
   if (!account) throw new ApiError(401, 'invalid_credentials', 'Email or password is incorrect.');
   return json({ token: tokenFor(account), user: userView(account) });
 }

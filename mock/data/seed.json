@@ -6,14 +6,16 @@
       "name": "Club Executive",
       "email": "exec@clubflow.test",
       "role": "executive",
-      "password": "exec-demo"
+      "password": "exec-demo",
+      "demoLogin": { "id": "1", "password": "1" }
     },
     {
       "id": "U-A",
       "name": "Student A",
       "email": "studenta@clubflow.test",
       "role": "applicant",
-      "password": "studenta-demo"
+      "password": "studenta-demo",
+      "demoLogin": { "id": "2", "password": "2" }
     },
     {
       "id": "U-B",
@@ -27,7 +29,8 @@
       "name": "Interviewer Content",
       "email": "content@clubflow.test",
       "role": "interviewer",
-      "password": "content-demo"
+      "password": "content-demo",
+      "demoLogin": { "id": "3", "password": "3" }
     },
     {
       "id": "I02",
