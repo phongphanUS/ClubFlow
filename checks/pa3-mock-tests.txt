@@ -1,0 +1,18 @@
+✔ normal fixture, stable roles, PDF/CSV downloads and one-line logs (1947.0943ms)
+ℹ Normal public response: 204 ms
+▶ restart preserves tokens, slow delays, error retains login, empty clears lists/counts
+  ✔ obtain token in normal mode and modify the seed copy (465.8962ms)
+  ✔ slow restart resets records without invalidating the token (2155.8848ms)
+  ℹ Slow detail response: 2023 ms
+  ✔ error responds with the shared 500 shape and sign-in still works (457.3293ms)
+  ✔ empty clears nested lists, aggregate counts and CSV rows (940.0962ms)
+✔ restart preserves tokens, slow delays, error retains login, empty clears lists/counts (4020.5607ms)
+✔ live-demo campaign starts empty and runs through real scheduling safeguards (5210.9507ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11300.3326

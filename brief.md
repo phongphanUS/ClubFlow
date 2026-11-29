@@ -36,6 +36,12 @@ The user approved the endpoint list and requested explicit submission, Git order
 
 Complete and verify the contract for all 29 approved endpoints, then make its Git commit. Keep the mock for a later stage.
 
+## 6. Implement and verify the PA3 mock
+
+> Ok, apply OpenSpec clubflow-pa3 tiếp đi. Làm mock server theo 29 API đã commit, kiểm tra đủ 4 chế độ và chạy contract-check.mjs. Kiểm tra xong thì commit mock, chưa làm frontend nhé.
+
+The user requested the mock against the committed API, all four mode checks and a run of the lecturer's checker, followed by the mock commit. The frontend remains a separate stage.
+
 ## Current project references
 
 Use the [project rules](AGENTS.md), [OpenSpec tasks](openspec/changes/clubflow-pa3/tasks.md), [PA3 design and grading matrix](openspec/changes/clubflow-pa3/design.md), and [API contract](docs/api/README.md) as project references for the agreed stack and checks. The Git history keeps the contract, mock and frontend in that order.

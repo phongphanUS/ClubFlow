@@ -1,0 +1,176 @@
+{
+  "now": "2026-11-02T09:00:00+07:00",
+  "accounts": [
+    {
+      "id": "U-EXEC",
+      "name": "Club Executive",
+      "email": "exec@clubflow.test",
+      "role": "executive",
+      "password": "exec-demo"
+    },
+    {
+      "id": "U-A",
+      "name": "Student A",
+      "email": "studenta@clubflow.test",
+      "role": "applicant",
+      "password": "studenta-demo"
+    },
+    {
+      "id": "U-B",
+      "name": "Student B",
+      "email": "studentb@clubflow.test",
+      "role": "applicant",
+      "password": "studentb-demo"
+    },
+    {
+      "id": "I01",
+      "name": "Interviewer Content",
+      "email": "content@clubflow.test",
+      "role": "interviewer",
+      "password": "content-demo"
+    },
+    {
+      "id": "I02",
+      "name": "Interviewer Communications",
+      "email": "comms@clubflow.test",
+      "role": "interviewer",
+      "password": "comms-demo"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "R01",
+      "name": "Room 101"
+    },
+    {
+      "id": "R02",
+      "name": "Room 102"
+    }
+  ],
+  "campaign": {
+    "id": "CF-2026",
+    "name": "ClubFlow Recruitment 2026",
+    "clubName": "ClubFlow",
+    "description": "Join the ClubFlow student club.",
+    "instructions": "Choose a position and attach your CV.",
+    "opensAt": "2026-10-20T08:00:00+07:00",
+    "closesAt": "2026-11-05T23:59:00+07:00",
+    "timeZone": "Asia/Ho_Chi_Minh",
+    "departments": [
+      {
+        "id": "D01",
+        "name": "Operations",
+        "positions": [
+          {
+            "id": "P-CONTENT",
+            "name": "Content",
+            "quota": 3,
+            "description": "Write recruitment content.",
+            "requirements": "Submit a writing sample."
+          },
+          {
+            "id": "P-COMMS",
+            "name": "Communications",
+            "quota": 3,
+            "description": "Coordinate club communications.",
+            "requirements": "Describe a campaign you worked on."
+          }
+        ]
+      }
+    ],
+    "publishedAt": "2026-10-19T09:00:00+07:00",
+    "closedAt": null,
+    "status": "published"
+  },
+  "setup": {
+    "durationMinutes": 20,
+    "slots": [
+      {
+        "id": "S01",
+        "startsAt": "2026-11-10T09:00:00+07:00",
+        "endsAt": "2026-11-10T09:20:00+07:00"
+      },
+      {
+        "id": "S02",
+        "startsAt": "2026-11-10T09:20:00+07:00",
+        "endsAt": "2026-11-10T09:40:00+07:00"
+      }
+    ],
+    "interviewers": [
+      {
+        "interviewerId": "I01",
+        "positionIds": [
+          "P-CONTENT"
+        ],
+        "availableSlotIds": [
+          "S01",
+          "S02"
+        ]
+      },
+      {
+        "interviewerId": "I02",
+        "positionIds": [
+          "P-COMMS"
+        ],
+        "availableSlotIds": [
+          "S01",
+          "S02"
+        ]
+      }
+    ],
+    "roomIds": [
+      "R01",
+      "R02"
+    ]
+  },
+  "applications": [
+    {
+      "id": "A01",
+      "campaignId": "CF-2026",
+      "applicantId": "U-A",
+      "positionId": "P-CONTENT",
+      "submittedAt": "2026-10-24T09:00:00+07:00",
+      "screeningStatus": "submitted",
+      "student": {
+        "name": "Student A",
+        "studentId": "DEMO-A",
+        "email": "studenta@clubflow.test",
+        "phone": "0900000001"
+      },
+      "motivation": "I want to write clear recruitment content.",
+      "availabilitySlotIds": [
+        "S01",
+        "S02"
+      ],
+      "cv": {
+        "fileName": "student-a.pdf",
+        "sizeBytes": 2048
+      },
+      "internalNote": "Seed screening note for A01."
+    },
+    {
+      "id": "A02",
+      "campaignId": "CF-2026",
+      "applicantId": "U-A",
+      "positionId": "P-COMMS",
+      "submittedAt": "2026-10-25T09:00:00+07:00",
+      "screeningStatus": "shortlisted",
+      "student": {
+        "name": "Student A",
+        "studentId": "DEMO-A",
+        "email": "studenta@clubflow.test",
+        "phone": "0900000001"
+      },
+      "motivation": "I want to support club campaigns.",
+      "availabilitySlotIds": [
+        "S01",
+        "S02"
+      ],
+      "cv": {
+        "fileName": "student-a-comms.pdf",
+        "sizeBytes": 2048
+      },
+      "internalNote": ""
+    }
+  ]
+}

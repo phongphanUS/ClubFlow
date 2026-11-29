@@ -1,6 +1,6 @@
 # ClubFlow PA3 frontend guide
 
-The API contract is ready for the mock stage. The commands below describe the planned local setup. The mock and React build are pending.
+The local PA3 mock serves all 29 documented endpoints. The React build is pending.
 
 ## Team
 
@@ -11,11 +11,13 @@ The API contract is ready for the mock stage. The commands below describe the pl
 
 ## How to run
 
-Once the mock is implemented, run `node mock/server.mjs` from the repository root with the standard fixture in normal mode. The default port is 3001. In a separate terminal, once the client exists, enter `client/` and run `npm ci` then `npm run dev`. To check the submission build, run `npm run build` then `npx vite preview` in `client/`.
+Run `node mock/server.mjs` from the repository root. It starts on loopback port 3001 in normal mode with the standard fixture. Set `PORT` before launch if the default port is occupied. Set `MOCK_MODE` to `normal`, `slow`, `error` or `empty` before launch. Restarting resets the records and preserves the demo tokens. Run `node --test mock/mock.test.mjs` for the local HTTP checks.
+
+When the client is available, enter `client/` in a separate terminal and run `npm ci` then `npm run dev`. For the submission build, use `npm run build` then `npx vite preview` in `client/`.
 
 For the live creation walkthrough, restart the mock with `MOCK_SCENARIO=live-demo`. It starts without a campaign or applications. Return to the standard fixture for the lecturer checker and seeded direct-route checks.
 
-The [API contract](docs/api/README.md) explains how to run the lecturer's checker, including fixture selection and separate verification of file downloads.
+The [API contract](docs/api/README.md) explains how to run the lecturer's checker. The [mock verification](checks/pa3-mock.md) records the local runs and download checks.
 
 ## Demo accounts
 
@@ -39,8 +41,8 @@ The contract uses the PA3 rubric and the final brief. No separately posted produ
 
 ## Libraries
 
-The mock is planned with Node built-ins only. React, Vite and React Router are planned for the client. Record actual dependencies and their purposes when the client is implemented.
+The mock uses only Node's built-in modules. React, Vite and React Router are planned for the client. Record their actual use when the client is implemented.
 
 ## Not done
 
-The mock, C1–C11 browser routes, mode tests, runtime contract verification and the compiled frontend are pending.
+The C1–C11 browser routes, browser acceptance and compiled frontend are pending.
