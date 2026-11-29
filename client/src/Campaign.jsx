@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import { useAuth } from './auth.jsx';
 import { useResource } from './useResource.js';
 import { Arrow, PageState, usePageTitle } from './ui.jsx';
 import { campaignPhases, dateTime } from './workflow.js';
@@ -89,7 +90,8 @@ export function CampaignDetails({ campaign, preview = false }) {
 }
 
 export function PublicCampaign() {
-  const { loading, data, error, retry } = useResource(campaignApi);
+  const { authorizedRequest } = useAuth();
+  const { loading, data, error, retry } = useResource(campaignApi, authorizedRequest);
   if (loading) return <PageState title="Loading campaign" kind="loading"><p>Getting the recruitment details.</p></PageState>;
   if (error) return <PageState title="Campaign unavailable" kind="error" retry={retry}><p>{error.message}</p></PageState>;
   if (!data.campaign) return <PageState title="No published campaign"><p>Recruitment details will appear here after a campaign is published.</p></PageState>;

@@ -68,6 +68,11 @@ function initialSettings(schedule, setup) {
   return { date, startTime: start.slice(11), endTime: localDateTime(last?.endsAt).slice(11), durationMinutes: setup.durationMinutes };
 }
 
+function minutesSinceMidnight(time) {
+  const [hours, minutes] = time.split(':').map(Number);
+  return hours * 60 + minutes;
+}
+
 function GenerateForm({ schedule, setup, setSchedule, onGenerate, path }) {
   const { authorizedRequest } = useAuth();
   const [values, setValues] = useState(() => initialSettings(schedule, setup));
@@ -79,7 +84,10 @@ function GenerateForm({ schedule, setup, setSchedule, onGenerate, path }) {
     action.run(async () => {
       const fields = {};
       for (const [key, label] of entries) if (!values[key]) fields[key] = 'Choose ' + label.toLowerCase() + '.';
-      if (values.startTime && values.endTime && values.endTime <= values.startTime) fields.endTime = 'Use an end time after the start time.';
+      if (values.startTime && values.endTime) {
+        const duration = minutesSinceMidnight(values.endTime) - minutesSinceMidnight(values.startTime);
+        if (duration < values.durationMinutes) fields.endTime = 'End after at least one full slot.';
+      }
       if (Object.keys(fields).length) throw formIssue(fields);
       const updated = await authorizedRequest(path + '/generate', { method: 'POST', body: values });
       setSchedule(updated);
@@ -89,8 +97,9 @@ function GenerateForm({ schedule, setup, setSchedule, onGenerate, path }) {
   return (
     <form className="form-section" onSubmit={submit} noValidate aria-busy={action.pending}>
       <h2>Generate interview schedule</h2>
-      <p>Use offered slots in the selected window. The campaign slot duration is <strong>{setup.durationMinutes} minutes</strong>.</p>
-      {!setup.slots.length && <p className="hint">No time slots are configured. Add slots in Interview setup before scheduling interviews.</p>}
+      <p>Slot duration <strong>{setup.durationMinutes} minutes</strong></p>
+      <div><Link className="text-link" to={executiveCampaignPath(schedule.campaignId) + '/interview-setup'}>Edit interview setup</Link></div>
+      {!setup.slots.length && <p className="hint">Add time slots in Interview setup before generating a schedule.</p>}
       <div className="form-grid">
         {entries.map(([key, label, type]) => <Field key={key} name={key} label={label} type={type} required
           value={values[key]} error={errors[key]} disabled={action.pending}

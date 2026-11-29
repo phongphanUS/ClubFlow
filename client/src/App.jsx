@@ -63,18 +63,16 @@ function RequireRole({ role }) {
     const search = new URLSearchParams({ next: location.pathname + location.search + location.hash });
     return <Navigate to={'/sign-in?' + search} replace />;
   }
-  if (user.role !== role) return (
-    <PageState title="Access denied">
-      <p>This page is available to {roleLabels[role].toLowerCase()} accounts.</p>
-      <Link className="button" to={roleHomes[user.role]}>Go to your workspace <Arrow /></Link>
-    </PageState>
-  );
+  if (user.role !== role) {
+    return <Navigate to={roleHomes[user.role]} replace state={{ restrictedRoute: true }} />;
+  }
   return <Outlet />;
 }
 
 function Workspace({ role }) {
   const title = roleLabels[role] + ' workspace';
   const { user, verificationError, retryVerification } = useAuth();
+  const { state } = useLocation();
   usePageTitle(title);
 
   return (
@@ -84,6 +82,9 @@ function Workspace({ role }) {
         <p>Signed in as <strong>{user.name}</strong>.</p>
         <Link className="button" to="/">View public campaign <Arrow /></Link>
       </div>
+      {state?.restrictedRoute && <p className="notice" role="status">
+        This page is restricted to another role. You are back in your workspace.
+      </p>}
       <section className="account-details" aria-labelledby="account-heading">
         <h2 id="account-heading">Your account</h2>
         <dl>

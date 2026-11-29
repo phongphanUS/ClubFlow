@@ -5,15 +5,15 @@ import { Arrow, PageState, usePageTitle } from './ui.jsx';
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const fields = ['email', 'password'];
-const protectedPath = /^\/(?:executive|interviewer|applicant)(?:\/|$)/;
 
-function returnPath(search) {
+function returnDestination(search) {
   const requested = new URLSearchParams(search).get('next');
-  if (!requested || !protectedPath.test(requested.split(/[?#]/, 1)[0]) || requested.includes('\\')) return null;
+  if (!requested?.startsWith('/') || requested.startsWith('//') || requested.includes('\\')) return null;
   const url = new URL(requested, window.location.origin);
-  return url.origin === window.location.origin && protectedPath.test(url.pathname)
-    ? url.pathname + url.search + url.hash
-    : null;
+  if (url.origin !== window.location.origin) return null;
+  const pathname = url.pathname.toLowerCase();
+  const role = Object.keys(roleHomes).find((key) => pathname === roleHomes[key] || pathname.startsWith(roleHomes[key] + '/'));
+  return role ? { role, to: url.pathname + url.search + url.hash } : null;
 }
 
 function validate({ email, password }) {
@@ -116,8 +116,11 @@ function SignInForm({ signIn, returning }) {
 export function SignIn() {
   const { search } = useLocation();
   const { user, checking, signIn } = useAuth();
-  const returning = returnPath(search);
+  const returning = returnDestination(search);
   if (checking) return <PageState title="Checking session" kind="loading" />;
-  if (user) return <Navigate to={returning ?? roleHomes[user.role]} replace />;
+  if (user) {
+    if (returning?.role === user.role) return <Navigate to={returning.to} replace />;
+    return <Navigate to={roleHomes[user.role]} replace state={returning ? { restrictedRoute: true } : undefined} />;
+  }
   return <SignInForm signIn={signIn} returning={Boolean(returning)} />;
 }

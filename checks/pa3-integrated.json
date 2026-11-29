@@ -1352,7 +1352,7 @@
       "method": "GET",
       "path": "/api/campaigns/current",
       "status": 200,
-      "bearer": false
+      "bearer": true
     },
     {
       "method": "GET",
@@ -1382,7 +1382,7 @@
       "method": "GET",
       "path": "/api/campaigns/current",
       "status": 200,
-      "bearer": false
+      "bearer": true
     },
     {
       "method": "GET",
@@ -1412,7 +1412,7 @@
       "method": "GET",
       "path": "/api/campaigns/current",
       "status": 200,
-      "bearer": false
+      "bearer": true
     },
     {
       "method": "GET",
@@ -1436,7 +1436,7 @@
       "method": "GET",
       "path": "/api/campaigns/current",
       "status": 200,
-      "bearer": false
+      "bearer": true
     },
     {
       "method": "GET",
@@ -1466,7 +1466,7 @@
       "method": "GET",
       "path": "/api/campaigns/current",
       "status": 200,
-      "bearer": false
+      "bearer": true
     },
     {
       "method": "GET",
@@ -1508,7 +1508,7 @@
       "method": "GET",
       "path": "/api/campaigns/current",
       "status": 200,
-      "bearer": false
+      "bearer": true
     },
     {
       "method": "GET",
@@ -1748,7 +1748,7 @@
       "method": "GET",
       "path": "/api/campaigns/current",
       "status": 200,
-      "bearer": false
+      "bearer": true
     },
     {
       "method": "GET",
@@ -1868,7 +1868,7 @@
     },
     {
       "path": "/executive/campaigns/CF-2026/results",
-      "heading": "Access denied",
+      "heading": "Applicant workspace",
       "label": "wrong-role"
     },
     {

@@ -1,0 +1,180 @@
+{
+  "checks": [
+    "Signed-out Executive deep link retains path, query, and fragment without loading protected API data before sign-in. Reload retains the session, role, and route.",
+    "Applicant direct-link role outcome: Applicant workspace at /applicant. No Executive API request.",
+    "Applicant sign-in from Executive URL lands at /applicant without an Executive API request.",
+    "Unsafe return targets stay in ClubFlow. Signed-in public request includes the Bearer header.",
+    "Short scheduling window stopped before the request and retained the user input.",
+    "Existing campaign conflict links to the existing editor.",
+    "Signing out clears the session and restores the direct-link sign-in guard."
+  ],
+  "viewports": [
+    {
+      "label": "signin",
+      "actual": 360,
+      "scroll": 360,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 2,
+      "inputs": 2,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "signin",
+      "actual": 768,
+      "scroll": 768,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 2,
+      "inputs": 2,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "signin",
+      "actual": 1280,
+      "scroll": 1280,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 2,
+      "inputs": 2,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "review",
+      "actual": 360,
+      "scroll": 360,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 6,
+      "inputs": 6,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": [
+        {
+          "label": "Application review table",
+          "width": 326,
+          "scroll": 544,
+          "tab": 0
+        }
+      ]
+    },
+    {
+      "label": "review",
+      "actual": 768,
+      "scroll": 768,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 6,
+      "inputs": 6,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": [
+        {
+          "label": "Application review table",
+          "width": 712,
+          "scroll": 712,
+          "tab": 0
+        }
+      ]
+    },
+    {
+      "label": "review",
+      "actual": 1280,
+      "scroll": 1280,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 6,
+      "inputs": 6,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": [
+        {
+          "label": "Application review table",
+          "width": 643,
+          "scroll": 643,
+          "tab": 0
+        }
+      ]
+    },
+    {
+      "label": "applicant-redirect",
+      "actual": 360,
+      "scroll": 360,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "applicant-redirect",
+      "actual": 768,
+      "scroll": 768,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "applicant-redirect",
+      "actual": 1280,
+      "scroll": 1280,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "schedule",
+      "actual": 360,
+      "scroll": 360,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 3,
+      "inputs": 3,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "schedule",
+      "actual": 768,
+      "scroll": 768,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 3,
+      "inputs": 3,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "schedule",
+      "actual": 1280,
+      "scroll": 1280,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 3,
+      "inputs": 3,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    }
+  ],
+  "browserErrors": [],
+  "outsideRequests": []
+}

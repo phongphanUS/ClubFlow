@@ -212,6 +212,9 @@ function CampaignForm({ initial }) {
             onClick={() => edit('departments', [...form.departments, newDepartment()])}>Add department</button>
         </fieldset>
         <FormFeedback action={action} />
+        {action.error?.code === 'campaign_exists' && action.error.details?.campaignId && (
+          <div><Link className="text-link" to={executiveCampaignPath(action.error.details.campaignId)}>Open existing campaign</Link></div>
+        )}
         {!locked && <div className="actions">
           <button className="button" type="submit" disabled={action.pending}>{action.pending && pendingKind === 'save' ? 'Saving…' : published ? 'Save changes' : 'Save draft'}</button>
           {campaign && !published && <button className="button button-secondary" type="button"

@@ -64,6 +64,15 @@ The user authorized a private ClubFlow repository and requested a collaborator i
 
 The user confirmed a team self-assessment of 90/100 for the PA3 archive. The two IDs were provided and verified earlier in the project and appear in ascending order.
 
+## 9. Recheck the UI routes and the submission archive
+
+> [@Impeccable](plugin://impeccable@openai-curated-remote) [$unslop](C:\Users\ADMIN\\.codex\skills\unslop\SKILL.md) check các flow UI và sửa các lỗi nếu có
+> Lưu ý: có 3 luồng đăng nhập thầy Khánh nói lớp mình chưa học trên lớp: mở trang cần đăng nhập thì đăng nhập xong phải quay lại đúng trang nếu có quyền; reload vẫn giữ phiên; Applicant mở trang Executive thì về trang chủ Applicant. [Slides 17–22](https://classroom.google.com/c/ODg3NzU5NzcwNzk5/m/OTAwODczNjQxNTQx/details) có ví dụ để đối chiếu.
+>
+> Lúc đóng gói, mở lại ZIP để chắc có thư mục `.git` thật (không phải file trỏ của worktree) và `client/dist/`.
+
+The user requested a UI review and fixes, with particular attention to direct links, session restoration and redirecting an Applicant to their own home from Executive routes. The user also requested a check of the reopened submission ZIP for real Git metadata and built assets.
+
 ## Current project references
 
 Use the [project rules](AGENTS.md), [OpenSpec tasks](openspec/changes/clubflow-pa3/tasks.md), [PA3 design and grading matrix](openspec/changes/clubflow-pa3/design.md), and [API contract](docs/api/README.md) as project references for the agreed stack and checks. The Git history keeps the contract, mock and frontend in that order.

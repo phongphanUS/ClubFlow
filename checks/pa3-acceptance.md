@@ -16,6 +16,8 @@ Codex ran the browser checks in Microsoft Edge with JavaScript enabled against V
 
 [Integrated browser measurements and network statuses](pa3-integrated.json) · [Mode matrix and Retry requests](pa3-modes.json) · [Lecturer checker output](pa3-contract-final.txt) · [Rendered HTML validation](pa3-html-validation.txt)
 
+The sign-in follow-up checked the original path, query and fragment after login, same-tab reload, and an Applicant returning to `/applicant` when opening an Executive route. Neither the signed-out guard nor the wrong-role guard sent an Executive data request. The follow-up also verified field-level rejection of a short scheduling window before any request, and recovery from an existing campaign. [UI follow-up evidence](pa3-ui-followup.json) · [Classroom reading](https://classroom.google.com/c/ODg3NzU5NzcwNzk5/m/OTAwODczNjQxNTQx/details)
+
 ## Eight project-brief corrections
 
 | Item | Evidence |

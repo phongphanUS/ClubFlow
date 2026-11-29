@@ -851,7 +851,7 @@
           {
             "method": "GET",
             "path": "/api/campaigns/current",
-            "bearer": false
+            "bearer": true
           },
           {
             "method": "GET",
@@ -871,7 +871,7 @@
           {
             "method": "GET",
             "path": "/api/campaigns/current",
-            "bearer": false
+            "bearer": true
           },
           {
             "method": "GET",
@@ -891,7 +891,7 @@
           {
             "method": "GET",
             "path": "/api/campaigns/current",
-            "bearer": false
+            "bearer": true
           }
         ]
       },
@@ -901,7 +901,7 @@
           {
             "method": "GET",
             "path": "/api/campaigns/current",
-            "bearer": false
+            "bearer": true
           },
           {
             "method": "GET",
@@ -921,7 +921,7 @@
           {
             "method": "GET",
             "path": "/api/campaigns/current",
-            "bearer": false
+            "bearer": true
           }
         ]
       }
@@ -940,7 +940,7 @@
           {
             "method": "GET",
             "path": "/api/campaigns/current",
-            "bearer": false
+            "bearer": true
           },
           {
             "method": "GET",
@@ -960,7 +960,7 @@
           {
             "method": "GET",
             "path": "/api/campaigns/current",
-            "bearer": false
+            "bearer": true
           },
           {
             "method": "GET",
@@ -980,7 +980,7 @@
           {
             "method": "GET",
             "path": "/api/campaigns/current",
-            "bearer": false
+            "bearer": true
           }
         ]
       },
@@ -990,7 +990,7 @@
           {
             "method": "GET",
             "path": "/api/campaigns/current",
-            "bearer": false
+            "bearer": true
           },
           {
             "method": "GET",
@@ -1010,7 +1010,7 @@
           {
             "method": "GET",
             "path": "/api/campaigns/current",
-            "bearer": false
+            "bearer": true
           },
           {
             "method": "GET",

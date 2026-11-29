@@ -17,7 +17,8 @@ Use Node 22.12 or newer. Start the mock, then enter `client/` in a separate term
 
 If port 3001 is occupied, set `PORT` in the mock terminal and set `CLUBFLOW_API_TARGET` to the matching loopback URL in the client terminal before starting Dev or Preview. In PowerShell, for example, set `$env:PORT = '3301'` in the mock terminal and `$env:CLUBFLOW_API_TARGET = 'http://127.0.0.1:3301'` in the client terminal.
 
-For the live creation walkthrough, restart the mock with `MOCK_SCENARIO=live-demo`. It starts without a campaign or applications. Return to the standard fixture for the lecturer checker and seeded direct-route checks.
+- **Default fixture** (`node mock/server.mjs`). Starts with the published campaign and Student A's A01 and A02. Use it for the lecturer checker, direct-route checks and duplicate application checks.
+- **Live walkthrough** (`MOCK_SCENARIO=live-demo`). Starts without a campaign or applications. Run this fixture to demonstrate creating and publishing the campaign and making Student A's first two submissions. In PowerShell from the repository root, run `$env:MOCK_SCENARIO = 'live-demo'` then `node mock/server.mjs`. Use a separate normal fixture for the checker.
 
 The [API contract](docs/api/README.md) explains how to run the lecturer's checker. The [mock verification](checks/pa3-mock.md) records the local runs and download checks.
 The [repository checks](checks/pa3-ci.md) document the format, lint, mock integration and production build commands used by GitHub Actions.
@@ -36,6 +37,8 @@ The values below are fictional PA3 demo credentials. The name in examples is the
 
 ## Routes
 
+The browser paths use IDs from the default fixture. A protected link opened while signed out returns to its original path, query and fragment after sign-in when the account has the required role. Reload restores the session in the same tab. Opening another role's route takes the user to their own workspace.
+
 | Route | Access | Step | API |
 | --- | --- | --- | --- |
 | `/` | Public | C1 | `GET /api/campaigns/current` |
@@ -44,21 +47,21 @@ The values below are fictional PA3 demo credentials. The name in examples is the
 | `/applicant` | Applicant | C2 | `GET /api/auth/me` when checking a restored session. |
 | `/interviewer` | Interviewer | C2 | `GET /api/auth/me` when checking a restored session. |
 | `/executive/campaigns/new` | Executive | C3 | `POST /api/campaigns`. Start the live-demo fixture to create a new campaign. |
-| `/executive/campaigns/:campaignId` | Executive | C3 | `GET/PATCH /api/campaigns/:campaignId`, `POST .../publish`, `POST .../close`. |
-| `/executive/campaigns/:campaignId/interview-setup` | Executive | C4 | `GET/PUT /api/campaigns/:campaignId/interview-setup`. Save new slots before assigning interviewer availability to them. |
-| `/applicant/apply/:campaignId/:positionId` | Applicant | C5 | `GET /api/campaigns/current`, `GET .../application-slots`, multipart `POST .../applications`. |
+| `/executive/campaigns/CF-2026` | Executive | C3 | `GET/PATCH /api/campaigns/:campaignId`, `POST .../publish`, `POST .../close`. |
+| `/executive/campaigns/CF-2026/interview-setup` | Executive | C4 | `GET/PUT /api/campaigns/:campaignId/interview-setup`. Save new slots before assigning interviewer availability to them. |
+| `/applicant/apply/CF-2026/P-CONTENT` or `/applicant/apply/CF-2026/P-COMMS` | Applicant | C5 | `GET /api/campaigns/current`, `GET .../application-slots`, multipart `POST .../applications`. Use the live fixture for the first submission. |
 | `/applicant/applications` | Applicant | C6 | `GET /api/campaigns/current` and `GET /api/campaigns/:campaignId/applications` for own records. |
-| `/applicant/applications/:applicationId` | Applicant | C6 | `GET /api/applications/:applicationId` for an owned record. |
-| `/executive/campaigns/:campaignId/applications` | Executive | C7 | `GET /api/campaigns/:campaignId`, `GET .../applications` and `GET .../applications.csv`. The URL preserves search, filters, sort and page. |
-| `/executive/campaigns/:campaignId/applications/:applicationId` | Executive | C7 | Review list calls plus `GET /api/applications/:applicationId`, `GET .../cv`, `PATCH .../screening`. |
-| `/executive/campaigns/:campaignId/schedule` | Executive | C8 | `GET .../schedule`, `GET .../interview-setup`, `GET /api/applications/:applicationId`, `POST .../schedule/generate`, `PATCH .../schedule/assignments/:applicationId`, `PUT .../schedule/draft`, `GET .../schedule.csv`. |
-| `/executive/campaigns/:campaignId/schedule/confirm` | Executive | C9 | `GET .../schedule` and `POST .../schedule/confirm`. A fresh fixture has no generated draft. |
+| `/applicant/applications/A01` or `/applicant/applications/A02` | Applicant | C6 | `GET /api/applications/:applicationId` for an owned record. Use Student A. |
+| `/executive/campaigns/CF-2026/applications` | Executive | C7 | `GET /api/campaigns/:campaignId`, `GET .../applications` and `GET .../applications.csv`. The URL preserves search, filters, sort and page. |
+| `/executive/campaigns/CF-2026/applications/A01` | Executive | C7 | Review list calls plus `GET /api/applications/:applicationId`, `GET .../cv`, `PATCH .../screening`. |
+| `/executive/campaigns/CF-2026/schedule` | Executive | C8 | `GET .../schedule`, `GET .../interview-setup`, `GET /api/applications/:applicationId`, `POST .../schedule/generate`, `PATCH .../schedule/assignments/:applicationId`, `PUT .../schedule/draft`, `GET .../schedule.csv`. |
+| `/executive/campaigns/CF-2026/schedule/confirm` | Executive | C9 | `GET .../schedule` and `POST .../schedule/confirm`. A fresh fixture has no generated draft. |
 | `/interviewer/interviews` | Interviewer | C10 | `GET /api/me/interviews` for assigned and confirmed interviews only. |
-| `/interviewer/interviews/:interviewId` | Interviewer | C10 | `GET /api/me/interviews`, authorized PDF from returned `cvPath`, `POST /api/interviews/:interviewId/assessment`. A direct detail route requires a confirmed assignment to the signed-in account. |
-| `/executive/campaigns/:campaignId/results` | Executive | C11 | `GET /api/campaigns/:campaignId/applications?status=shortlisted` for the results list. |
-| `/executive/campaigns/:campaignId/results/:applicationId` | Executive | C11 | `GET /api/applications/:applicationId`, `PUT .../result`, `POST .../result/publish`. Recording requires a confirmed interview with an assessment. |
+| `/interviewer/interviews/V-A01` | Interviewer | C10 | `GET /api/me/interviews`, authorized PDF from returned `cvPath`, `POST /api/interviews/:interviewId/assessment`. A direct detail route requires a confirmed assignment to the signed-in account. |
+| `/executive/campaigns/CF-2026/results` | Executive | C11 | `GET /api/campaigns/:campaignId/applications?status=shortlisted` for the results list. |
+| `/executive/campaigns/CF-2026/results/A01` | Executive | C11 | `GET /api/applications/:applicationId`, `PUT .../result`, `POST .../result/publish`. Recording requires a confirmed interview with an assessment. |
 | `/applicant/notifications` | Applicant | C11 | `GET /api/me/notifications`. Each notification links to the owned application. |
-| Unmatched route | Public | C2 navigation | Shows a not-found page. No route-specific API call. |
+| `/not-found` | Public | C2 navigation | Example unmatched route. No route-specific API call. |
 
 The [C1–C2 browser evidence](checks/pa3-c1-c2/README.md) records the tested routes, viewports, sign-in behavior and mock modes.
 The [C3–C6 browser evidence](checks/pa3-group5.json) records the live-demo campaign, applicant submission and mode checks.
@@ -66,7 +69,7 @@ The [C7–C9 browser evidence](checks/pa3-group6.json) records the review, sched
 The [C10–C11 browser evidence](checks/pa3-group7.json) records assigned interviews, assessment and duplicate refusal, private drafts and result release.
 The [integrated acceptance and replay instructions](checks/pa3-acceptance.md) cover all C1–C11, the three viewport widths, four modes, network requests and rendered HTML validation.
 
-Use the standard fixture for the starting campaign `CF-2026`, Student A's application IDs `A01` and `A02`, and the seeded positions `P-CONTENT` and `P-COMMS`. The interview detail `V-A01` becomes available after confirmation and only to its assigned Interviewer. The live-demo fixture starts ready for a new campaign.
+The sign-in behavior follows the course's [reading on sign-in and protected routes](https://classroom.google.com/c/ODg3NzU5NzcwNzk5/m/OTAwODczNjQxNTQx/details). See the [UI follow-up checks](checks/pa3-ui-followup.json) for the three sign-in cases and form checks.
 
 ## Product owner decisions
 
@@ -74,8 +77,11 @@ The contract uses the PA3 rubric and the final brief. No separately posted produ
 
 ## Libraries
 
-The client uses React and React DOM, React Router with BrowserRouter, and Vite. Styles are plain CSS. The browser bundle needs no external resources. The mock uses only Node's built-in modules.
+- React and React DOM render the UI and manage native HTML form state.
+- React Router with BrowserRouter provides direct paths, navigation and role guards.
+- Vite builds the offline browser assets and proxies the API in development and preview.
+- Plain CSS provides responsive layout and focus styles. The mock uses Node's built-in modules.
 
-## Verification scope
+## Not done
 
-The recorded PA3 checks ran on the built frontend against the mock. Independent team testing, the PA4 server, and Classroom submission remain separate work.
+The scheduling form uses the campaign's slot duration. Change the duration in Interview Setup. The assistant ran the recorded browser and contract checks. The independent student run is pending.

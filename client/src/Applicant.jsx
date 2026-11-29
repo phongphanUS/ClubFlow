@@ -129,7 +129,8 @@ function PositionSlots({ campaign, position }) {
 
 export function ApplicationEntry() {
   const { campaignId, positionId } = useParams();
-  const resource = useResource(campaignPath);
+  const { authorizedRequest } = useAuth();
+  const resource = useResource(campaignPath, authorizedRequest);
   return (
     <ResourceState resource={resource} subject="position">
       {({ campaign }) => {
@@ -187,7 +188,8 @@ function OwnList({ campaign }) {
 }
 
 export function MyApplications() {
-  const resource = useResource(campaignPath);
+  const { authorizedRequest } = useAuth();
+  const resource = useResource(campaignPath, authorizedRequest);
   return (
     <ResourceState resource={resource} subject="campaign">
       {({ campaign }) => campaign ? <OwnList campaign={campaign} /> : <PageState title="My applications">
