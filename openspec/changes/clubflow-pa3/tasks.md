@@ -30,9 +30,9 @@ All boxes track actual work. Work one numbered PA3 group at a time and return it
 
 ## 4. React foundation and C1–C2
 
-- [ ] 4.1 Set up React/Vite, React Router, accessible shared styles and both relative API proxy modes. Verify local build and preview. Add the working run commands to `FRONTEND.md`.
-- [ ] 4.2 Implement the public campaign and sign-in for C1–C2. Verify draft and published public states, all demo roles, shared token state, sign-out, direct and return routes, reload, browser Back and 404. Add tested routes and endpoint references to `FRONTEND.md`.
-- [ ] 4.3 Check the data and form patterns against slow, error and empty mode before extending them. Verify error-mode retry with retained demo session and capture relevant request-log evidence. Commit this group and log what was checked.
+- [x] 4.1 Set up React/Vite, React Router, accessible shared styles and both relative API proxy modes. Verify local build and preview. Add the working run commands to `FRONTEND.md`.
+- [x] 4.2 Implement the public campaign and sign-in for C1–C2. Verify draft and published public states, all demo roles, shared token state, sign-out, direct and return routes, reload, browser Back and 404. Add tested routes and endpoint references to `FRONTEND.md`.
+- [x] 4.3 Check the data and form patterns against slow, error and empty mode before extending them. Verify error-mode retry with retained demo session and capture relevant request-log evidence. Commit this group and log what was checked.
 
 ## 5. Campaign, interview setup and applicant journey (C3–C6)
 
