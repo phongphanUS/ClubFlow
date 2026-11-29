@@ -4,7 +4,7 @@ Both endpoints return users with exactly `id`, `name`, `email` and `role`. The r
 
 ## POST /api/auth/login
 
-Public. JSON body requires `email` (valid email syntax, at most 254 characters, compared case-insensitively after trimming) and `password` (1–128 characters, compared exactly). Returns 200 with `{token,user}`. Token is an opaque, nonempty string. PA3 restarts preserve valid demo tokens. A malformed body returns 400; valid credentials that do not match return 401 `invalid_credentials`. The reply describes no account existence information.
+Public. JSON body requires `email` (an email address of at most 254 characters or a one-digit PA3 demo login ID) and `password` (1–128 characters, compared exactly). The login identifier is trimmed and email matching is case-insensitive. The existing `email` key carries either identifier. Returns 200 with `{token,user}`. A demo ID selects the same account and returns the same profile and token as its email login. The response `user.email` always contains the account's email address. PA3 restarts preserve valid demo tokens. A malformed body returns 400. Well-formed credentials that do not match return 401 `invalid_credentials` without revealing whether the account exists.
 
 ```http
 POST /api/auth/login
@@ -32,6 +32,50 @@ HTTP/1.1 401 Unauthorized
 Content-Type: application/json; charset=utf-8
 
 {"code":"invalid_credentials","message":"Email or password is incorrect.","fieldErrors":{},"details":{}}
+```
+
+### Numbered PA3 demo logins
+
+```http
+POST /api/auth/login
+Content-Type: application/json
+
+{"email":"1","password":"1"}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+
+{"token":"...","user":{"id":"U-EXEC","name":"Club Executive","email":"exec@clubflow.test","role":"executive"}}
+```
+
+```http
+POST /api/auth/login
+Content-Type: application/json
+
+{"email":"2","password":"2"}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+
+{"token":"...","user":{"id":"U-A","name":"Student A","email":"studenta@clubflow.test","role":"applicant"}}
+```
+
+```http
+POST /api/auth/login
+Content-Type: application/json
+
+{"email":"3","password":"3"}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+
+{"token":"...","user":{"id":"I01","name":"Interviewer Content","email":"content@clubflow.test","role":"interviewer"}}
 ```
 
 ## GET /api/auth/me
@@ -64,3 +108,4 @@ Content-Type: application/json; charset=utf-8
 ## Changes
 
 - 2026-11-29 — Defined the initial PA3 contract.
+- 2026-11-30 — Added numbered demo logins for Executive, Student A and Interviewer Content at the user's request. Email credentials and response fields still work as documented.
