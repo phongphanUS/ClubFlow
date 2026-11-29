@@ -1,0 +1,26 @@
+Rendered HTML snapshots: 23
+Nu Html Checker version: 26.11.28 (a0cdb41)
+applicant.html
+apply-closed.html
+apply-open.html
+campaign-locked.html
+campaign-new.html
+confirmation.html
+executive.html
+interviewer-detail.html
+interviewer-list.html
+interviewer.html
+not-found.html
+notifications.html
+own-applications.html
+own-content.html
+public-closed.html
+published-content.html
+results-list.html
+review-detail.html
+review-list.html
+schedule-locked.html
+setup-locked.html
+sign-in.html
+wrong-role.html
+Document checking completed. No errors found.

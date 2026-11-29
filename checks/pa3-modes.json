@@ -1,0 +1,1320 @@
+{
+  "checks": [],
+  "widths": [],
+  "modeRequests": {},
+  "mockRequestLog": {
+    "normal": [
+      "GET /api/campaigns/current 200",
+      "GET /api/campaigns/current 200",
+      "GET /api/campaigns/current 200"
+    ],
+    "slow": [
+      "GET /api/campaigns/current 200",
+      "GET /api/campaigns/current 200",
+      "GET /api/campaigns/current 200"
+    ],
+    "error": [
+      "GET /api/campaigns/current 500",
+      "GET /api/campaigns/current 500",
+      "GET /api/campaigns/current 500"
+    ],
+    "recovered": [
+      "GET /api/campaigns/current 200",
+      "GET /api/campaigns/current 200",
+      "GET /api/campaigns/current 200"
+    ],
+    "empty": [
+      "GET /api/campaigns/current 200",
+      "GET /api/campaigns/current 200",
+      "GET /api/campaigns/current 200"
+    ]
+  },
+  "outsideRequests": [],
+  "browserErrors": [],
+  "matrix": [
+    {
+      "route": "/",
+      "role": "public",
+      "normal": {
+        "result": "ClubFlow Recruitment 2026",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/campaigns/current",
+            "bearer": false
+          }
+        ]
+      },
+      "slow": {
+        "result": "ClubFlow Recruitment 2026",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/campaigns/current",
+            "bearer": false
+          }
+        ]
+      },
+      "error": {
+        "result": "Try again available",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/campaigns/current",
+            "bearer": false
+          }
+        ]
+      },
+      "recovered": {
+        "navigations": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/campaigns/current",
+            "bearer": false
+          }
+        ]
+      },
+      "empty": {
+        "result": "ClubFlow Recruitment 2026",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/campaigns/current",
+            "bearer": false
+          }
+        ]
+      }
+    },
+    {
+      "route": "/executive",
+      "role": "executive",
+      "normal": {
+        "result": "Executive workspace",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/auth/me",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/campaigns",
+            "bearer": true
+          }
+        ]
+      },
+      "slow": {
+        "result": "Executive workspace",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/auth/me",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/campaigns",
+            "bearer": true
+          }
+        ]
+      },
+      "error": {
+        "result": "Retry campaign list available",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/auth/me",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/campaigns",
+            "bearer": true
+          }
+        ]
+      },
+      "recovered": {
+        "navigations": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/campaigns",
+            "bearer": true
+          }
+        ]
+      },
+      "empty": {
+        "result": "Executive workspace",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/auth/me",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/campaigns",
+            "bearer": true
+          }
+        ]
+      }
+    },
+    {
+      "route": "/executive/campaigns/CF-2026",
+      "role": "executive",
+      "normal": {
+        "result": "Campaign editor",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/auth/me",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/campaigns/CF-2026",
+            "bearer": true
+          }
+        ]
+      },
+      "slow": {
+        "result": "Campaign editor",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/auth/me",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/campaigns/CF-2026",
+            "bearer": true
+          }
+        ]
+      },
+      "error": {
+        "result": "Try again available",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/auth/me",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/campaigns/CF-2026",
+            "bearer": true
+          }
+        ]
+      },
+      "recovered": {
+        "navigations": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/campaigns/CF-2026",
+            "bearer": true
+          }
+        ]
+      },
+      "empty": {
+        "result": "Campaign editor",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/auth/me",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/campaigns/CF-2026",
+            "bearer": true
+          }
+        ]
+      }
+    },
+    {
+      "route": "/executive/campaigns/CF-2026/interview-setup",
+      "role": "executive",
+      "normal": {
+        "result": "Interview setup",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/auth/me",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/campaigns/CF-2026/interview-setup",
+            "bearer": true
+          }
+        ]
+      },
+      "slow": {
+        "result": "Interview setup",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/auth/me",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/campaigns/CF-2026/interview-setup",
+            "bearer": true
+          }
+        ]
+      },
+      "error": {
+        "result": "Try again available",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/auth/me",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/campaigns/CF-2026/interview-setup",
+            "bearer": true
+          }
+        ]
+      },
+      "recovered": {
+        "navigations": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/campaigns/CF-2026/interview-setup",
+            "bearer": true
+          }
+        ]
+      },
+      "empty": {
+        "result": "Interview setup",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/auth/me",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/campaigns/CF-2026/interview-setup",
+            "bearer": true
+          }
+        ]
+      }
+    },
+    {
+      "route": "/executive/campaigns/CF-2026/applications",
+      "role": "executive",
+      "normal": {
+        "result": "Application review",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/auth/me",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/campaigns/CF-2026",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/campaigns/CF-2026/applications",
+            "bearer": true
+          }
+        ]
+      },
+      "slow": {
+        "result": "Application review",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/auth/me",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/campaigns/CF-2026",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/campaigns/CF-2026/applications",
+            "bearer": true
+          }
+        ]
+      },
+      "error": {
+        "result": "Try again available",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/auth/me",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/campaigns/CF-2026",
+            "bearer": true
+          }
+        ]
+      },
+      "recovered": {
+        "navigations": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/campaigns/CF-2026",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/campaigns/CF-2026/applications",
+            "bearer": true
+          }
+        ]
+      },
+      "empty": {
+        "result": "Application review",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/auth/me",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/campaigns/CF-2026",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/campaigns/CF-2026/applications",
+            "bearer": true
+          }
+        ]
+      }
+    },
+    {
+      "route": "/executive/campaigns/CF-2026/applications/A01",
+      "role": "executive",
+      "normal": {
+        "result": "Application review",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/auth/me",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/campaigns/CF-2026",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/applications/A01",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/campaigns/CF-2026/applications",
+            "bearer": true
+          }
+        ]
+      },
+      "slow": {
+        "result": "Application review",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/auth/me",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/campaigns/CF-2026",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/applications/A01",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/campaigns/CF-2026/applications",
+            "bearer": true
+          }
+        ]
+      },
+      "error": {
+        "result": "Try again available",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/auth/me",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/campaigns/CF-2026",
+            "bearer": true
+          }
+        ]
+      },
+      "recovered": {
+        "navigations": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/campaigns/CF-2026",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/applications/A01",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/campaigns/CF-2026/applications",
+            "bearer": true
+          }
+        ]
+      },
+      "empty": {
+        "result": "Application review",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/auth/me",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/campaigns/CF-2026",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/applications/A01",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/campaigns/CF-2026/applications",
+            "bearer": true
+          }
+        ]
+      }
+    },
+    {
+      "route": "/executive/campaigns/CF-2026/schedule",
+      "role": "executive",
+      "normal": {
+        "result": "Interview scheduling",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/auth/me",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/campaigns/CF-2026/schedule",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/campaigns/CF-2026/interview-setup",
+            "bearer": true
+          }
+        ]
+      },
+      "slow": {
+        "result": "Interview scheduling",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/auth/me",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/campaigns/CF-2026/schedule",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/campaigns/CF-2026/interview-setup",
+            "bearer": true
+          }
+        ]
+      },
+      "error": {
+        "result": "Try again available",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/auth/me",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/campaigns/CF-2026/schedule",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/campaigns/CF-2026/interview-setup",
+            "bearer": true
+          }
+        ]
+      },
+      "recovered": {
+        "navigations": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/campaigns/CF-2026/schedule",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/campaigns/CF-2026/interview-setup",
+            "bearer": true
+          }
+        ]
+      },
+      "empty": {
+        "result": "Interview scheduling",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/auth/me",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/campaigns/CF-2026/schedule",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/campaigns/CF-2026/interview-setup",
+            "bearer": true
+          }
+        ]
+      }
+    },
+    {
+      "route": "/executive/campaigns/CF-2026/schedule/confirm",
+      "role": "executive",
+      "normal": {
+        "result": "Schedule confirmation",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/auth/me",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/campaigns/CF-2026/schedule",
+            "bearer": true
+          }
+        ]
+      },
+      "slow": {
+        "result": "Schedule confirmation",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/auth/me",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/campaigns/CF-2026/schedule",
+            "bearer": true
+          }
+        ]
+      },
+      "error": {
+        "result": "Try again available",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/auth/me",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/campaigns/CF-2026/schedule",
+            "bearer": true
+          }
+        ]
+      },
+      "recovered": {
+        "navigations": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/campaigns/CF-2026/schedule",
+            "bearer": true
+          }
+        ]
+      },
+      "empty": {
+        "result": "Schedule confirmation",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/auth/me",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/campaigns/CF-2026/schedule",
+            "bearer": true
+          }
+        ]
+      }
+    },
+    {
+      "route": "/executive/campaigns/CF-2026/results",
+      "role": "executive",
+      "normal": {
+        "result": "Recruitment results",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/auth/me",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/campaigns/CF-2026/applications",
+            "bearer": true
+          }
+        ]
+      },
+      "slow": {
+        "result": "Recruitment results",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/auth/me",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/campaigns/CF-2026/applications",
+            "bearer": true
+          }
+        ]
+      },
+      "error": {
+        "result": "Try again available",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/auth/me",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/campaigns/CF-2026/applications",
+            "bearer": true
+          }
+        ]
+      },
+      "recovered": {
+        "navigations": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/campaigns/CF-2026/applications",
+            "bearer": true
+          }
+        ]
+      },
+      "empty": {
+        "result": "Recruitment results",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/auth/me",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/campaigns/CF-2026/applications",
+            "bearer": true
+          }
+        ]
+      }
+    },
+    {
+      "route": "/executive/campaigns/CF-2026/results/A01",
+      "role": "executive",
+      "normal": {
+        "result": "Content result",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/auth/me",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/applications/A01",
+            "bearer": true
+          }
+        ]
+      },
+      "slow": {
+        "result": "Content result",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/auth/me",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/applications/A01",
+            "bearer": true
+          }
+        ]
+      },
+      "error": {
+        "result": "Try again available",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/auth/me",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/applications/A01",
+            "bearer": true
+          }
+        ]
+      },
+      "recovered": {
+        "navigations": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/applications/A01",
+            "bearer": true
+          }
+        ]
+      },
+      "empty": {
+        "result": "Content result",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/auth/me",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/applications/A01",
+            "bearer": true
+          }
+        ]
+      }
+    },
+    {
+      "route": "/applicant/apply/CF-2026/P-CONTENT",
+      "role": "applicant",
+      "normal": {
+        "result": "Apply for Content",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/auth/me",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/campaigns/current",
+            "bearer": false
+          },
+          {
+            "method": "GET",
+            "path": "/api/campaigns/CF-2026/application-slots",
+            "bearer": true
+          }
+        ]
+      },
+      "slow": {
+        "result": "Apply for Content",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/auth/me",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/campaigns/current",
+            "bearer": false
+          },
+          {
+            "method": "GET",
+            "path": "/api/campaigns/CF-2026/application-slots",
+            "bearer": true
+          }
+        ]
+      },
+      "error": {
+        "result": "Try again available",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/auth/me",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/campaigns/current",
+            "bearer": false
+          }
+        ]
+      },
+      "recovered": {
+        "navigations": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/campaigns/current",
+            "bearer": false
+          },
+          {
+            "method": "GET",
+            "path": "/api/campaigns/CF-2026/application-slots",
+            "bearer": true
+          }
+        ]
+      },
+      "empty": {
+        "result": "Position unavailable",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/auth/me",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/campaigns/current",
+            "bearer": false
+          }
+        ]
+      }
+    },
+    {
+      "route": "/applicant/applications",
+      "role": "applicant",
+      "normal": {
+        "result": "My applications",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/auth/me",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/campaigns/current",
+            "bearer": false
+          },
+          {
+            "method": "GET",
+            "path": "/api/campaigns/CF-2026/applications",
+            "bearer": true
+          }
+        ]
+      },
+      "slow": {
+        "result": "My applications",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/auth/me",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/campaigns/current",
+            "bearer": false
+          },
+          {
+            "method": "GET",
+            "path": "/api/campaigns/CF-2026/applications",
+            "bearer": true
+          }
+        ]
+      },
+      "error": {
+        "result": "Try again available",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/auth/me",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/campaigns/current",
+            "bearer": false
+          }
+        ]
+      },
+      "recovered": {
+        "navigations": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/campaigns/current",
+            "bearer": false
+          },
+          {
+            "method": "GET",
+            "path": "/api/campaigns/CF-2026/applications",
+            "bearer": true
+          }
+        ]
+      },
+      "empty": {
+        "result": "My applications",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/auth/me",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/campaigns/current",
+            "bearer": false
+          },
+          {
+            "method": "GET",
+            "path": "/api/campaigns/CF-2026/applications",
+            "bearer": true
+          }
+        ]
+      }
+    },
+    {
+      "route": "/applicant/applications/A01",
+      "role": "applicant",
+      "normal": {
+        "result": "Content application",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/auth/me",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/applications/A01",
+            "bearer": true
+          }
+        ]
+      },
+      "slow": {
+        "result": "Content application",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/auth/me",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/applications/A01",
+            "bearer": true
+          }
+        ]
+      },
+      "error": {
+        "result": "Try again available",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/auth/me",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/applications/A01",
+            "bearer": true
+          }
+        ]
+      },
+      "recovered": {
+        "navigations": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/applications/A01",
+            "bearer": true
+          }
+        ]
+      },
+      "empty": {
+        "result": "Content application",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/auth/me",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/applications/A01",
+            "bearer": true
+          }
+        ]
+      }
+    },
+    {
+      "route": "/applicant/notifications",
+      "role": "applicant",
+      "normal": {
+        "result": "Notifications",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/auth/me",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/me/notifications",
+            "bearer": true
+          }
+        ]
+      },
+      "slow": {
+        "result": "Notifications",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/auth/me",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/me/notifications",
+            "bearer": true
+          }
+        ]
+      },
+      "error": {
+        "result": "Try again available",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/auth/me",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/me/notifications",
+            "bearer": true
+          }
+        ]
+      },
+      "recovered": {
+        "navigations": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/me/notifications",
+            "bearer": true
+          }
+        ]
+      },
+      "empty": {
+        "result": "Notifications",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/auth/me",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/me/notifications",
+            "bearer": true
+          }
+        ]
+      }
+    },
+    {
+      "route": "/interviewer/interviews",
+      "role": "interviewer",
+      "normal": {
+        "result": "My interviews",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/auth/me",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/me/interviews",
+            "bearer": true
+          }
+        ]
+      },
+      "slow": {
+        "result": "My interviews",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/auth/me",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/me/interviews",
+            "bearer": true
+          }
+        ]
+      },
+      "error": {
+        "result": "Try again available",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/auth/me",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/me/interviews",
+            "bearer": true
+          }
+        ]
+      },
+      "recovered": {
+        "navigations": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/me/interviews",
+            "bearer": true
+          }
+        ]
+      },
+      "empty": {
+        "result": "My interviews",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/auth/me",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/me/interviews",
+            "bearer": true
+          }
+        ]
+      }
+    },
+    {
+      "route": "/interviewer/interviews/V-A01",
+      "role": "interviewer",
+      "normal": {
+        "result": "Interview unavailable",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/auth/me",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/me/interviews",
+            "bearer": true
+          }
+        ]
+      },
+      "slow": {
+        "result": "Interview unavailable",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/auth/me",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/me/interviews",
+            "bearer": true
+          }
+        ]
+      },
+      "error": {
+        "result": "Try again available",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/auth/me",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/me/interviews",
+            "bearer": true
+          }
+        ]
+      },
+      "recovered": {
+        "navigations": 0,
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/me/interviews",
+            "bearer": true
+          }
+        ]
+      },
+      "empty": {
+        "result": "Interview unavailable",
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/auth/me",
+            "bearer": true
+          },
+          {
+            "method": "GET",
+            "path": "/api/me/interviews",
+            "bearer": true
+          }
+        ]
+      }
+    }
+  ]
+}

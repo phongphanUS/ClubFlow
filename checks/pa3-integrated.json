@@ -1,0 +1,1890 @@
+{
+  "checks": [
+    "C3 create, remove a position, preview, save and reload draft, refuse invalid dates and quota locally with values retained, publish and reveal C1",
+    "C4 saved and reloaded 15, 30 and 20 minute durations, slots, two eligible positions for one interviewer, availability and room selection",
+    "C5–C6 multipart PDF, MIME, signature, size, words and availability checks, two separate applications, duplicate opens original, direct ownership refusal, close before and after submit",
+    "C7–C11 completed on the same live-demo campaign used for C1–C6, across all roles, including genuine overlap, valid adjacent slots, PDF and CSV, assessment, release and one correct notification",
+    "Browser requests matched 29/29 documented operations with Bearer authorization on protected calls",
+    "22 direct browser states exercised at 360, 768 and 1280 px, with visible keyboard skip focus and local labelled table scrolling"
+  ],
+  "widths": [
+    {
+      "label": "new-campaign",
+      "actual": 360,
+      "scroll": 360,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 15,
+      "inputs": 15,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "new-campaign",
+      "actual": 768,
+      "scroll": 768,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 15,
+      "inputs": 15,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "new-campaign",
+      "actual": 1280,
+      "scroll": 1280,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 15,
+      "inputs": 15,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "campaign-editor",
+      "actual": 360,
+      "scroll": 360,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 15,
+      "inputs": 15,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "campaign-editor",
+      "actual": 768,
+      "scroll": 768,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 15,
+      "inputs": 15,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "campaign-editor",
+      "actual": 1280,
+      "scroll": 1280,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 15,
+      "inputs": 15,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "interview-setup",
+      "actual": 360,
+      "scroll": 360,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 13,
+      "inputs": 13,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "interview-setup",
+      "actual": 768,
+      "scroll": 768,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 13,
+      "inputs": 13,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "interview-setup",
+      "actual": 1280,
+      "scroll": 1280,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 13,
+      "inputs": 13,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "application-form",
+      "actual": 360,
+      "scroll": 360,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 8,
+      "inputs": 8,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "application-form",
+      "actual": 768,
+      "scroll": 768,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 8,
+      "inputs": 8,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "application-form",
+      "actual": 1280,
+      "scroll": 1280,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 8,
+      "inputs": 8,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "application-details",
+      "actual": 360,
+      "scroll": 360,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "application-details",
+      "actual": 768,
+      "scroll": 768,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "application-details",
+      "actual": 1280,
+      "scroll": 1280,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "my-applications",
+      "actual": 360,
+      "scroll": 360,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "my-applications",
+      "actual": 768,
+      "scroll": 768,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "my-applications",
+      "actual": 1280,
+      "scroll": 1280,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "public-closed",
+      "actual": 360,
+      "scroll": 360,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "public-closed",
+      "actual": 768,
+      "scroll": 768,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "public-closed",
+      "actual": 1280,
+      "scroll": 1280,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "sign-in",
+      "actual": 360,
+      "scroll": 360,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 2,
+      "inputs": 2,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "sign-in",
+      "actual": 768,
+      "scroll": 768,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 2,
+      "inputs": 2,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "sign-in",
+      "actual": 1280,
+      "scroll": 1280,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 2,
+      "inputs": 2,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "not-found",
+      "actual": 360,
+      "scroll": 360,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "not-found",
+      "actual": 768,
+      "scroll": 768,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "not-found",
+      "actual": 1280,
+      "scroll": 1280,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "executive",
+      "actual": 360,
+      "scroll": 360,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "executive",
+      "actual": 768,
+      "scroll": 768,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "executive",
+      "actual": 1280,
+      "scroll": 1280,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "campaign-new",
+      "actual": 360,
+      "scroll": 360,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 6,
+      "inputs": 6,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "campaign-new",
+      "actual": 768,
+      "scroll": 768,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 6,
+      "inputs": 6,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "campaign-new",
+      "actual": 1280,
+      "scroll": 1280,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 6,
+      "inputs": 6,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "campaign-locked",
+      "actual": 360,
+      "scroll": 360,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 15,
+      "inputs": 15,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "campaign-locked",
+      "actual": 768,
+      "scroll": 768,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 15,
+      "inputs": 15,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "campaign-locked",
+      "actual": 1280,
+      "scroll": 1280,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 15,
+      "inputs": 15,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "setup-locked",
+      "actual": 360,
+      "scroll": 360,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 13,
+      "inputs": 13,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "setup-locked",
+      "actual": 768,
+      "scroll": 768,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 13,
+      "inputs": 13,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "setup-locked",
+      "actual": 1280,
+      "scroll": 1280,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 13,
+      "inputs": 13,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "review-list",
+      "actual": 360,
+      "scroll": 360,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 5,
+      "inputs": 5,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": [
+        {
+          "label": "Application review table",
+          "width": 326,
+          "scroll": 544,
+          "tab": 0
+        }
+      ]
+    },
+    {
+      "label": "review-list",
+      "actual": 768,
+      "scroll": 768,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 5,
+      "inputs": 5,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": [
+        {
+          "label": "Application review table",
+          "width": 712,
+          "scroll": 712,
+          "tab": 0
+        }
+      ]
+    },
+    {
+      "label": "review-list",
+      "actual": 1280,
+      "scroll": 1280,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 5,
+      "inputs": 5,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": [
+        {
+          "label": "Application review table",
+          "width": 1118,
+          "scroll": 1118,
+          "tab": 0
+        }
+      ]
+    },
+    {
+      "label": "review-detail",
+      "actual": 360,
+      "scroll": 360,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 6,
+      "inputs": 6,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": [
+        {
+          "label": "Application review table",
+          "width": 326,
+          "scroll": 544,
+          "tab": 0
+        }
+      ]
+    },
+    {
+      "label": "review-detail",
+      "actual": 768,
+      "scroll": 768,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 6,
+      "inputs": 6,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": [
+        {
+          "label": "Application review table",
+          "width": 712,
+          "scroll": 712,
+          "tab": 0
+        }
+      ]
+    },
+    {
+      "label": "review-detail",
+      "actual": 1280,
+      "scroll": 1280,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 6,
+      "inputs": 6,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": [
+        {
+          "label": "Application review table",
+          "width": 643,
+          "scroll": 643,
+          "tab": 0
+        }
+      ]
+    },
+    {
+      "label": "schedule-locked",
+      "actual": 360,
+      "scroll": 360,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": [
+        {
+          "label": "Interview schedule table",
+          "width": 326,
+          "scroll": 544,
+          "tab": 0
+        }
+      ]
+    },
+    {
+      "label": "schedule-locked",
+      "actual": 768,
+      "scroll": 768,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": [
+        {
+          "label": "Interview schedule table",
+          "width": 712,
+          "scroll": 712,
+          "tab": 0
+        }
+      ]
+    },
+    {
+      "label": "schedule-locked",
+      "actual": 1280,
+      "scroll": 1280,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": [
+        {
+          "label": "Interview schedule table",
+          "width": 1118,
+          "scroll": 1118,
+          "tab": 0
+        }
+      ]
+    },
+    {
+      "label": "confirmation",
+      "actual": 360,
+      "scroll": 360,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": [
+        {
+          "label": "Interview schedule table",
+          "width": 326,
+          "scroll": 544,
+          "tab": 0
+        }
+      ]
+    },
+    {
+      "label": "confirmation",
+      "actual": 768,
+      "scroll": 768,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": [
+        {
+          "label": "Interview schedule table",
+          "width": 712,
+          "scroll": 712,
+          "tab": 0
+        }
+      ]
+    },
+    {
+      "label": "confirmation",
+      "actual": 1280,
+      "scroll": 1280,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": [
+        {
+          "label": "Interview schedule table",
+          "width": 1118,
+          "scroll": 1118,
+          "tab": 0
+        }
+      ]
+    },
+    {
+      "label": "results-list",
+      "actual": 360,
+      "scroll": 360,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "results-list",
+      "actual": 768,
+      "scroll": 768,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "results-list",
+      "actual": 1280,
+      "scroll": 1280,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "published-content",
+      "actual": 360,
+      "scroll": 360,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "published-content",
+      "actual": 768,
+      "scroll": 768,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "published-content",
+      "actual": 1280,
+      "scroll": 1280,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "applicant",
+      "actual": 360,
+      "scroll": 360,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "applicant",
+      "actual": 768,
+      "scroll": 768,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "applicant",
+      "actual": 1280,
+      "scroll": 1280,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "apply-closed",
+      "actual": 360,
+      "scroll": 360,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "apply-closed",
+      "actual": 768,
+      "scroll": 768,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "apply-closed",
+      "actual": 1280,
+      "scroll": 1280,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "own-applications",
+      "actual": 360,
+      "scroll": 360,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "own-applications",
+      "actual": 768,
+      "scroll": 768,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "own-applications",
+      "actual": 1280,
+      "scroll": 1280,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "own-content",
+      "actual": 360,
+      "scroll": 360,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "own-content",
+      "actual": 768,
+      "scroll": 768,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "own-content",
+      "actual": 1280,
+      "scroll": 1280,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "notifications",
+      "actual": 360,
+      "scroll": 360,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "notifications",
+      "actual": 768,
+      "scroll": 768,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "notifications",
+      "actual": 1280,
+      "scroll": 1280,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "wrong-role",
+      "actual": 360,
+      "scroll": 360,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "wrong-role",
+      "actual": 768,
+      "scroll": 768,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "wrong-role",
+      "actual": 1280,
+      "scroll": 1280,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "interviewer",
+      "actual": 360,
+      "scroll": 360,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "interviewer",
+      "actual": 768,
+      "scroll": 768,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "interviewer",
+      "actual": 1280,
+      "scroll": 1280,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "interviewer-list",
+      "actual": 360,
+      "scroll": 360,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "interviewer-list",
+      "actual": 768,
+      "scroll": 768,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "interviewer-list",
+      "actual": 1280,
+      "scroll": 1280,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "interviewer-detail",
+      "actual": 360,
+      "scroll": 360,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "interviewer-detail",
+      "actual": 768,
+      "scroll": 768,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    },
+    {
+      "label": "interviewer-detail",
+      "actual": 1280,
+      "scroll": 1280,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": []
+    }
+  ],
+  "modeRequests": {},
+  "mockRequestLog": {},
+  "outsideRequests": [],
+  "browserErrors": [],
+  "apiOperations": {
+    "GET /api/applications/{applicationId}": [
+      200,
+      404
+    ],
+    "GET /api/applications/{applicationId}/cv": [
+      200
+    ],
+    "GET /api/auth/me": [
+      200
+    ],
+    "GET /api/campaigns": [
+      200
+    ],
+    "GET /api/campaigns/current": [
+      200
+    ],
+    "GET /api/campaigns/{campaignId}": [
+      200
+    ],
+    "GET /api/campaigns/{campaignId}/application-slots": [
+      200
+    ],
+    "GET /api/campaigns/{campaignId}/applications": [
+      200
+    ],
+    "GET /api/campaigns/{campaignId}/applications.csv": [
+      200
+    ],
+    "GET /api/campaigns/{campaignId}/interview-setup": [
+      200
+    ],
+    "GET /api/campaigns/{campaignId}/schedule": [
+      200
+    ],
+    "GET /api/campaigns/{campaignId}/schedule.csv": [
+      200
+    ],
+    "GET /api/me/interviews": [
+      200
+    ],
+    "GET /api/me/notifications": [
+      200
+    ],
+    "PATCH /api/applications/{applicationId}/screening": [
+      200
+    ],
+    "PATCH /api/campaigns/{campaignId}": [
+      200
+    ],
+    "PATCH /api/campaigns/{campaignId}/schedule/assignments/{applicationId}": [
+      200
+    ],
+    "POST /api/applications/{applicationId}/result/publish": [
+      200
+    ],
+    "POST /api/auth/login": [
+      200
+    ],
+    "POST /api/campaigns": [
+      201
+    ],
+    "POST /api/campaigns/{campaignId}/applications": [
+      201,
+      409
+    ],
+    "POST /api/campaigns/{campaignId}/close": [
+      200
+    ],
+    "POST /api/campaigns/{campaignId}/publish": [
+      200
+    ],
+    "POST /api/campaigns/{campaignId}/schedule/confirm": [
+      200,
+      409
+    ],
+    "POST /api/campaigns/{campaignId}/schedule/generate": [
+      200
+    ],
+    "POST /api/interviews/{interviewId}/assessment": [
+      201
+    ],
+    "PUT /api/applications/{applicationId}/result": [
+      200
+    ],
+    "PUT /api/campaigns/{campaignId}/interview-setup": [
+      200
+    ],
+    "PUT /api/campaigns/{campaignId}/schedule/draft": [
+      200
+    ]
+  },
+  "integratedHttp": [
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200,
+      "bearer": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/campaigns",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/campaigns",
+      "status": 201,
+      "bearer": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/campaigns/CF-2026",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/campaigns/current",
+      "status": 200,
+      "bearer": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/campaigns/CF-2026",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/campaigns/CF-2026/publish",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/campaigns/CF-2026",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/campaigns/current",
+      "status": 200,
+      "bearer": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/campaigns/CF-2026/interview-setup",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "PUT",
+      "path": "/api/campaigns/CF-2026/interview-setup",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/campaigns/CF-2026/interview-setup",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "PUT",
+      "path": "/api/campaigns/CF-2026/interview-setup",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/campaigns/CF-2026/interview-setup",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "PUT",
+      "path": "/api/campaigns/CF-2026/interview-setup",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/campaigns/CF-2026/interview-setup",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "PUT",
+      "path": "/api/campaigns/CF-2026/interview-setup",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/campaigns/CF-2026/interview-setup",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/campaigns/current",
+      "status": 200,
+      "bearer": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200,
+      "bearer": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/campaigns/current",
+      "status": 200,
+      "bearer": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/campaigns/CF-2026/application-slots",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/campaigns/CF-2026/applications",
+      "status": 201,
+      "bearer": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/applications/A01",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/campaigns/current",
+      "status": 200,
+      "bearer": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/campaigns/CF-2026/application-slots",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/campaigns/CF-2026/applications",
+      "status": 201,
+      "bearer": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/applications/A02",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/campaigns/current",
+      "status": 200,
+      "bearer": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/campaigns/CF-2026/application-slots",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/campaigns/CF-2026/applications",
+      "status": 409,
+      "bearer": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/applications/A01",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/campaigns/current",
+      "status": 200,
+      "bearer": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/campaigns/CF-2026/applications",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200,
+      "bearer": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/applications/A01",
+      "status": 404,
+      "bearer": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/campaigns/current",
+      "status": 200,
+      "bearer": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/campaigns/CF-2026/application-slots",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/campaigns/CF-2026",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/campaigns/CF-2026/close",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/campaigns/CF-2026/applications",
+      "status": 409,
+      "bearer": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/campaigns/current",
+      "status": 200,
+      "bearer": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/campaigns",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/campaigns/CF-2026",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/campaigns/CF-2026/applications",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/campaigns/CF-2026/applications.csv",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/applications/A01",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/applications/A01/cv",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/applications/A01/screening",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/campaigns/CF-2026/applications",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/applications/A02",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/applications/A02/screening",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/campaigns/CF-2026/applications",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/campaigns/CF-2026/schedule",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/campaigns/CF-2026/interview-setup",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/campaigns/CF-2026/schedule/generate",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/applications/A02",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/campaigns/CF-2026/schedule/assignments/A02",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/campaigns/CF-2026/schedule",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/campaigns/CF-2026/schedule/confirm",
+      "status": 409,
+      "bearer": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/campaigns/CF-2026/schedule",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/campaigns/CF-2026/interview-setup",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/applications/A02",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/campaigns/CF-2026/schedule/assignments/A02",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "PUT",
+      "path": "/api/campaigns/CF-2026/schedule/draft",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/campaigns/CF-2026/schedule.csv",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/campaigns/CF-2026/schedule",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/campaigns/CF-2026/schedule/confirm",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200,
+      "bearer": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/me/interviews",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/applications/A01/cv",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/interviews/V-A01/assessment",
+      "status": 201,
+      "bearer": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/campaigns",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/campaigns/CF-2026/applications",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/applications/A01",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "PUT",
+      "path": "/api/applications/A01/result",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/me/notifications",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/applications/A01/result/publish",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/me/notifications",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/applications/A01",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/campaigns/current",
+      "status": 200,
+      "bearer": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/campaigns/CF-2026/applications",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/applications/A02",
+      "status": 200,
+      "bearer": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200,
+      "bearer": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/me/interviews",
+      "status": 200,
+      "bearer": true
+    }
+  ],
+  "directRoutes": [
+    {
+      "path": "/",
+      "heading": "ClubFlow Recruitment Practice",
+      "label": "public-closed"
+    },
+    {
+      "path": "/sign-in",
+      "heading": "Sign in",
+      "label": "sign-in"
+    },
+    {
+      "path": "/not-a-clubflow-route",
+      "heading": "Page not found",
+      "label": "not-found"
+    },
+    {
+      "path": "/executive",
+      "heading": "Executive workspace",
+      "label": "executive"
+    },
+    {
+      "path": "/executive/campaigns/new",
+      "heading": "New campaign",
+      "label": "campaign-new"
+    },
+    {
+      "path": "/executive/campaigns/CF-2026",
+      "heading": "Campaign editor",
+      "label": "campaign-locked"
+    },
+    {
+      "path": "/executive/campaigns/CF-2026/interview-setup",
+      "heading": "Interview setup",
+      "label": "setup-locked"
+    },
+    {
+      "path": "/executive/campaigns/CF-2026/applications",
+      "heading": "Application review",
+      "label": "review-list"
+    },
+    {
+      "path": "/executive/campaigns/CF-2026/applications/A01",
+      "heading": "Application review",
+      "label": "review-detail"
+    },
+    {
+      "path": "/executive/campaigns/CF-2026/schedule",
+      "heading": "Interview scheduling",
+      "label": "schedule-locked"
+    },
+    {
+      "path": "/executive/campaigns/CF-2026/schedule/confirm",
+      "heading": "Schedule confirmation",
+      "label": "confirmation"
+    },
+    {
+      "path": "/executive/campaigns/CF-2026/results",
+      "heading": "Recruitment results",
+      "label": "results-list"
+    },
+    {
+      "path": "/executive/campaigns/CF-2026/results/A01",
+      "heading": "Content result",
+      "label": "published-content"
+    },
+    {
+      "path": "/applicant",
+      "heading": "Applicant workspace",
+      "label": "applicant"
+    },
+    {
+      "path": "/applicant/apply/CF-2026/P01",
+      "heading": "Apply for Content",
+      "label": "apply-closed"
+    },
+    {
+      "path": "/applicant/applications",
+      "heading": "My applications",
+      "label": "own-applications"
+    },
+    {
+      "path": "/applicant/applications/A01",
+      "heading": "Content application",
+      "label": "own-content"
+    },
+    {
+      "path": "/applicant/notifications",
+      "heading": "Notifications",
+      "label": "notifications"
+    },
+    {
+      "path": "/executive/campaigns/CF-2026/results",
+      "heading": "Access denied",
+      "label": "wrong-role"
+    },
+    {
+      "path": "/interviewer",
+      "heading": "Interviewer workspace",
+      "label": "interviewer"
+    },
+    {
+      "path": "/interviewer/interviews",
+      "heading": "My interviews",
+      "label": "interviewer-list"
+    },
+    {
+      "path": "/interviewer/interviews/V-A01",
+      "heading": "Content interview",
+      "label": "interviewer-detail"
+    }
+  ]
+}

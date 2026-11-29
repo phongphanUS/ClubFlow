@@ -64,6 +64,9 @@ The [C1–C2 browser evidence](checks/pa3-c1-c2/README.md) records the tested ro
 The [C3–C6 browser evidence](checks/pa3-group5.json) records the live-demo campaign, applicant submission and mode checks.
 The [C7–C9 browser evidence](checks/pa3-group6.json) records the review, scheduling, confirmation and mode checks.
 The [C10–C11 browser evidence](checks/pa3-group7.json) records assigned interviews, assessment and duplicate refusal, private drafts and result release.
+The [integrated acceptance and replay instructions](checks/pa3-acceptance.md) cover all C1–C11, the three viewport widths, four modes, network requests and rendered HTML validation.
+
+Use the standard fixture for the starting campaign `CF-2026`, Student A's application IDs `A01` and `A02`, and the seeded positions `P-CONTENT` and `P-COMMS`. The interview detail `V-A01` becomes available after confirmation and only to its assigned Interviewer. The live-demo fixture starts ready for a new campaign.
 
 ## Product owner decisions
 
@@ -73,6 +76,6 @@ The contract uses the PA3 rubric and the final brief. No separately posted produ
 
 The client uses React and React DOM, React Router with BrowserRouter, and Vite. Styles are plain CSS. The browser bundle needs no external resources. The mock uses only Node's built-in modules.
 
-## Not done
+## Verification scope
 
-The final integrated browser and HTML-validation checks are pending.
+The recorded PA3 checks ran on the built frontend against the mock. Independent team testing, the PA4 server, and Classroom submission remain separate work.

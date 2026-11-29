@@ -56,9 +56,9 @@ All boxes track actual work. Work one numbered PA3 group at a time and return it
 
 ## 8. Integrated acceptance on the submitted build
 
-- [ ] 8.1 Walk C1–C11 from built preview on localhost with external networking disabled. Compare actual requests and responses with the contract, re-run the fresh-mock checker and verify every Fix these requirement.
-- [ ] 8.2 Open every documented route directly at 360, 768 and 1280 px with the required roles. Record actual widths, scrollWidth, protruding/clipped elements, keyboard focus, 44 px targets and review list/detail behavior. Obtain actual W3C results using rendered main-screen HTML.
-- [ ] 8.3 Rerun every data screen in all applicable modes and inspect request logs, including retry without reload and search behavior. Verify route, permissions and mode evidence can be reproduced from the documented instructions.
+- [x] 8.1 Walk C1–C11 from built preview on localhost with external networking disabled. Compare actual requests and responses with the contract, re-run the fresh-mock checker and verify every Fix these requirement.
+- [x] 8.2 Open every documented route directly at 360, 768 and 1280 px with the required roles. Record actual widths, scrollWidth, protruding/clipped elements, keyboard focus, 44 px targets and review list/detail behavior. Obtain actual W3C results using rendered main-screen HTML.
+- [x] 8.3 Rerun every data screen in all applicable modes and inspect request logs, including retry without reload and search behavior. Verify route, permissions and mode evidence can be reproduced from the documented instructions.
 
 ## 9. Submission readiness
 
