@@ -1,62 +1,35 @@
-# ClubFlow PA2 project rules
+# ClubFlow project rules
 
-## Authority and staged work
-- Follow the user's instructions and the active OpenSpec change `clubflow-pa2-prototype`. Read its proposal, specs, design and current tasks before implementation.
-- The user explicitly requested step-by-step work. Complete one numbered task group, verify and present it, then wait for the next instruction before starting another group. A general apply request starts the next group; it does not cancel this preference.
-- Stage order: foundation -> campaign setup -> application review -> interview scheduling -> integrated checks -> assessment/package.
-- Finish the prompt/rules/AI-log checkpoint before authoring the first stylesheet or HTML page. Keep task boxes accurate; planning validation is not implementation completion.
-- Historical note: the initial version of these rules was written prematurely by the assistant. The user later selected HTML/CSS, requested OpenSpec planning, approved the audit revisions and invoked apply. Preserve the initial Git commit and distinguish earlier assistant proposals from actual user instructions.
+## Milestone and approvals
 
-## Stack and delivery boundary
-- Three static pages: `index.html`, `review.html`, `schedule.html`; one local `styles.css`; local fictional assets under `assets/`.
-- Use plain HTML and CSS. No JavaScript, React, other JavaScript framework, CSS framework, CDN fonts, external runtime dependency or build step is planned.
-- All initial content and sample records must be authored into HTML. Each file must open independently from the folder and remain readable offline with JavaScript disabled.
-- Build the signed-in Executive's setup -> review -> scheduling flow for one club/campaign. No backend, real authentication, applicant submission/results pages, assessment pages, persistent storage, notifications or public deployment.
-- Never add scripts or dependencies to get around a limitation. Surface an actual design conflict rather than silently expanding or dropping agreed behavior.
+- PA3 is the active milestone. Follow the PA3 rubric and ClubFlow final project brief. Use the PA4 and PA5 rubrics to keep the API handoff and project evidence usable in later milestones.
+- Continue in the existing Git repository. PA2's root HTML/CSS, prototype guide, checks, and OpenSpec change are historical PA2 work. Preserve their history and outstanding verification status. The PA2 OpenSpec change does not govern PA3.
+- Work in reviewable stages. For PA3: propose and review the C1–C11 endpoint inventory; complete and commit the approved API contract; implement, verify, and commit the mock; build the React flow in reviewed groups; then verify, self-assess, and package.
+- Work within the latest user-requested stage. Record endpoint review before completing the contract. Begin mock implementation after the verified contract commit and an instruction to proceed. Finish a requested stage, report actual checks, and wait before advancing to the next stage.
+- Keep the rules, API docs, brief, guides, AI log, and self-assessment in English. Keep actual Vietnamese prompts verbatim when recording them and clearly label any English explanation.
 
-## Interaction contract
-- Implement and verify every row of the no-JavaScript interaction matrix in `openspec/changes/clubflow-pa2-prototype/design.md`.
-- Use relative file anchors for navigation and native forms/buttons for submissions. Every fragment names an existing element; never use a bare `#`, an idle enabled button or a JS-only action.
-- Preview and details use real local destinations or native disclosures. Review/Back-to-list navigation must retain current native field selections by staying in the same document.
-- Native GET example forms reach predefined labelled sample sections; query parameters are not processed. Do not claim arbitrary inputs were saved, filtered, scheduled or confirmed.
-- Keep baseline totals and eligible application IDs separate from alternate decision/corrected/confirmed examples. Native required/type/range checks do not imply arbitrary cross-field date validation.
-- Blocked confirmation and read-only editing controls must be natively unavailable with their reasons visible. Main-flow links must still open their proper files.
-- CV previews and sample CSV exports are local, fictional and consistent with the state they name.
+## PA3 stack and API boundary
 
-## Design and semantics
-- Mobile first. Breakpoints: 48rem and 70rem. Verify at 360, 768 and 1280 CSS pixels.
-- Spacing scale: 4, 8, 12, 16, 24, 32, 48 and 64px through shared custom properties; body text at least 16px and approximately 1.5 line-height.
-- Use a system sans-serif stack with Vietnamese support. Keep one consistent visual system and a clear primary task on each screen.
-- Body/button text contrast must reach 4.5:1. Statuses need text labels, not color alone.
-- Use header/nav/main/footer appropriately, one h1, sequential headings, visible associated labels, sensible fieldsets, keyboard operation and visible focus. Images need appropriate alternative text; decorative icons are hidden from assistive technology.
-- Standalone links/buttons must be at least 44px tall at phone width. Keep focused elements unobscured.
-- Never use a fixed page width, overflow-x:hidden or clipping to conceal a layout defect, !important, placeholder-only labels or hover-only essential content.
-- The review list and details must remain readable together: stacked in normal flow on smaller screens, side by side only when space permits. No obscuring drawer overlay.
-- A labelled, keyboard-accessible local table-scrolling region is the only permitted horizontal scrolling exception.
+- Build one club's recruitment flow, C1–C11, for Visitor, Applicant, Executive, and Interviewer. Visitor is a public access level. The three sign-in roles use fictional demo accounts.
+- Use React with Vite in `client/` and React Router. Start with plain CSS and labelled HTML forms managed in React. Discuss any additional dependency with the team before adding it. Bundle the runtime and assets locally for offline marking.
+- Put the contract in `docs/api/`. Define every endpoint, access rule, input, response, and applicable error. Include runnable examples and a `## Changes` section in each resource document. Commit the contract, then the mock, before committing frontend code that calls them.
+- Put the mock in `mock/server.mjs`, with fixtures in `mock/data/`. Use Node built-in modules only. Implement `normal`, `slow`, `error`, and `empty` modes. Keep state in memory, reset it on restart, and keep demo tokens usable after restart. Log method, path, and status for each request.
+- Frontend requests use relative `/api/...` paths. Configure `server.proxy` and `preview.proxy` in Vite for the mock at port 3001. PA4 Express must be able to replace the mock on the same API boundary.
+- Use only documented endpoints. If a frontend task needs an undocumented behavior, report the gap for team review. Do not change the contract, mock, fixtures, or tests to make a frontend implementation pass. Record approved API changes before the code that uses them.
+- Read domain data from the API. Keep the signed-in user and token in a shared auth context, send Bearer authorization on protected requests, and handle role access, reloads, direct links, sign-in return paths, sign-out, and unknown routes.
+- Show loading, retryable errors, and empty data. Avoid repeated requests while waiting. Associate field errors with labelled inputs, keep form values after errors, and prevent duplicate pending submissions.
 
-## Shared sample data
-- Campaign `CF-2026`: applications 20 October-5 November 2026; review reference date 8 November; interviews 10 November. These are fictional fixture dates, not teacher-prescribed dates. Label the passage between phase snapshots.
-- Default review: six applications, five unique students; A01-A04 Shortlisted, A05 Pending, A06 Rejected. A01/A02 belong to S01 in different positions.
-- Default scheduling: uniform 20-minute slots in a 09:00-10:00 window; A01/A02 conflict through S01, A03 Proposed, A04 Unassigned. Counts: 1 Proposed + 2 Conflict + 1 Unassigned = 4.
-- The corrected example explicitly completes A05's review as Rejected, moves A02 to a non-overlapping slot and extends the window to assign A04; all four shortlisted IDs remain present.
-- Applicants S01-S05 and interviewers I01-I03 are distinct people. Include a long realistic Vietnamese name and long position title in the interface.
-- Check qualification, both parties' availability and shared applicant/interviewer/room overlap for every example. Adjacent slots are not overlaps. Interviewer and room conflict-check examples are separate from baseline counts.
-- Shortlisted is not accepted or confirmed. Only Shortlisted applications enter scheduling. Internal notes are Executive-only.
-- Confirmation requires closed applications, all reviews completed and valid assignments for every shortlist without conflicts. The confirmed example makes campaign/application/schedule editing read-only and does not announce recruitment results.
-- Never add unsupported student/attachment verification claims or copied template legal/support footers.
+## Product rules and accessibility
 
-## Evidence and honest records
-- Keep `PROTOTYPE.md`, `brief.md`, `AI-LOG.md` and `SELF_ASSESSMENT_REPORT.md` in English; preserve actual Vietnamese user quotations as quotations with attributed English explanations where useful.
-- Record actual prompts in order. Never turn assistant-authored constraints or translations into purported verbatim user instructions.
-- Update AI-LOG per page/task with tool, request, Changed, Rejected and actual checks. Record real failures/corrections; never invent a defect or claim assistant checks were performed by the student.
-- Check each page at all three widths with JavaScript disabled: actual viewport width, scroll width, protruding/clipped content, long labels, links, controls, keyboard/accessibility and phone target sizes.
-- Save nine final full-page screenshots using `<page>-<width>.png`, and actual W3C file-upload results using `checks/validator-<page>.txt` or `.png`. No HTML exists yet at foundation; do not fabricate browser/W3C passes.
-- Existing `checks/brief-page-*.png` files are source-PDF reference renders, not browser screenshots or validation evidence.
-- Retest and refresh evidence affected by changes. An unavailable check remains incomplete.
+- Use one campaign timeline and fictional records. Student A's A01 and A02 are separate applications to Content and Communications. Keep applicant and interviewer identities distinct. Keep application, screening, schedule, assessment, and result states distinct.
+- Keep screening notes Executive-only. Limit applicants to their own applications and interviewers to assigned, confirmed interviews and related CVs. Validate CV PDF, file size up to 5 MB, motivation up to 300 words, and selectable availability.
+- Schedule only shortlisted applications. Check qualification, availability, room, slot duration, and genuine applicant/interviewer/room overlaps. Preserve unassigned rows with reasons. Confirm only after applications close, all are reviewed, and every shortlist has a conflict-free valid assignment. Freeze campaign, screening, and schedule edits on confirmation while allowing the separate assessment and result workflow.
+- Compute counts from API data. Keep titles specific, status labels textual, and the review list and details readable together. Avoid unsupported verification claims and template footers.
+- Use one h1 per screen, sequential headings, landmarks, visible labels and focus, and semantic links and buttons. At 360 px, standalone controls are at least 44 px tall. At 360, 768, and 1280 px, avoid page-level horizontal scroll or clipping. A labelled, keyboard-accessible table wrapper may scroll locally. Preserve readable Vietnamese text and at least 4.5:1 contrast for normal text.
 
-## Git and submission
-- Preserve the first rules commit. Make descriptive commits for each implemented page and the real responsive pass; use the actual configured contributor identity. Do not fabricate participation, backdate or rewrite history, or make empty commits to simulate work.
-- The rubric does not require every team member to commit. Full team names/IDs still belong in PROTOTYPE.md; never infer them from a Git alias or email.
-- Self-assessment has seven evidence-backed rows with maxima 20/25/20/10/10/10/5 and an accurate total. Do not assume full marks.
-- Final ZIP contains one enclosing repository folder including hidden `.git`, local pages/assets, documents and evidence, excluding node_modules. Use supplied ascending student IDs and the team-reviewed score in its name.
-- Never invent team details, results, evidence, commit authors or marks. Classroom submission and any publication require the user's own separate instruction; this change only prepares a local package.
+## Checks, Git, and delivery
+
+- Validate the contract and run the lecturer's `contract-check.mjs` against a freshly started mock when available. Run the Vite build and preview with JavaScript enabled. Test each demo role, every route directly at all three widths, C1–C11, all four mock modes, and rendered HTML validity.
+- Keep tracked changes scoped and make descriptive commits with the real contributor identity. Preserve existing commits. Document actual prompts in the PA3 `brief.md` and append one task entry under `## PA#3` in `AI-LOG.md` with Tool, Asked for, Changed, Rejected, and actual checks. Keep all PA2 log entries. Distinguish assistant checks from checks performed by a student.
+- Prepare formatter, linter, tests, and shared CI commands as separate reviewed work so PA5 can trace real runs, failures, fixes, and rules changes. Do not fabricate a CI failure or rewrite history. Do not commit secrets, real CVs, or private student data in fixtures.
+- PA3 delivery includes `client/dist/`, `FRONTEND.md`, `brief.md`, `AI-LOG.md`, and a nine-criterion `SELF_ASSESSMENT_REPORT.md`. Prepare the local ZIP with the enclosing repo directory and hidden `.git`, excluding `node_modules/`. Use verified ascending team IDs and the team's approved score. External sharing, GitHub setup, and Classroom submission require an instruction covering that action.

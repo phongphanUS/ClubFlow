@@ -227,3 +227,40 @@ Final package tracking: OpenSpec confirmed 27/30 tasks complete; only 2.3, 5.1 a
 - Changed: Added checks/PA2-readiness-review.md with a per-criterion confidence assessment and explicit completed-versus-unverified conclusions. Preserved the original skill invocation verbatim as literal text rather than an absolute-PC hyperlink in brief.md. Tightened document-link checks to stay inside the extracted repository and ignore literal examples; the earlier helper could resolve the original skill path outside the extraction. Appended actual archive/cancel/review/clarification prompts in order. No HTML/CSS or self-score changed.
 - Rejected: Calling 91 an independently established lecturer score, imposing an invented fixed rubric deduction, describing three related verification tasks as missing UI features, or treating OpenSpec archival as a PA2 submission requirement. No bypass of the browser's file URL restriction, student testing claim, archive move or external submission occurred.
 - Checks: Current ZIP/source identities, required structure, score arithmetic, nine captures, three W3C reports and extracted Git were rechecked. The quoted absolute-path portability probe caught the documentation/helper issue; it is corrected without altering the actual original prompt. The ZIP is rebuilt with these records, and final integrity/target checks are rerun with results in the external companion receipt. Direct-file browser execution remains NOT VERIFIED.
+
+## PA#3
+
+### 2026-11-29 — Project rules and API inventory for review
+
+- Tool: Codex, PowerShell, Git, and the attached course rubrics.
+- Asked for (original Vietnamese): "Vậy dùng D:\PA2 luôn. Giờ bắt đầu PA3 đi, cập nhật AGENTS.md rồi lên danh sách API cần cho C1–C11 để tôi duyệt trước khi làm mock. mà đổi tên folder thành WAD-PA đi, ủa mà chỉ dùng git thì có chạy github-action được ko hay phải cho lên github"
+- Changed: Updated AGENTS.md for PA3 and prepared a proposed endpoint inventory with scope, role checks, and design decisions for team review in docs/api/README.md. Preserved the PA2 log and prototype history.
+- Rejected: Treating the inventory as an approved contract, starting the mock or React, or uploading the repository during this review stage.
+- Checks: Reviewed the inventory against C1–C11 and the later PA4 API rules. A local documentation check found 29 unique method/path pairs and a mapping for every step. No runtime or student checks were performed.
+- Open: Team review of the inventory and its proposed decisions. Windows first reported that D:\PA2 was in use, then denied the rename even with File Explorer outside the directory. The working repository remains at D:\PA2.
+
+### 2026-11-29 — OpenSpec proposal and highest-band acceptance plan
+
+- Tool: Codex, OpenSpec 1.15.0, PowerShell, and Git.
+- Asked for (original Vietnamese): "À khoan tạo openspec cho phần này đã nhỉ" followed by "lập spec sao cho mục tiêu là hoàn thành bài PA3 này với điểm cao nhất nhé".
+- Changed: Created the separate clubflow-pa3 planning change with a proposal, three capability specs, a design mapping all nine rubric criteria to evidence, and 29 staged tasks. Kept the existing endpoint inventory as the document for team review.
+- Rejected: Starting implementation or treating draft endpoint decisions, unrun checks, or projected marks as accepted.
+- Checks: Strict OpenSpec validation passed with four planning artifacts complete. Local checks covered C1–C11, all nine rubric rows totaling 100, the relative inventory link, and whitespace. PA2 remains at 27/30. PA3 remains at 0/29 execution tasks. No runtime or student check ran.
+
+### 2026-11-29 — API inventory approval and delivery checklist
+
+- Tool: Codex, OpenSpec 1.15.0, PowerShell, and Git.
+- Asked for (original Vietnamese): "Vậy gom danh sách file cần nộp và thứ tự commit vào checklist OpenSpec, rồi thêm kế hoạch bật GitHub Actions từ PA3 để có bằng chứng cho PA5 nhé. Và tôi duyệt danh sách API rồi đó".
+- Changed: Recorded the user's approval of the 29-endpoint list without changing the endpoint table. Checked off task 1.1. Consolidated the PA3 ZIP contents and commit sequence and added two tasks for starting PA5 CI evidence during PA3.
+- Rejected: Treating list approval as a complete contract or claiming an Actions run before it has happened.
+- Checks: Strict OpenSpec validation passed at 1/31 tasks. Local checks verified the submission and CI paths, 29 unique endpoints spanning C1–C11 and that only the inventory approval task was complete.
+- Open: Contract details, request/response schemas, runnable examples and the contract commit. GitHub workflow setup, mock and frontend have not started.
+
+### 2026-11-29 — Complete and commit the PA3 API contract
+
+- Tool: Codex, OpenSpec 1.15.0, Node.js, PowerShell, and Git.
+- Asked for (original Vietnamese): "Ok, apply OpenSpec clubflow-pa3 tiếp đi. Hoàn thiện contract cho 29 API đã duyệt, gồm request, response, lỗi và ví dụ chạy được. Kiểm tra rồi commit contract trước, chưa làm mock nhé."
+- Changed: Defined the request, response, error and access rules for the approved endpoints. Added the standard and live-demo fixture requirements, five fictional demo aliases, one ordered application-to-result example sequence, and the PA3 brief. Git commit f807725 records the contract and its checker inputs.
+- Rejected: The initial path convention did not distinguish the public /api/campaigns/current route from the campaign-ID route. The assistant's static check caught both matches. Reserved current as a campaign ID and specified literal-route precedence, then reran the check.
+- Checks: The assistant's static checks parsed 63 request/response pairs across 29 endpoints and C1–C11, verified JSON error shapes, auth aliases, multipart forms, file response headers, fixture order, schedule revisions and counts, blocker IDs, and release ordering. The staged whitespace check passed.
+- Open: Execute the actual lecturer checker against a fresh mock and inspect downloaded CV/CSV content in the mock stage. The user requested contract only, so no mock, frontend, live HTTP, student testing or CI run is claimed.
