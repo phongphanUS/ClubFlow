@@ -40,7 +40,7 @@ Use the course-provided `contract-check.mjs` with Node 18+ and the [demo account
 | Step | Method | Path | Access | Purpose | Resource document |
 | --- | --- | --- | --- | --- | --- |
 | C1 | GET | `/api/campaigns/current` | Public | Display the published campaign, opening/closing times, instructions, departments, positions, quotas, and requirements. Show an empty or unpublished message if no campaign is public. | [campaigns.md](campaigns.md) |
-| C2 | POST | `/api/auth/login` | Public | Sign in with email and password. Return the demo token and the account's role. | [auth.md](auth.md) |
+| C2 | POST | `/api/auth/login` | Public | Sign in with an email address or a numbered demo ID and password. Return the demo token and the account's role. | [auth.md](auth.md) |
 | C2 | GET | `/api/auth/me` | Signed in | Verify the stored token and reload the current identity and role, including after a direct link or refresh. | [auth.md](auth.md) |
 | C3 | GET | `/api/campaigns` | Executive | Discover the current campaign or show the create action when there is no draft or published campaign. | [campaigns.md](campaigns.md) |
 | C3 | POST | `/api/campaigns` | Executive | Create the campaign draft with its editable fields and department/position rows. | [campaigns.md](campaigns.md) |

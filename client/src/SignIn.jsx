@@ -18,8 +18,10 @@ function returnDestination(search) {
 
 function validate({ email, password }) {
   const issues = {};
-  if (!email) issues.email = 'Enter your email address.';
-  else if (email.length > 254 || !emailPattern.test(email)) issues.email = 'Enter a valid email address.';
+  if (!email) issues.email = 'Enter your email address or demo ID.';
+  else if (email.length > 254 || (!emailPattern.test(email) && !/^\d$/.test(email))) {
+    issues.email = 'Enter an email address or a one-digit demo ID.';
+  }
   if (!password) issues.password = 'Enter your password.';
   else if (Array.from(password).length > 128) issues.password = 'Use a password of 128 characters or fewer.';
   return issues;
@@ -89,8 +91,8 @@ function SignInForm({ signIn, returning }) {
       </div>
       <form className="sign-in-form" ref={form} noValidate onSubmit={submit} aria-busy={pending}>
         <div className="field">
-          <label htmlFor="email">Email address</label>
-          <input id="email" name="email" type="email" autoComplete="username" required value={credentials.email}
+          <label htmlFor="email">Email address or demo ID</label>
+          <input id="email" name="email" type="text" autoComplete="username" autoCapitalize="none" spellCheck={false} required value={credentials.email}
             onChange={edit} aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? 'email-error' : undefined} />
           {errors.email && <p className="field-error" id="email-error" role="alert">{errors.email}</p>}
         </div>

@@ -311,3 +311,12 @@ Final package tracking: OpenSpec confirmed 27/30 tasks complete; only 2.3, 5.1 a
 - Changed: Wrong-role links return to the active account's workspace with a message. Signed-in public reads use the same Bearer request layer. The scheduling form checks one full slot locally and links to Interview Setup for duration changes. Creating a campaign on the seeded fixture offers a direct link to the existing campaign. The guide now lists concrete browser paths and the two fixture purposes.
 - Rejected: The previous role guard left an Applicant on the Executive URL behind an Access denied screen. The scheduling form also sent too-short time windows to the mock. Both findings were reproduced in Preview before editing and retested after the fix.
 - Checks: Codex reran the three authentication behaviors, 12 targeted viewport cases, and C1–C11 with 84 viewport cases. All 16 data routes recovered from the mock error mode without a reload or another login. The checker passed 63/63, the mock suite passed 7/7, and the Nu Html Checker found zero errors in 23 rendered snapshots. [UI follow-up evidence](checks/pa3-ui-followup.json)
+
+### 2026-11-30 — Add numbered PA3 demo logins
+
+- Tool: Codex, Node.js, Vite Preview, Playwright, the lecturer's contract checker and Git.
+- Asked for (original Vietnamese): “đổi tên các tài khoản thành 1 2 3 lần lượt đi, mật khẩu là 1 2 3”
+- Changed: Added the numbered logins in contract commit `e647b5d`, then implemented them in the mock in `df5db82`. The sign-in field now accepts an email address or a demo ID. The three aliases enter the existing Executive, Student A and Interviewer Content accounts.
+- Kept: The fictional profile names, account IDs, assignment rules and all five email sign-ins. The running live walkthrough retained its existing mock process and data.
+- Rejected: Applying numbered credentials inside the browser bundle. The mock owns the credential check and returns the existing public profile.
+- Checks: The lecturer checker passed 66/66. The mock tests passed 8/8, including a mismatched-password refusal and identity equivalence with email sign-in. Vite build, formatting and lint passed. Browser checks with IDs 1, 2 and 3 reached the correct workspaces and verified protected return, reload and wrong-role redirection. The full C1–C11 walkthrough passed 84 viewport cases, and 23 rendered pages passed the Nu Html Checker.

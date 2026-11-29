@@ -73,6 +73,12 @@ The user confirmed a team self-assessment of 90/100 for the PA3 archive. The two
 
 The user requested a UI review and fixes, with particular attention to direct links, session restoration and redirecting an Applicant to their own home from Executive routes. The user also requested a check of the reopened submission ZIP for real Git metadata and built assets.
 
+## 10. Add numbered PA3 demo logins
+
+> đổi tên các tài khoản thành 1 2 3 lần lượt đi, mật khẩu là 1 2 3
+
+The user requested numbered demo credentials for the three principal roles. The project maps the three IDs to Executive, Student A and Interviewer Content and also accepts their email credentials.
+
 ## Current project references
 
 Use the [project rules](AGENTS.md), [OpenSpec tasks](openspec/changes/clubflow-pa3/tasks.md), [PA3 design and grading matrix](openspec/changes/clubflow-pa3/design.md), and [API contract](docs/api/README.md) as project references for the agreed stack and checks. The Git history keeps the contract, mock and frontend in that order.

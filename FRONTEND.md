@@ -35,6 +35,16 @@ The values below are fictional PA3 demo credentials. The name in examples is the
 | `int-content` | interviewer | `content@clubflow.test` | `content-demo` |
 | `int-comms` | interviewer | `comms@clubflow.test` | `comms-demo` |
 
+### Numbered demo logins
+
+Enter the number in the **Email address or demo ID** field. Each number is a second way to sign in to the same fictional account.
+
+| Demo ID | Password | Account |
+| --- | --- | --- |
+| `1` | `1` | Executive |
+| `2` | `2` | Student A |
+| `3` | `3` | Interviewer Content |
+
 ## Routes
 
 The browser paths use IDs from the default fixture. A protected link opened while signed out returns to its original path, query and fragment after sign-in when the account has the required role. Reload restores the session in the same tab. Opening another role's route takes the user to their own workspace.
