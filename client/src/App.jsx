@@ -5,6 +5,8 @@ import { PublicCampaign } from './Campaign.jsx';
 import { CampaignEditor, NewCampaign } from './CampaignEditor.jsx';
 import { InterviewSetup } from './InterviewSetup.jsx';
 import { ApplicationEntry, MyApplication, MyApplications } from './Applicant.jsx';
+import { ApplicationReview } from './Review.jsx';
+import { Schedule } from './Schedule.jsx';
 import { SignIn } from './SignIn.jsx';
 import { Arrow, PageState, usePageTitle } from './ui.jsx';
 import { useResource } from './useResource.js';
@@ -115,6 +117,8 @@ function ExecutiveLinks() {
     <nav className="actions" aria-label="Manage campaign">
       <Link className="button" to={route}>Campaign editor</Link>
       <Link className="button button-secondary" to={route + '/interview-setup'}>Interview setup</Link>
+      <Link className="button button-secondary" to={route + '/applications'}>Application review</Link>
+      <Link className="button button-secondary" to={route + '/schedule'}>Interview scheduling</Link>
     </nav>
   </section>;
 }
@@ -150,6 +154,9 @@ export function App() {
           <Route path="executive/campaigns/new" element={<NewCampaign />} />
           <Route path="executive/campaigns/:campaignId" element={<CampaignEditor />} />
           <Route path="executive/campaigns/:campaignId/interview-setup" element={<InterviewSetup />} />
+          <Route path="executive/campaigns/:campaignId/applications/:applicationId?" element={<ApplicationReview />} />
+          <Route path="executive/campaigns/:campaignId/schedule" element={<Schedule key="draft" />} />
+          <Route path="executive/campaigns/:campaignId/schedule/confirm" element={<Schedule key="confirm" confirmation />} />
         </Route>
         <Route element={<RequireRole role="applicant" />}>
           <Route path="applicant" element={<Workspace role="applicant" />} />

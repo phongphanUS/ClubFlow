@@ -284,3 +284,30 @@ button.text-link { background: transparent; font: inherit; font-weight: 650; cur
 .record-list { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
 .record-list li { display: grid; gap: 0.7rem; padding-block: 0.7rem 1rem; border-block-end: 1px solid var(--border); }
 .record-list h2 a { display: inline-flex; align-items: center; min-block-size: 44px; }
+
+.statistics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr)); margin: 0;
+  border-block: 1px solid var(--border); background: var(--muted-surface); }
+.statistics > div { display: grid; gap: 0.15rem; padding: 0.8rem 1rem; }
+.statistics dt { color: var(--muted); font-size: 0.89rem; }
+.statistics dd { font-weight: 750; font-size: 1.45rem; font-variant-numeric: tabular-nums; }
+.review-layout { display: grid; gap: 1.35rem; }
+.review-layout > *, .review-detail { min-inline-size: 0; }
+.review-detail .actions:first-child { justify-content: space-between; }
+.review-detail .facts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); }
+.table-scroll { max-inline-size: 100%; overflow: auto; border: 1px solid var(--border); border-radius: var(--small-radius); background: var(--surface); }
+.table-scroll table { inline-size: 100%; min-inline-size: 34rem; border-collapse: collapse; text-align: start; }
+.table-scroll :is(th, td) { padding: 0.7rem 0.8rem; text-align: start; vertical-align: top; border-block-end: 1px solid var(--border); }
+.table-scroll thead th { background: var(--muted-surface); }
+.table-scroll tr:last-child > :is(th, td) { border-block-end: 0; }
+.table-scroll tbody tr:nth-child(even) { background: #f6f9f6; }
+.table-scroll tbody tr.selected-row { background: #e1f0e7; }
+.table-scroll .text-link { justify-content: start; }
+.status-chip { display: inline-block; padding: 0.14rem 0.5rem; background: #e2f1e7; color: #164838; border-radius: 0.45rem; white-space: nowrap; }
+.status-conflict { background: var(--danger-surface); color: var(--danger); }
+.status-unassigned { background: #f7eedb; color: #6e411e; }
+.conflict-list, .blocker-list { margin: 0; padding-inline-start: 1.3rem; }
+.blocker-list { display: grid; gap: 0.4rem; }
+
+@media (min-width: 65rem) {
+  .review-layout.with-detail { grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr); align-items: start; }
+}

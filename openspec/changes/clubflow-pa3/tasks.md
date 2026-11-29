@@ -43,10 +43,10 @@ All boxes track actual work. Work one numbered PA3 group at a time and return it
 
 ## 6. Executive review, scheduling and confirmation (C7–C9)
 
-- [ ] 6.1 Deliver C7 statistics, search, filters, sort, pagination, CSV, CV and note details, and per-application decisions. Verify A01/A02 independence, filter persistence and matching exported data.
-- [ ] 6.2 Deliver C8 generation, changes, resolution, manual assignment, draft save and export. Verify eligibility, durations, unassigned reasons, each overlap type, adjacent slots and counts.
-- [ ] 6.3 Deliver C9 summary, API refusal reasons, valid confirmation and read-only behavior. Check every prerequisite and visibility of confirmed details for the permitted roles.
-- [ ] 6.4 Verify this group's direct routes, forms and applicable mock modes, document routes and calls, and record a descriptive commit and actual checks.
+- [x] 6.1 Deliver C7 statistics, search, filters, sort, pagination, CSV, CV and note details, and per-application decisions. Verify A01/A02 independence, filter persistence and matching exported data.
+- [x] 6.2 Deliver C8 generation, changes, resolution, manual assignment, draft save and export. Verify eligibility, durations, unassigned reasons, each overlap type, adjacent slots and counts.
+- [x] 6.3 Deliver C9 summary, API refusal reasons, valid confirmation and read-only behavior. Check every prerequisite and visibility of confirmed details for the permitted roles.
+- [x] 6.4 Verify this group's direct routes, forms and applicable mock modes, document routes and calls, and record a descriptive commit and actual checks.
 
 ## 7. Assessments and results (C10–C11)
 

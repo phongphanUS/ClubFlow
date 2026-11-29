@@ -54,6 +54,12 @@ The user invoked the next staged OpenSpec group. The scope was React/Vite setup,
 
 Continue the remaining OpenSpec groups in order with separate checks and commits, through the integrated build and submission preparation. Team approval of the evidence and score is part of the delivery checklist.
 
+> Tạo repo GitHub riêng tư cho ClubFlow
+>
+> nhớ thêm thienphuoc
+
+The user authorized a private ClubFlow repository and requested a collaborator invitation for `nguyenkimthienphuoc`, the username provided earlier.
+
 ## Current project references
 
 Use the [project rules](AGENTS.md), [OpenSpec tasks](openspec/changes/clubflow-pa3/tasks.md), [PA3 design and grading matrix](openspec/changes/clubflow-pa3/design.md), and [API contract](docs/api/README.md) as project references for the agreed stack and checks. The Git history keeps the contract, mock and frontend in that order.

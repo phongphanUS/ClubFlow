@@ -48,10 +48,15 @@ The values below are fictional PA3 demo credentials. The name in examples is the
 | `/applicant/apply/:campaignId/:positionId` | Applicant | C5 | `GET /api/campaigns/current`, `GET .../application-slots`, multipart `POST .../applications`. |
 | `/applicant/applications` | Applicant | C6 | `GET /api/campaigns/current` and `GET /api/campaigns/:campaignId/applications` for own records. |
 | `/applicant/applications/:applicationId` | Applicant | C6 | `GET /api/applications/:applicationId` for an owned record. |
+| `/executive/campaigns/:campaignId/applications` | Executive | C7 | `GET /api/campaigns/:campaignId`, `GET .../applications` and `GET .../applications.csv`. The URL preserves search, filters, sort and page. |
+| `/executive/campaigns/:campaignId/applications/:applicationId` | Executive | C7 | Review list calls plus `GET /api/applications/:applicationId`, `GET .../cv`, `PATCH .../screening`. |
+| `/executive/campaigns/:campaignId/schedule` | Executive | C8 | `GET .../schedule`, `GET .../interview-setup`, `GET /api/applications/:applicationId`, `POST .../schedule/generate`, `PATCH .../schedule/assignments/:applicationId`, `PUT .../schedule/draft`, `GET .../schedule.csv`. |
+| `/executive/campaigns/:campaignId/schedule/confirm` | Executive | C9 | `GET .../schedule` and `POST .../schedule/confirm`. A fresh fixture has no generated draft. |
 | Unmatched route | Public | C2 navigation | Shows a not-found page. No route-specific API call. |
 
 The [C1–C2 browser evidence](checks/pa3-c1-c2/README.md) records the tested routes, viewports, sign-in behavior and mock modes.
 The [C3–C6 browser evidence](checks/pa3-group5.json) records the live-demo campaign, applicant submission and mode checks.
+The [C7–C9 browser evidence](checks/pa3-group6.json) records the review, scheduling, confirmation and mode checks.
 
 ## Product owner decisions
 
@@ -63,4 +68,4 @@ The client uses React and React DOM, React Router with BrowserRouter, and Vite. 
 
 ## Not done
 
-C7–C11 and the final integrated browser and HTML-validation checks are pending.
+C10–C11 and the final integrated browser and HTML-validation checks are pending.

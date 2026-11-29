@@ -1,0 +1,185 @@
+{
+  "checks": [
+    "C7 debounced search, filter and sort persistence, pagination, filtered and all-page CSV, protected PDF, distinct A01 screening and A02 record",
+    "C8 shortlist-only generation, genuine unassigned reason, all three overlap types, adjacent slot resolution, manual assignment and clear, draft save/reload, API counts and CSV",
+    "C9 not-generated, open, incomplete, conflict and unassigned blockers; valid confirmation and UI locks; applicant UI and assigned interviewer API visibility",
+    "C7–C9 browser normal, slow single request, retained-session retry and empty counts"
+  ],
+  "widths": [
+    {
+      "label": "application-review-detail",
+      "actual": 360,
+      "scroll": 360,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 6,
+      "inputs": 6,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": [
+        {
+          "label": "Application review table",
+          "width": 326,
+          "scroll": 544,
+          "tab": 0
+        }
+      ]
+    },
+    {
+      "label": "application-review-detail",
+      "actual": 768,
+      "scroll": 768,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 6,
+      "inputs": 6,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": [
+        {
+          "label": "Application review table",
+          "width": 712,
+          "scroll": 712,
+          "tab": 0
+        }
+      ]
+    },
+    {
+      "label": "application-review-detail",
+      "actual": 1280,
+      "scroll": 1280,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 6,
+      "inputs": 6,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": [
+        {
+          "label": "Application review table",
+          "width": 643,
+          "scroll": 643,
+          "tab": 0
+        }
+      ]
+    },
+    {
+      "label": "schedule-conflicts",
+      "actual": 360,
+      "scroll": 360,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 3,
+      "inputs": 3,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": [
+        {
+          "label": "Interview schedule table",
+          "width": 326,
+          "scroll": 666,
+          "tab": 0
+        }
+      ]
+    },
+    {
+      "label": "schedule-conflicts",
+      "actual": 768,
+      "scroll": 768,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 3,
+      "inputs": 3,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": [
+        {
+          "label": "Interview schedule table",
+          "width": 712,
+          "scroll": 712,
+          "tab": 0
+        }
+      ]
+    },
+    {
+      "label": "schedule-conflicts",
+      "actual": 1280,
+      "scroll": 1280,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 3,
+      "inputs": 3,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": [
+        {
+          "label": "Interview schedule table",
+          "width": 1118,
+          "scroll": 1118,
+          "tab": 0
+        }
+      ]
+    },
+    {
+      "label": "schedule-confirmed",
+      "actual": 360,
+      "scroll": 360,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": [
+        {
+          "label": "Interview schedule table",
+          "width": 326,
+          "scroll": 544,
+          "tab": 0
+        }
+      ]
+    },
+    {
+      "label": "schedule-confirmed",
+      "actual": 768,
+      "scroll": 768,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": [
+        {
+          "label": "Interview schedule table",
+          "width": 712,
+          "scroll": 712,
+          "tab": 0
+        }
+      ]
+    },
+    {
+      "label": "schedule-confirmed",
+      "actual": 1280,
+      "scroll": 1280,
+      "headings": 1,
+      "main": 1,
+      "labelCount": 0,
+      "inputs": 0,
+      "minTap": 44,
+      "outside": 0,
+      "localScroll": [
+        {
+          "label": "Interview schedule table",
+          "width": 1118,
+          "scroll": 1118,
+          "tab": 0
+        }
+      ]
+    }
+  ],
+  "modeRequests": {},
+  "mockRequestLog": {},
+  "outsideRequests": [],
+  "browserErrors": []
+}
