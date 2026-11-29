@@ -320,3 +320,19 @@ Final package tracking: OpenSpec confirmed 27/30 tasks complete; only 2.3, 5.1 a
 - Kept: The fictional profile names, account IDs, assignment rules and all five email sign-ins. The running live walkthrough retained its existing mock process and data.
 - Rejected: Applying numbered credentials inside the browser bundle. The mock owns the credential check and returns the existing public profile.
 - Checks: The lecturer checker passed 66/66. The mock tests passed 8/8, including a mismatched-password refusal and identity equivalence with email sign-in. Vite build, formatting and lint passed. Browser checks with IDs 1, 2 and 3 reached the correct workspaces and verified protected return, reload and wrong-role redirection. The full C1–C11 walkthrough passed 84 viewport cases, and 23 rendered pages passed the Nu Html Checker.
+
+### 2026-11-30 — Clarify the PA3 recruitment workflow
+
+- **Tool** Codex with Impeccable, Unslop, UI UX Pro Max, Playwright, and Vite Preview.
+- **Asked for (original Vietnamese excerpt)** “Flow làm việc ko rõ ràng, các section ko rõ ràng”. The full request is recorded in `brief.md`.
+- **Changed** Ordered the Executive overview around five recruitment steps, added role-specific navigation, grouped the longer forms, reduced the space taken by review filters on phones, and moved focus to the selected application and assignment controls. Schedule generation now leads the page before a draft exists.
+- **Rejected** The baseline grouped unrelated task links beneath account details and put the complete review filter form ahead of the application list on phones. The revised workspace puts the recruitment tasks first and lets reviewers expand the filters as needed.
+- **Checks** Codex tested all four demo logins and passed 27 targeted viewport cases at 360, 768, and 1280 px. The browser checked keyboard operation, review focus return, filter persistence, and schedule generation. The full C1–C11 run passed 84 viewport cases and exercised all 29 documented API operations. The 16 data routes recovered from error mode with their session and location intact. The build, format, lint, and HTML checks passed.
+
+### 2026-11-30 — Refresh the PA3 submission archive
+
+- **Tool** Codex, Git, Vite Preview, Playwright, the lecturer's contract checker, Nu Html Checker, and ZIP verification.
+- **Asked for (original Vietnamese)** “Kiểm tra gói zip đi coi chuẩn yêu cầu PA3 chưa” and “Cập nhật theo bản mới đi chứ”.
+- **Changed** Documented the fourth demo login before committing the mock fixture change. Committed the revised navigation and forms, rebuilt from a clean clone, and refreshed the browser and API evidence for the 90-point delivery.
+- **Rejected** Reusing the previous ZIP because its bundle predated the revised navigation and its mock accepted only three numbered logins.
+- **Checks** Codex reran C1–C11 across 84 viewport cases and tested all four numbered logins, the three protected-route cases, and recovery across 16 data routes. The mock suite passed 8/8 and the lecturer checker passed 67/67 examples for 29 operations. Nu Html Checker reported zero errors in 23 rendered documents. [Acceptance evidence](checks/pa3-acceptance.md)

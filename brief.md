@@ -76,8 +76,26 @@ The user requested a UI review and fixes, with particular attention to direct li
 ## 10. Add numbered PA3 demo logins
 
 > đổi tên các tài khoản thành 1 2 3 lần lượt đi, mật khẩu là 1 2 3
+>
+> ý tôi chỉ là đổi 4 account kia lần lượt đăng nhập bằng 1/1 2/2 3/3 4/4 thôi mà? tại sao bạn lại làm lâu thế
 
-The user requested numbered demo credentials for the three principal roles. The project maps the three IDs to Executive, Student A and Interviewer Content and also accepts their email credentials.
+The user requested numbered demo credentials for Executive, Student A, Interviewer Content and Interviewer Communications. The accounts can also sign in with their email credentials.
+
+## 11. Improve the PA3 website workflow and layout
+
+> trang web đang có UI UX khá là khó chịu và khó nhìn&#x20;
+> Flow làm việc ko rõ ràng, các section ko rõ ràng&#x20;
+> [@Impeccable](plugin://impeccable@openai-curated-remote) [$unslop](C:\Users\ADMIN\\.codex\skills\unslop\SKILL.md) [$ui-ux-pro-max](C:\Users\ADMIN\.codex\skills\ui-ux-pro-max\SKILL.md) Check cho tôi. Hãy sửa lại UIUX
+
+The student asked to make the website easier to read, clarify the recruitment workflow, and make the sections easier to find.
+
+## 12. Update the PA3 submission archive
+
+> Kiểm tra gói zip đi coi chuẩn yêu cầu PA3 chưa
+>
+> Cập nhật theo bản mới đi chứ
+
+The user asked to audit the existing archive against the rubric, then replace it with the current tested version.
 
 ## Current project references
 

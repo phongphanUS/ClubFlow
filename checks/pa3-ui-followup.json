@@ -59,7 +59,7 @@
         {
           "label": "Application review table",
           "width": 326,
-          "scroll": 544,
+          "scroll": 416,
           "tab": 0
         }
       ]
@@ -77,8 +77,8 @@
       "localScroll": [
         {
           "label": "Application review table",
-          "width": 712,
-          "scroll": 712,
+          "width": 720,
+          "scroll": 720,
           "tab": 0
         }
       ]
@@ -96,8 +96,8 @@
       "localScroll": [
         {
           "label": "Application review table",
-          "width": 643,
-          "scroll": 643,
+          "width": 526,
+          "scroll": 526,
           "tab": 0
         }
       ]
