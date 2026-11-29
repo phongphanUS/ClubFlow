@@ -37,7 +37,8 @@
       "name": "Interviewer Communications",
       "email": "comms@clubflow.test",
       "role": "interviewer",
-      "password": "comms-demo"
+      "password": "comms-demo",
+      "demoLogin": { "id": "4", "password": "4" }
     }
   ],
   "rooms": [

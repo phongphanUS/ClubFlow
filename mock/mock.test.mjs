@@ -94,6 +94,7 @@ test('numbered demo logins preserve identity and reject a mismatched password', 
     ['1', 'exec@clubflow.test', 'exec-demo'],
     ['2', 'studenta@clubflow.test', 'studenta-demo'],
     ['3', 'content@clubflow.test', 'content-demo'],
+    ['4', 'comms@clubflow.test', 'comms-demo'],
   ]) {
     const numbered = await login(id, id);
     assert.deepEqual(numbered, await login(email, password));
