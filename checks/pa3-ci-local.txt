@@ -1,0 +1,59 @@
+Clean checkout a2ac631726a1e59d78f31fdb520fe5ad3f0dbfc0
+v24.22.2
+Gate: ci
+
+added 20 packages in 3s
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+Gate: format:check
+
+> clubflow-client@0.1.0 format:check
+> node scripts/quality.mjs format
+
+format check passed for 31 files.
+Gate: lint
+
+> clubflow-client@0.1.0 lint
+> node scripts/quality.mjs lint
+
+lint check passed for 31 files.
+Gate: test
+
+> clubflow-client@0.1.0 test
+> node --test ../mock/mock.test.mjs
+
+✔ normal fixture, stable roles, PDF/CSV downloads and one-line logs (2050.1313ms)
+ℹ Normal public response: 209 ms
+▶ restart preserves tokens, slow delays, error retains login, empty clears lists/counts
+  ✔ obtain token in normal mode and modify the seed copy (455.9689ms)
+  ✔ slow restart resets records without invalidating the token (2230.9949ms)
+  ℹ Slow detail response: 2024 ms
+  ✔ error responds with the shared 500 shape and sign-in still works (470.0485ms)
+  ✔ empty clears nested lists, aggregate counts and CSV rows (962.6869ms)
+✔ restart preserves tokens, slow delays, error retains login, empty clears lists/counts (4120.8717ms)
+✔ live-demo campaign starts empty and runs through real scheduling safeguards (5426.0652ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11795.2048
+Gate: build
+
+> clubflow-client@0.1.0 build
+> vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+node_modules/react-router/dist/development/index.mjs (11:0): Module level directives cause errors when bundled, "use client" in "node_modules/react-router/dist/development/index.mjs" was ignored.
+✓ 52 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.45 kB │ gzip:  0.29 kB
+dist/assets/index-BdEhNPUT.css   11.42 kB │ gzip:  3.19 kB
+dist/assets/index-2mlb4dc_.js   297.09 kB │ gzip: 91.87 kB
+✓ built in 1.06s

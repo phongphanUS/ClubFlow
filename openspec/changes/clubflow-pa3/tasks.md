@@ -80,8 +80,8 @@ All boxes track actual work. Work one numbered PA3 group at a time and return it
 
 Start this separate track during PA3 once the relevant mock and client commands are available in groups 3–4. The checks remain runnable locally for PA3 grading and packaging.
 
-- [ ] 10.1 Define and document the team's local format check, lint and test commands. Run each from a fresh project copy and record the command and outcome so CI can reuse it.
-- [ ] 10.2 With the team's authorized GitHub access, connect the existing repository to a private remote and commit a workflow under `.github/workflows/` that runs the same checks on every push. Verify an actual PA3 Actions run and record its link and commit in the project log.
+- [x] 10.1 Define and document the team's local format check, lint and test commands. Run each from a fresh project copy and record the command and outcome so CI can reuse it.
+- [x] 10.2 With the team's authorized GitHub access, connect the existing repository to a private remote and commit a workflow under `.github/workflows/` that runs the same checks on every push. Verify an actual PA3 Actions run and record its link and commit in the project log.
 
 ### PA5 evidence follow-up
 
