@@ -374,3 +374,12 @@ Final package tracking: OpenSpec confirmed 27/30 tasks complete; only 2.3, 5.1 a
 - Changed: Added isolated HTTP tests and the locked JWT library at 90b8a82. Implemented parameterized credential and identity queries, asynchronous scrypt verification, signed JWTs and middleware in b70c638.
 - Rejected: Counting a 404 as a token refusal or a role guard as evidence of object ownership. HTTP assertions require exact status and response bodies. The test server receives a generated process-local secret.
 - Checks: Locally observed 19 failures and two passes before implementation and 21/21 passing after a locked install with lifecycle scripts disabled. The test tree matched 90b8a82. Client/server format and lint, eight mock tests and the Vite build passed. S4 and remote CI evidence remain pending.
+
+### 2026-12-04 — Resolve authentication review findings
+
+- Tool: Codex, Git, Node 22 and PostgreSQL 17.
+- Asked for: Confirm the JWT lockfile and clean install, remove the backend import of the mock HTTP module, and test real middleware composition and account changes over HTTP.
+- Kept: All previous assertions and API examples.
+- Changed: Commit 6da4bc9 added HTTP coverage for signed JWT role decisions and account role changes and deletion. Commit 3688019 extracted common validation into a shared module. Commit e10328e included that module in both quality gates.
+- Rejected: Treating the new coverage as a historical failure. The existing middleware already met these cases.
+- Checks: The clean install resolved jsonwebtoken 9.0.3. All 24 backend tests passed both before and after extraction. Client and server format and lint, PA3 mock tests (8/8), and the Vite build passed. The test diff was append-only. S4 and remote CI evidence remain pending.
