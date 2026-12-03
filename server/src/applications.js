@@ -99,6 +99,7 @@ function selected(rows, campaign, input) {
 }
 
 function checkOpen(clock, details) {
+  if (details.locked) conflict('applications_closed', 'Applications are closed.');
   const phase = applicationState(clock, details);
   if (phase === 'closed') conflict('applications_closed', 'Applications are closed.');
   if (phase === 'not_open') conflict('applications_not_open', 'Applications are not open.');
