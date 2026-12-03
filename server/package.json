@@ -7,6 +7,8 @@
     "node": "22.x"
   },
   "scripts": {
+    "format:check": "node ../client/scripts/quality.mjs format server",
+    "lint": "node ../client/scripts/quality.mjs lint server",
     "start": "node --env-file-if-exists=.env src/start.js",
     "seed": "node --env-file-if-exists=.env src/seed.js",
     "test": "node --env-file-if-exists=.env --test"
