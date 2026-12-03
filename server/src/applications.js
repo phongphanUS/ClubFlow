@@ -7,6 +7,7 @@ import { applicationState } from '../../shared/campaigns.mjs';
 import { allowRoles, authenticate } from './auth.js';
 import { campaignClock, jsonBody, mutate, noBody } from './campaigns.js';
 import { required } from './database.js';
+import { persistDraft } from './scheduling.js';
 import { applicationInput, positionsFor, readApplicationForm } from './application-upload.js';
 
 const statuses = ['submitted', 'shortlisted', 'rejected'];
@@ -164,6 +165,11 @@ async function screen(pool, id, body) {
           details = CASE WHEN $3::text IS NULL THEN details ELSE jsonb_set(details, '{internalNote}', to_jsonb($3::text)) END
       WHERE id = $1
       RETURNING *`, [id, status, note]);
+    const draft = campaign.details.scheduleDraft;
+    if (draft?.settings && updated.status !== record.status) {
+      if (updated.status !== 'shortlisted') delete draft.assignments[id];
+      await persistDraft(db, campaign.details.id, { ...draft, revision: draft.revision + 1 });
+    }
     return detail(updated, campaign.details, true);
   });
 }

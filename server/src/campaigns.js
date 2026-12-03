@@ -41,7 +41,7 @@ export function campaignClock() {
 }
 
 function campaignView(clock, details, executive = false) {
-  const { status, locked = false, rowIds, confirmedInterviews, ...campaign } = details;
+  const { status, locked = false, rowIds, confirmedInterviews, scheduleDraft, ...campaign } = details;
   const visible = { ...campaign, applicationState: applicationState(clock, details) };
   return executive ? { ...visible, status, locked } : visible;
 }
@@ -68,7 +68,7 @@ function nextNumber(ids, pattern) {
   return 1 + Math.max(0, ...ids.map(id => Number(pattern.exec(id)?.[1] ?? 0)));
 }
 
-function validateRequest(req, res, next) {
+export function validateRequest(req, res, next) {
   const fields = Object.fromEntries(Object.keys(req.query).map(key => [key, 'Unexpected query parameter.']));
   if (req.params.campaignId !== undefined && !isId(req.params.campaignId)) {
     invalid({ campaignId: 'Enter a valid resource ID.' });
