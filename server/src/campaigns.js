@@ -15,7 +15,7 @@ function readCampaign(db, lock = false) {
   return db.query(sql, [CAMPAIGN_ID]).then(({ rows }) => rows[0]);
 }
 
-async function mutate(pool, operation) {
+export async function mutate(pool, operation) {
   const db = await pool.connect();
   try {
     await db.query('BEGIN');
@@ -33,7 +33,7 @@ async function mutate(pool, operation) {
   }
 }
 
-function campaignClock() {
+export function campaignClock() {
   const value = process.env.APP_TODAY;
   const now = normalizedInstant(/^\d{4}-\d{2}-\d{2}$/.test(value ?? '') ? value + 'T00:00:00+07:00' : value);
   if (!now) throw new Error('APP_TODAY must be a calendar date or a timestamp with an explicit offset.');
@@ -41,7 +41,7 @@ function campaignClock() {
 }
 
 function campaignView(clock, details, executive = false) {
-  const { status, locked = false, rowIds, ...campaign } = details;
+  const { status, locked = false, rowIds, confirmedInterviews, ...campaign } = details;
   const visible = { ...campaign, applicationState: applicationState(clock, details) };
   return executive ? { ...visible, status, locked } : visible;
 }
@@ -77,7 +77,7 @@ function validateRequest(req, res, next) {
   next();
 }
 
-async function noBody(req, res, next) {
+export async function noBody(req, res, next) {
   for await (const chunk of req.iterator({ destroyOnReturn: false })) {
     if (chunk.length) invalid({ body: 'This endpoint does not accept a body.' });
   }
