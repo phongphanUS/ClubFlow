@@ -131,3 +131,70 @@ test('role middleware permits executive and refuses applicant', async () => {
     assert.deepEqual(await denied.json(), errorBody('forbidden','This role cannot perform this action.'));
   } finally { await new Promise(resolve => listener.close(resolve)); }
 });
+
+test('signed JWTs pass through authentication and the executive role guard', async (t) => {
+  const { authenticate, allowRoles } = await import('../src/auth.js');
+  const { default: express } = await import('express');
+  const scopedUrl = new URL(process.env.DATABASE_URL);
+  scopedUrl.searchParams.set('options', '-c search_path=' + schema);
+  const pool = new Pool({ connectionString: scopedUrl.href });
+  t.after(() => pool.end());
+
+  const app = express();
+  app.get('/executive', authenticate(pool, secret), allowRoles('executive'), (req, res) => {
+    res.json({ user: req.user });
+  });
+  const listener = app.listen(0, '127.0.0.1');
+  t.after(() => new Promise(resolve => listener.close(resolve)));
+  await once(listener, 'listening');
+  const base = 'http://127.0.0.1:' + listener.address().port + '/executive';
+
+  async function issueSession(account) {
+    const { id, name, email, role, password } = account;
+    const response = await login({ email, password });
+    assert.equal(response.status, 200);
+    const { token, user } = await response.json();
+    assert.deepEqual(user, { id, name, email, role });
+    return { user, authorization: 'Bearer ' + token };
+  }
+
+  const request = authorization => fetch(base, { headers: { authorization } });
+  const executive = await issueSession(accounts.find(account => account.role === 'executive'));
+  const applicant = await issueSession(accounts.find(account => account.role === 'applicant'));
+  const interviewer = await issueSession(accounts.find(account => account.role === 'interviewer'));
+
+  const allowed = await request(executive.authorization);
+  assert.equal(allowed.status, 200);
+  assert.deepEqual(await allowed.json(), { user: executive.user });
+  const denied = await request(applicant.authorization);
+  assert.equal(denied.status, 403);
+  assert.deepEqual(await denied.json(), errorBody('forbidden', 'This role cannot perform this action.'));
+
+  const unauthorized = errorBody('authentication_required', 'Sign in to continue.');
+  await t.test('changing an account role invalidates its previously issued JWT', async () => {
+    const { id, role } = executive.user;
+    const updated = await pool.query('UPDATE accounts SET role = $1 WHERE id = $2', ['applicant', id]);
+    assert.equal(updated.rowCount, 1);
+    try {
+      for (const response of [await request(executive.authorization), await me(executive.authorization)]) {
+        assert.equal(response.status, 401);
+        assert.deepEqual(await response.json(), unauthorized);
+      }
+    } finally {
+      await pool.query('UPDATE accounts SET role = $1 WHERE id = $2', [role, id]);
+    }
+  });
+
+  await t.test('deleting an account invalidates its previously issued JWT', async () => {
+    const beforeDelete = await me(interviewer.authorization);
+    assert.equal(beforeDelete.status, 200);
+    assert.deepEqual(await beforeDelete.json(), { user: interviewer.user });
+    await pool.query('DELETE FROM credentials WHERE account_id = $1', [interviewer.user.id]);
+    const deleted = await pool.query('DELETE FROM accounts WHERE id = $1', [interviewer.user.id]);
+    assert.equal(deleted.rowCount, 1);
+    for (const response of [await request(interviewer.authorization), await me(interviewer.authorization)]) {
+      assert.equal(response.status, 401);
+      assert.deepEqual(await response.json(), unauthorized);
+    }
+  });
+});
