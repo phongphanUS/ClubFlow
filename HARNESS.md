@@ -71,4 +71,6 @@ Set up the same local and push-based gates at the first milestone, so observatio
 
 ## PA4 R1 reporting gap
 
-From the default seed, the `BACKEND.md` check can demonstrate field-specific refusal of invalid publish requests and unchanged published `CF-2026`. The automated R1 test will create a real draft through the API in an isolated database and demonstrate draft preservation. The default seed has no route back to draft, so whether the grader accepts the isolated test for that part of the default-seed check is unresolved. [Campaign contract](docs/api/campaigns.md)
+The R1 test creates its draft over HTTP in an otherwise empty campaign schema with test accounts. It verifies that invalid publication leaves the draft intact across a restart. The default-seed test verifies that invalid publication leaves `CF-2026` published and a second create returns `campaign_exists`. The documented API has no transition from published to draft. [Backend verification](BACKEND.md)
+
+The campaign HTTP suite failed 5/5 at `007eb60` on missing routes and passed 5/5 with the implementation at `2946a4e`. All 29 backend and eight PA3 mock tests passed locally. Both format and lint gates and the PA3 build passed. The course checker passed 8/8 campaign examples with `--strict-values` from a fresh seed. This verification covers campaign input validation. Rubric R2 covers application submission and remains pending.
