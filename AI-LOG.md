@@ -426,3 +426,12 @@ Final package tracking: OpenSpec confirmed 27/30 tasks complete; only 2.3, 5.1 a
 - Changed: The two HTTP cases in b4f76bd failed on missing routes. Commit 0647208 added draft generation and retrieval with persisted assignments and revision. Screening changes update shortlist membership and revision in the same transaction.
 - Rejected: Treating an unplaced candidate as assigned or passing off the earlier checkpoint run as R5 CI evidence. The supplied draft contract uses no_eligible_slot for unplaced candidates.
 - Checks: Both tests passed with the original assertions. The full backend suite passed 36/36 and PA3 mock tests passed 8/8. Both format and lint gates and the PA3 build passed. The strict checker passed 10/10 applicable HTTP examples across the two fresh-seed runs. Interview-setup endpoints, R6 and R7 remain pending.
+
+### 2026-12-04 — Connect interview setup to R5 generation
+
+- Tool: Codex, Git, Node 22, PostgreSQL 17 and the course contract checker.
+- Asked for: Implement the remaining Executive interview-setup and Applicant slot endpoints and verify generation after setup over HTTP.
+- Kept: Existing route shapes, PA3 behavior and default seed.
+- Changed: Added red HTTP cases at 379e42f, moved common validation to shared code at e1e41a6, and implemented the routes at 0579eda. Changed setup clears the draft and advances its revision. An identical save preserves both.
+- Rejected: Preloading setup for the end-to-end proof. The test provisions the identity and room catalogs, then creates the campaign and configures scheduling through HTTP.
+- Checks: Two tests failed on missing routes and passed after implementation with the same assertions. The backend passed 38/38, PA3 mock tests passed 8/8, all format and lint gates passed and Vite built. Strict interview-setup examples passed 3/3 after a fresh seed, and the PA3 mock passed 67/67 baseline examples. R6 and R7 remain pending.
