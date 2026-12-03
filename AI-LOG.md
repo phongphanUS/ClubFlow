@@ -336,3 +336,14 @@ Final package tracking: OpenSpec confirmed 27/30 tasks complete; only 2.3, 5.1 a
 - **Changed** Documented the fourth demo login before committing the mock fixture change. Committed the revised navigation and forms, rebuilt from a clean clone, and refreshed the browser and API evidence for the 90-point delivery.
 - **Rejected** Reusing the previous ZIP because its bundle predated the revised navigation and its mock accepted only three numbered logins.
 - **Checks** Codex reran C1–C11 across 84 viewport cases and tested all four numbered logins, the three protected-route cases, and recovery across 16 data routes. The mock suite passed 8/8 and the lecturer checker passed 67/67 examples for 29 operations. Nu Html Checker reported zero errors in 23 rendered documents. [Acceptance evidence](checks/pa3-acceptance.md)
+
+## PA#4
+
+### 2026-12-03 — Update the PA4 contract and start the harness dossier
+
+- Tool: Codex, Git, Node.js and the course contract checker's example parser.
+- Asked for: Update and commit the approved PA4 seed and API contract first, identify the R1 default-seed limitation, then update the project rules and start the PA4 log and harness dossier in separate commits. Stop before server implementation.
+- Kept: All 29 existing endpoints and response shapes, the PA3 mock and tests, and the PA2–PA3 log entries and Git history.
+- Changed: Contract commit `680c49e` documents Student B's rejected Communications application A03, next ID A04, and `APP_TODAY=2026-11-02T09:00:00+07:00`. It updates seed counts and ownership examples, preserves A01's note during screening, and documents JWTs, safe CV display names and per-file reseeding. Rules commit `23620da` adds the PA4 test-first process. Harness commit `1ae7b7c` records existing gates and runs, the rules timeline and historical incidents.
+- Rejected: Treating the published default seed as proof that an invalid publish leaves a draft unchanged. The future automated R1 test must create a draft through the API in an isolated database. The future `BACKEND.md` check will describe the refusal and unchanged published state demonstrable from the default seed and record the remaining grading question.
+- Checks: Codex used the course parser without sending requests. It parsed 68 HTTP/curl example pairs, found coverage of all 29 unchanged method/path pairs, and checked the ownership lists, counts, A04 workflow, A01 screening blocker and fixed timestamps. Git's whitespace check passed. Live PA4 verification and new CI evidence remain pending.
