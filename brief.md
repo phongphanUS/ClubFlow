@@ -118,3 +118,11 @@ Use the [project rules](AGENTS.md), [OpenSpec tasks](openspec/changes/clubflow-p
 > Verify an end-to-end flow from setup to schedule generation without directly inserting setup data in tests.
 >
 > Follow AGENTS.md and test-first commits. Run relevant gates and strict contract checks. Report commits, results, and blockers. Leave R6–R7 for the next stage. Don't push.
+
+## PA4 R6 and R7 request
+
+> Implement R6 conflict recalculation and R7 schedule confirmation according to the existing API contract and PA4 rubric.
+>
+> Cover applicant/interviewer/room conflicts, draft revisions, unassigned reasons, and confirmation blockers. Confirmation must require a closed campaign, reviewed applications, and a valid schedule. After confirmation, prevent changes that would invalidate the locked result, including interview setup changes.
+>
+> Follow AGENTS.md and test-first commits. Run regression and strict contract checks. Report commits, test results, and remaining blockers. Don't push.
