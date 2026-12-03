@@ -110,3 +110,11 @@ Use the [project rules](AGENTS.md), [OpenSpec tasks](openspec/changes/clubflow-p
 > Follow AGENTS.md and test-first history. Run relevant gates and report commits, test results, and blockers.
 >
 > Keep R6 conflict recalculation and R7 confirmation for the next stage. Don't push yet.
+
+## PA4 interview setup request
+
+> R5 looks good. Implement the remaining interview setup endpoints from docs/api/README.md so Executive can configure interviewers, rooms, availability, and slot duration through HTTP.
+>
+> Verify an end-to-end flow from setup to schedule generation without directly inserting setup data in tests.
+>
+> Follow AGENTS.md and test-first commits. Run relevant gates and strict contract checks. Report commits, results, and blockers. Leave R6–R7 for the next stage. Don't push.
