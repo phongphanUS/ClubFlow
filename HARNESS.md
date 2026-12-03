@@ -22,7 +22,15 @@ GitHub Actions returned four successful PA3 push runs for the commits inspected 
 
 For the existing gates, use Node 24 to match the current workflow. From a clean checkout, run `npm --prefix client ci` from the root, then run each command above. The workflow runs on pushes, pull requests and manual dispatch. [Actions history](https://github.com/phongphanUS/ClubFlow/actions)
 
-The PA4 Node 22 and PostgreSQL gates, clean database setup, and per-file contract verification are pending the server scaffold. The final tag, clean-checkout output and multi-milestone Actions evidence are pending the final build.
+For PA4 use Node 22 and a dedicated PostgreSQL 17 database. Run `npm --prefix server ci --ignore-scripts`, copy `server/.env.example` to `server/.env`, set `DATABASE_URL` and supply a private `JWT_SECRET`. The database user needs permission to create tables and test schemas. The seed replaces ClubFlow fixture rows. Use `npm --prefix server run seed` and `npm --prefix server start` from the repository root.
+
+| Backend gate | Command from the root | Added in | Local evidence on December 3 |
+| --- | --- | --- | --- |
+| Shared formatter | `npm --prefix server run format:check` | `9af86ca` | Passed for 8 files. Failure evidence pending. |
+| Shared lint and syntax checks | `npm --prefix server run lint` | `9af86ca` | Passed for 8 files. Failure evidence pending. |
+| PostgreSQL seed integration | `npm --prefix server test` | `35fa810` | Failed before the seed existed. Passed at `403eab5` after a schema syntax correction. |
+
+All three commands are configured in the push workflow at `4176b38`. Local verification used Node 22.23.5 and PostgreSQL 17.12. The clean install, two consecutive seeds and Express JSON 404 smoke check passed. Client format and lint passed for 33 files, mock tests passed 8/8, and Vite built successfully. Remote backend CI, business contract checks and final-tag evidence remain pending.
 
 ## Rules file timeline
 
