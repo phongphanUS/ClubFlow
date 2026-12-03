@@ -213,5 +213,16 @@ export function applicationRouter(pool, secret) {
       (name === fallback ? '' : "; filename*=UTF-8''" + encodeURIComponent(name).replace(/['()*]/g, char => '%' + char.charCodeAt(0).toString(16)));
     res.type('application/pdf').set('Content-Disposition', attachment).set('Cache-Control','no-store').sendFile(file, { cacheControl: false });
   });
+  router.use((error, req, res, next) => {
+    if (!(error instanceof URIError) || error.status !== 400) return next(error);
+    const campaignPath = req.path.startsWith('/campaigns/');
+    const roles = req.method === 'POST' ? ['applicant']
+      : req.path.endsWith('/cv') ? ['executive', 'interviewer']
+      : req.path.endsWith('/applications.csv') ? ['executive'] : ['executive', 'applicant'];
+    return auth(req, res, () => allowRoles(...roles)(req, res, () => next(new ApiError(
+      400, 'validation_failed', 'Check the highlighted fields.',
+      { [campaignPath ? 'campaignId' : 'applicationId']: 'Enter a valid resource ID.' },
+    ))));
+  });
   return router;
 }
