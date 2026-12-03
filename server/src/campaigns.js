@@ -85,7 +85,7 @@ export async function noBody(req, res, next) {
 }
 
 const parseJson = express.json({ strict: false, limit: '8mb' });
-function campaignJson(req, res, next) {
+export function jsonBody(req, res, next) {
   if (!/^application\/json(?:\s*;|$)/i.test(req.get('Content-Type') ?? '')) {
     invalid({ body: 'Use application/json.' });
   }
@@ -116,7 +116,7 @@ export function campaignRouter(pool, secret) {
     const details = resource(await readCampaign(pool), req.params.campaignId);
     res.json({ campaign: campaignView(campaignClock(), details, true) });
   });
-  router.post('/', executive, campaignJson, async (req, res) => {
+  router.post('/', executive, jsonBody, async (req, res) => {
     const clock = campaignClock();
     const details = await mutate(pool, async (db, row) => {
       checkUnlocked(row?.details);
@@ -159,8 +159,8 @@ export function campaignRouter(pool, secret) {
     };
   }
 
-  router.patch('/:campaignId', executive, campaignJson, update('patch'));
-  router.post('/:campaignId/publish', executive, campaignJson, update('publish'));
+  router.patch('/:campaignId', executive, jsonBody, update('patch'));
+  router.post('/:campaignId/publish', executive, jsonBody, update('publish'));
   router.post('/:campaignId/close', executive, noBody, async (req, res) => {
     const clock = campaignClock();
     const details = await mutate(pool, async (db, row) => {

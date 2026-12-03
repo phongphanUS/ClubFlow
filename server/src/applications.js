@@ -5,7 +5,7 @@ import { join, resolve } from 'node:path';
 import { ApiError, Fields, invalid, isId } from '../../shared/validation.mjs';
 import { applicationState } from '../../shared/campaigns.mjs';
 import { allowRoles, authenticate } from './auth.js';
-import { campaignClock, mutate, noBody } from './campaigns.js';
+import { campaignClock, jsonBody, mutate, noBody } from './campaigns.js';
 import { required } from './database.js';
 import { applicationInput, positionsFor, readApplicationForm } from './application-upload.js';
 
@@ -144,6 +144,30 @@ function csv(items) {
   return [keys.join(','), ...items.map(item => keys.map(key => escape(item[key])).join(','))].join('\r\n') + '\r\n';
 }
 
+async function screen(pool, id, body) {
+  return mutate(pool, async (db, campaign) => {
+    const { rows: [record] } = await db.query('SELECT * FROM applications WHERE id = $1', [id]);
+    if (!record || !campaign || record.campaign_id !== campaign.details.id) missing();
+    if (campaign.details.locked) conflict('campaign_locked', 'The confirmed campaign is read-only.');
+
+    const fields = new Fields();
+    const input = fields.object(body, ['screeningStatus', 'internalNote']);
+    if (!Object.keys(input).length) fields.add('body', 'Supply a decision or an internal note.');
+    const status = Object.hasOwn(input, 'screeningStatus')
+      ? fields.choice(input.screeningStatus, 'screeningStatus', ['shortlisted', 'rejected']) : null;
+    const note = Object.hasOwn(input, 'internalNote') ? fields.text(input.internalNote, 'internalNote', 2000) : null;
+    fields.check();
+
+    const { rows: [updated] } = await db.query(`
+      UPDATE applications
+      SET status = COALESCE($2, status),
+          details = CASE WHEN $3::text IS NULL THEN details ELSE jsonb_set(details, '{internalNote}', to_jsonb($3::text)) END
+      WHERE id = $1
+      RETURNING *`, [id, status, note]);
+    return detail(updated, campaign.details, true);
+  });
+}
+
 function storagePath(directory, key) {
   if (key !== 'seed-preview.pdf' && !/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}\.pdf$/.test(key)) missing();
   return join(directory, key);
@@ -185,6 +209,12 @@ export function applicationRouter(pool, secret) {
   router.get('/campaigns/:campaignId/applications', auth, allowRoles('executive', 'applicant'), noBody, list(false));
   router.get('/campaigns/:campaignId/applications.csv', auth, allowRoles('executive'), noBody, list(true));
 
+  router.patch('/applications/:applicationId/screening', auth, allowRoles('executive'), jsonBody, async (req,res) => {
+    const id = idParam(req, 'applicationId');
+    query(req, []);
+    res.json({ application: await screen(pool, id, req.body) });
+  });
+
   router.get('/applications/:applicationId', auth, allowRoles('executive', 'applicant'), noBody, async (req,res) => {
     const id = idParam(req, 'applicationId');
     query(req, []);
@@ -218,7 +248,7 @@ export function applicationRouter(pool, secret) {
     const campaignPath = req.path.startsWith('/campaigns/');
     const roles = req.method === 'POST' ? ['applicant']
       : req.path.endsWith('/cv') ? ['executive', 'interviewer']
-      : req.path.endsWith('/applications.csv') ? ['executive'] : ['executive', 'applicant'];
+      : req.method === 'PATCH' || req.path.endsWith('/applications.csv') ? ['executive'] : ['executive', 'applicant'];
     return auth(req, res, () => allowRoles(...roles)(req, res, () => next(new ApiError(
       400, 'validation_failed', 'Check the highlighted fields.',
       { [campaignPath ? 'campaignId' : 'applicationId']: 'Enter a valid resource ID.' },
