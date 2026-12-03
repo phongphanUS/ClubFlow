@@ -18,7 +18,7 @@ Each ScheduleRow has `applicationId`, `applicantName`, `positionId`, `positionNa
 
 When unconfirmed, include every applicable blocker in this order: `applications_open` if the campaign has not reached its effective closing time, `screening_incomplete` with every submitted application ID, `schedule_not_generated` if no working draft exists, `unassigned` with each unassigned application ID, and `conflict` with each conflicting application ID. Use an empty ID list for campaign-level blockers. With a working draft, every current shortlist must have one row. If a shortlist is added after generation, add it as unassigned and update the revision. Remove no-longer-shortlisted rows. A changed interview setup clears existing working and saved drafts, including settings and rows, and advances the revision. An unchanged setup leaves the revision intact. A confirmed schedule has no blockers, all rows confirmed, and stable interview IDs.
 
-Generate, edit and confirm advance the current revision on success. Saving does not advance it. Draft revisions exist in memory in PA3. A working draft can be reloaded, and `savedRevision` identifies the revision the Executive explicitly saved. Rejections leave the schedule unchanged.
+Generate, edit and confirm advance the current revision on success. Saving does not advance it. PA4 persists the schedule and its revision across server restarts. A working draft can be reloaded, and `savedRevision` identifies the revision the Executive explicitly saved. Rejections leave the schedule unchanged.
 
 ## Common inputs and refusals
 
@@ -27,6 +27,8 @@ Every endpoint here is Executive-only and requires a campaign ID. JSON action bo
 ## GET /api/campaigns/{campaignId}/schedule
 
 Returns 200 with the current Schedule object, including its blockers. Before generation, settings is null and there are no rows. After confirmation, the response is read-only.
+
+On the default seed, A01 is the only application awaiting screening. A02 is shortlisted and A03 is already rejected.
 
 ```http
 GET /api/campaigns/CF-2026/schedule
@@ -156,3 +158,4 @@ Content-Type: application/json; charset=utf-8
 ## Changes
 
 - 2026-11-29 — Defined the initial PA3 contract.
+- 2026-12-03 — Specified PA4 draft persistence and retained A01 as the sole screening blocker on the default seed.

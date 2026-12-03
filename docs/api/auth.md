@@ -4,7 +4,9 @@ Both endpoints return users with exactly `id`, `name`, `email` and `role`. The r
 
 ## POST /api/auth/login
 
-Public. JSON body requires `email` (an email address of at most 254 characters or a one-digit PA3 demo login ID) and `password` (1–128 characters, compared exactly). The login identifier is trimmed and email matching is case-insensitive. The existing `email` key carries either identifier. Returns 200 with `{token,user}`. A demo ID selects the same account and returns the same profile and token as its email login. The response `user.email` always contains the account's email address. PA3 restarts preserve valid demo tokens. A malformed body returns 400. Well-formed credentials that do not match return 401 `invalid_credentials` without revealing whether the account exists.
+Public. JSON body requires `email` (an email address of at most 254 characters or a one-digit demo login ID) and `password` (1–128 characters, compared exactly against a stored password hash). The login identifier is trimmed and email matching is case-insensitive. The `email` key carries either identifier. Returns 200 with `{token,user}`. A demo ID selects the same account and profile as its email login. `user.email` always contains the account's email address. A malformed body returns 400. Well-formed credentials that do not match return the same 401 `invalid_credentials` for an unknown identifier or a wrong password.
+
+PA4 signs the JWT with `JWT_SECRET`, with an `exp` no more than 24 hours after issuance on the real clock. The server requires `JWT_SECRET` at startup. Every protected request verifies the token and derives the role from its verified claims. A missing, unsigned, malformed, tampered, expired or wrongly signed token returns 401 `authentication_required`.
 
 ```http
 POST /api/auth/login
@@ -34,7 +36,7 @@ Content-Type: application/json; charset=utf-8
 {"code":"invalid_credentials","message":"Email or password is incorrect.","fieldErrors":{},"details":{}}
 ```
 
-### Numbered PA3 demo logins
+### Numbered demo logins
 
 ```http
 POST /api/auth/login
@@ -124,3 +126,4 @@ Content-Type: application/json; charset=utf-8
 - 2026-11-29 — Defined the initial PA3 contract.
 - 2026-11-30 — Added numbered demo logins for Executive, Student A and Interviewer Content at the user's request. Email credentials and response fields still work as documented.
 - 2026-11-30 — Added demo login `4` for Interviewer Communications so both interviewer accounts can be tested with numbered credentials.
+- 2026-12-03 — Specified PA4 JWT issuance and verification while retaining email and numbered sign-ins and the existing response fields.

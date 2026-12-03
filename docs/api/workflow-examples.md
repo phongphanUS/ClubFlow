@@ -1,12 +1,12 @@
 # Ordered recruitment workflow examples
 
-Run these examples in order from the standard seed in normal mode. The course checker reads this file after the resource files. They leave the same campaign, applications and interview setup as the fresh seed, so this file also works independently. The workflow deliberately changes records. Restart before repeating it.
+Start this file from the default PA4 seed. Its requests create all additional state they need, so it runs independently of the resource files. The workflow changes records. Reseed and restart before repeating it.
 
 ## Apply and screen
 
 ### Submit a valid PDF application
 
-Student B applies for Content and gets the next application ID.
+Student B already owns A03 for Communications. This submission is for Content and receives A04.
 
 ```sh
 curl -i http://localhost:3001/api/campaigns/CF-2026/applications \
@@ -24,12 +24,12 @@ curl -i http://localhost:3001/api/campaigns/CF-2026/applications \
 ```http
 HTTP/1.1 201 Created
 Content-Type: application/json; charset=utf-8
-Location: /api/applications/A03
+Location: /api/applications/A04
 
 {
   "application": {
     "summary": {
-      "id": "A03",
+      "id": "A04",
       "campaignId": "CF-2026",
       "positionId": "P-CONTENT",
       "positionName": "Content",
@@ -54,14 +54,14 @@ Location: /api/applications/A03
 
 ### Screen independently
 
-Shortlist A01 and reject A03. A02 keeps its seeded status.
+Shortlist A01 without modifying its seeded note, then reject A04. A02 stays shortlisted and A03 stays rejected.
 
 ```http
 PATCH /api/applications/A01/screening
 Authorization: Bearer {{token:exec}}
 Content-Type: application/json
 
-{"screeningStatus":"shortlisted","internalNote":"Strong writing sample."}
+{"screeningStatus":"shortlisted"}
 ```
 
 ```http
@@ -90,7 +90,7 @@ Content-Type: application/json; charset=utf-8
     "motivation": "I want to write clear recruitment content.",
     "availabilitySlotIds": ["S01","S02"],
     "cv": {"fileName":"student-a.pdf","sizeBytes":2048},
-    "internalNote": "Strong writing sample.",
+    "internalNote": "Seed screening note for A01.",
     "assessment": null,
     "resultDraft": null
   }
@@ -98,7 +98,7 @@ Content-Type: application/json; charset=utf-8
 ```
 
 ```http
-PATCH /api/applications/A03/screening
+PATCH /api/applications/A04/screening
 Authorization: Bearer {{token:exec}}
 Content-Type: application/json
 
@@ -112,7 +112,7 @@ Content-Type: application/json; charset=utf-8
 {
   "application": {
     "summary": {
-      "id": "A03",
+      "id": "A04",
       "campaignId": "CF-2026",
       "positionId": "P-CONTENT",
       "positionName": "Content",
@@ -177,7 +177,7 @@ Content-Type: application/json; charset=utf-8
 
 ### Close applications
 
-End the window early and check that another application is refused.
+End the window early and check that Student B's repeat Communications request is refused because the campaign is closed. The closed-state check precedes duplicate detection for A03.
 
 ```http
 POST /api/campaigns/CF-2026/close
@@ -1000,3 +1000,4 @@ Content-Type: application/json; charset=utf-8
 ## Changes
 
 - 2026-11-29 — Defined the initial PA3 contract.
+- 2026-12-03 — Made the PA4 workflow independent from a fresh seed, updated the new submission and screening to A04, and preserved A01's seeded note throughout the workflow.

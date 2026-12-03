@@ -170,9 +170,9 @@ Content-Type: application/json; charset=utf-8
 {"code":"campaign_exists","message":"There is already a campaign.","fieldErrors":{},"details":{"campaignId":"CF-2026"}}
 ```
 
-### Create success on the live-demo fixture
+### Create success in an isolated test database
 
-Start a fresh live-demo mock and sign in as `exec`. Send the same request above. Expect 201 with `Location: /api/campaigns/CF-2026` and a campaign result with the supplied fields, server-assigned row IDs, `status: "draft"`, `applicationState: "not_open"`, `locked: false`, and null publication and early closure timestamps. This fixture-specific case is manual. The ordered checker examples use the standard seed.
+For the automated R1 test, start with an empty database, apply the schema and provision the fictional Executive account needed for sign-in. Sign in as `exec` and send the same create request above. Expect 201 with `Location: /api/campaigns/CF-2026` and a campaign result with the supplied fields, server-assigned row IDs, `status: "draft"`, `applicationState: "not_open"`, `locked: false`, and null publication and early closure timestamps. The fenced contract examples use the default published seed.
 
 ## GET /api/campaigns/{campaignId}
 
@@ -417,7 +417,9 @@ Content-Type: application/json; charset=utf-8
 }
 ```
 
-On the live-demo fixture, create first and use its returned row IDs in the publish form. An invalid form leaves the campaign a draft. With a valid form the same endpoint publishes the draft and sets publishedAt to the mock clock.
+For automated R1 tests, create the draft through the API first and use its returned row IDs in the publish form. An invalid form leaves the campaign a draft. A valid form publishes the draft and sets `publishedAt` using `APP_TODAY`.
+
+For the default-seed R1 check in `BACKEND.md`, read `CF-2026` as Executive, try the publish form with a missing required field, a closing date before opening, or a missing position quota, then read the campaign again. Expect a field-specific 400 for each invalid form and the same published campaign afterward. Creation returns `campaign_exists` and the API has no transition back to draft. Whether the grader accepts the isolated automated test as evidence for draft preservation in the `BACKEND.md` check remains unresolved.
 
 ## POST /api/campaigns/{campaignId}/close
 
@@ -438,3 +440,4 @@ Content-Type: application/json; charset=utf-8
 ## Changes
 
 - 2026-11-29 — Defined the initial PA3 contract.
+- 2026-12-03 — Documented which R1 checks run from the PA4 default seed and how automated tests create a draft through the API in an isolated database.

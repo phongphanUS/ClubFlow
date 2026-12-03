@@ -8,7 +8,7 @@
 | InterviewPublic | `id`, `startsAt`, `endsAt`, `roomId` and `roomName`. Populate only after schedule confirmation. |
 | PublishedResult | `decision` (`pass` or `fail`) and `publishedAt` (instant). Populate only after results are published. |
 | ApplicationDetail | `summary` (ApplicationSummary), `student` (object with string fields `name`, `studentId`, `email`, `phone`), `motivation` (string), `availabilitySlotIds` (ID array) and `cv` (object with `fileName` string and `sizeBytes` integer). |
-| ExecutiveDetail | ApplicationDetail plus `internalNote` (string, initially empty), `assessment` (the [assessment](interviews.md) or null) and `resultDraft` (the [result](results.md) or null). No Executive-only field appears in Applicant results. |
+| ExecutiveDetail | ApplicationDetail plus `internalNote` (string, empty on new submissions), `assessment` (the [assessment](interviews.md) or null) and `resultDraft` (the [result](results.md) or null). No Executive-only field appears in Applicant results. |
 | Pagination | Integer `page`, `pageSize` and `totalItems`. |
 
 An application belongs to the authenticated Applicant ID, independent of student contact fields. Screening and results are per application. Applicants see rejected screening status without a final result for non-interviewed applications.
@@ -26,9 +26,9 @@ Applicant only. The campaign must be published and open. Body is multipart form 
 | positionId | A position ID in the campaign. |
 | motivation | Text, nonblank, at most 300 words separated by Unicode whitespace. |
 | availabilitySlotIds | Repeat the same form field once for each selected slot. Supply 1–240 distinct IDs currently offered by the club. |
-| cv | One nonempty PDF, at most 5,242,880 bytes (5 MiB), with MIME type `application/pdf`, a safe 1–120 character filename ending in .pdf, and the PDF signature `%PDF-`. |
+| cv | One nonempty PDF of at most 5,242,880 bytes (5 MiB) whose first five bytes are `%PDF-`. Validate the bytes and size regardless of the supplied filename or media type. |
 
-Returns 201 with `{application: ApplicationDetail}` and `Location: /api/applications/{applicationId}`. The initial screening status is submitted. PA3 may use a fictional preview for uploaded content. Metadata reflects the submitted filename and size. 400 identifies invalid or missing fields, including CV size/type, statement word count and unavailable slot IDs. An unpublished or missing campaign returns 404. 409 `applications_closed` or `applications_not_open` indicates the current application phase. On an open campaign, 409 `duplicate_application` supplies `details.applicationId` for the same Applicant and position. A different position is permitted. See the [successful upload](workflow-examples.md#apply-and-screen).
+Returns 201 with `{application: ApplicationDetail}` and `Location: /api/applications/{applicationId}`. The initial screening status is submitted. PA4 stores the accepted PDF privately under a server-generated storage name. `cv.fileName` is a safe display name. Preserve an already safe PDF name such as `student-b.pdf` and use `cv.pdf` when the supplied name is unsuitable. `cv.sizeBytes` is the stored PDF size. A valid PDF with a path-like name or another extension is accepted. Rejected uploads leave no application or stored file. 400 `validation_failed` identifies invalid or missing fields, including CV size or signature, statement word count and unavailable slot IDs. An unpublished or missing campaign returns 404. 409 `applications_closed` or `applications_not_open` indicates the current application phase and takes precedence over duplicate detection. On an open campaign, 409 `duplicate_application` supplies `details.applicationId` for the same Applicant and position. A different position is permitted. See the [successful upload](workflow-examples.md#apply-and-screen).
 
 ```sh
 curl -i http://localhost:3001/api/campaigns/CF-2026/applications \
@@ -49,6 +49,8 @@ Content-Type: application/json; charset=utf-8
 
 {"code":"duplicate_application","message":"You already applied for this position.","fieldErrors":{},"details":{"applicationId":"A01"}}
 ```
+
+To check filename handling separately, start from a fresh seed and repeat the workflow's successful Student B Content upload with the same PDF bytes and multipart `filename=../../index.js`. Expect 201 for A04, `cv.fileName` equal to `cv.pdf`, and a generated storage name. The resulting CV is served as `application/pdf` to an authorized caller.
 
 ## GET /api/campaigns/{campaignId}/applications
 
@@ -88,10 +90,21 @@ Content-Type: application/json; charset=utf-8
       "screeningStatus": "shortlisted",
       "interview": null,
       "result": null
+    },
+    {
+      "id": "A03",
+      "campaignId": "CF-2026",
+      "positionId": "P-COMMS",
+      "positionName": "Communications",
+      "applicantName": "Student B",
+      "submittedAt": "2026-10-26T09:00:00+07:00",
+      "screeningStatus": "rejected",
+      "interview": null,
+      "result": null
     }
   ],
-  "pagination": {"page":1,"pageSize":20,"totalItems":2},
-  "statistics": {"total":2,"submitted":1,"shortlisted":1,"rejected":0}
+  "pagination": {"page":1,"pageSize":20,"totalItems":3},
+  "statistics": {"total":3,"submitted":1,"shortlisted":1,"rejected":1}
 }
 ```
 
@@ -130,6 +143,33 @@ Content-Type: application/json; charset=utf-8
     }
   ],
   "pagination": {"page":1,"pageSize":20,"totalItems":2}
+}
+```
+
+```http
+GET /api/campaigns/CF-2026/applications
+Authorization: Bearer {{token:studentB}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+
+{
+  "items": [
+    {
+      "id": "A03",
+      "campaignId": "CF-2026",
+      "positionId": "P-COMMS",
+      "positionName": "Communications",
+      "applicantName": "Student B",
+      "submittedAt": "2026-10-26T09:00:00+07:00",
+      "screeningStatus": "rejected",
+      "interview": null,
+      "result": null
+    }
+  ],
+  "pagination": {"page":1,"pageSize":20,"totalItems":1}
 }
 ```
 
@@ -254,3 +294,4 @@ The example CSV must have one data row, A02, after its header.
 ## Changes
 
 - 2026-11-29 — Defined the initial PA3 contract.
+- 2026-12-03 — Updated the fresh-seed list and counts for Student B's A03, added the Student B ownership example, and specified PA4 CV validation, display names and private storage.

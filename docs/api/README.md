@@ -1,6 +1,6 @@
 # ClubFlow API contract
 
-The user approved the 29-endpoint inventory on 2026-11-29. This contract defines the PA3 mock and the shared interface for the PA4 server. The browser uses relative `/api/...` paths.
+The user approved the 29-endpoint inventory on 2026-11-29. The PA4 Express server uses those same routes and response shapes. The browser uses relative `/api/...` paths.
 
 ## Shared conventions
 
@@ -26,21 +26,23 @@ Public lookups return their documented empty response when there is no published
 
 ## Running the contract examples
 
-Use the course-provided `contract-check.mjs` with Node 18+ and the [demo account aliases](../../FRONTEND.md#demo-accounts). After the mock exists, start it fresh in normal mode using the standard fixture and run `node <path-to-contract-check.mjs> --base http://localhost:3001 --repo .` from the repository root. The checker reads this file first and the other Markdown files in alphabetical order. The resource examples leave the standard seed intact. The ordered [workflow examples](workflow-examples.md) run last and exercise the real transitions. The workflow can be checked by itself from a fresh seed. Examples with file responses declare expected headers in their HTTP answer. Check the bytes and file headers separately because the course checker compares status and JSON shape.
+Use the course-provided `contract-check.mjs` with Node 18+ and the [demo account aliases](../../FRONTEND.md#demo-accounts). For each file, stop the server, run `npm run seed` in `server/`, restart Express, and run `node <path-to-contract-check.mjs> --base http://localhost:3001 --repo . --only <file.md>` from the repository root. The checker uses the login example in `auth.md` to resolve demo token aliases even when checking a single file.
 
-### Fixtures and modes
+For an endpoint coverage check, start from another fresh seed and run the checker without `--only`. It reads this file first and then the remaining Markdown files in alphabetical order. The resource examples leave the seed intact, and the ordered [workflow examples](workflow-examples.md) create the state needed by their later requests. Check download headers and bytes separately from the checker's status and JSON comparison.
 
-- Standard fixture: one published campaign `CF-2026`, open at a fixed clock of `2026-11-02T09:00:00+07:00`. The configured application window runs from `2026-10-20T08:00:00+07:00` to `2026-11-05T23:59:00+07:00` unless closed early. Interviews are on `2026-11-10`. The Executive and interviewers already have application slots and two rooms configured. No schedule, assessment or result exists on startup.
-- Student A owns `A01` for Content (submitted) and `A02` for Communications (shortlisted). Student B has no applications at startup. The next successful submission receives `A03`. The fixed clock sets mutation timestamps. The seed uses only fictional accounts, CVs and identities.
-- The documented live-walkthrough fixture starts with the same users and room catalog but no campaign or applications. When implementing the mock, select it via `MOCK_SCENARIO=live-demo`. The first campaign and first two applications get the same IDs as the standard fixture. This covers a live create → publish → apply walk without a duplicate record. Use the standard fixture for the course checker.
-- The PA3 mock defaults to port `3001`. `MOCK_MODE=normal` responds after about 150 ms and `slow` after about two seconds. `error` responds with the shared 500 error except at sign-in. In `empty`, retain object shapes and replace every list, including nested lists, with an empty list. Zero the counts derived from those lists. Restarting resets fixture state, and a valid PA3 demo token is still usable after restart.
+### PA4 default seed
+
+- `npm run seed` restores one published campaign, `CF-2026`, the two configured rooms, interview slots `S01` and `S02` on `2026-11-10`, and the fictional demo accounts and CVs. There is no schedule, assessment, result or notification on a fresh seed.
+- The application window runs from `2026-10-20T08:00:00+07:00` to `2026-11-05T23:59:00+07:00` unless closed early. `server/.env.example` sets `APP_TODAY=2026-11-02T09:00:00+07:00`, so the campaign starts open. This clock governs recruitment dates and timestamps. JWT issuance and expiry use the real clock.
+- Student A owns `A01` for Content (submitted, with the Executive-only note `Seed screening note for A01.`) and `A02` for Communications (shortlisted). Student B owns `A03` for Communications (rejected, submitted at `2026-10-26T09:00:00+07:00`). The first new application after reseeding receives `A04`.
+- The PA3 mock retains its own fixtures and modes. Its standard fixture has only `A01` and `A02`. See the [PA3 frontend guide](../../FRONTEND.md#how-to-run) for mock operation.
 
 ## Approved endpoint inventory
 
 | Step | Method | Path | Access | Purpose | Resource document |
 | --- | --- | --- | --- | --- | --- |
 | C1 | GET | `/api/campaigns/current` | Public | Display the published campaign, opening/closing times, instructions, departments, positions, quotas, and requirements. Show an empty or unpublished message if no campaign is public. | [campaigns.md](campaigns.md) |
-| C2 | POST | `/api/auth/login` | Public | Sign in with an email address or a numbered demo ID and password. Return the demo token and the account's role. | [auth.md](auth.md) |
+| C2 | POST | `/api/auth/login` | Public | Sign in with an email address or a numbered demo ID and password. Return a signed JWT and the account's role. | [auth.md](auth.md) |
 | C2 | GET | `/api/auth/me` | Signed in | Verify the stored token and reload the current identity and role, including after a direct link or refresh. | [auth.md](auth.md) |
 | C3 | GET | `/api/campaigns` | Executive | Discover the current campaign or show the create action when there is no draft or published campaign. | [campaigns.md](campaigns.md) |
 | C3 | POST | `/api/campaigns` | Executive | Create the campaign draft with its editable fields and department/position rows. | [campaigns.md](campaigns.md) |
@@ -80,3 +82,4 @@ Use the course-provided `contract-check.mjs` with Node 18+ and the [demo account
 
 - 2026-11-29 — Proposed and obtained approval for the 29-endpoint inventory.
 - 2026-11-29 — Defined the PA3 contract, exact wire shapes, fixture profiles and ordered checker examples.
+- 2026-12-03 — Documented the PA4 default seed, Student B's A03, next ID A04, fixed recruitment clock, JWT login and per-file clean-seed checks.
