@@ -2,7 +2,9 @@ import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { randomBytes, randomUUID, scryptSync } from 'node:crypto';
 import { once } from 'node:events';
-import { readFile } from 'node:fs/promises';
+import { copyFile, mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { createServer } from 'node:net';
 import { setTimeout as delay } from 'node:timers/promises';
 import { test } from 'node:test';
@@ -26,6 +28,7 @@ async function fixture(t, seeded = false) {
   await db.query('CREATE SCHEMA ' + schema);
   url.searchParams.set('options', '-c search_path=' + schema);
   const scoped = new Pool({ connectionString: url.href });
+  const uploads = await mkdtemp(join(tmpdir(), 'clubflow-http-'));
   let child, base;
   async function stop() {
     if (child && child.exitCode === null && child.signalCode === null) {
@@ -41,11 +44,15 @@ async function fixture(t, seeded = false) {
       await db.query('DROP SCHEMA ' + schema + ' CASCADE');
     } finally {
       await db.end();
+      await rm(uploads, { recursive: true, force: true });
     }
   });
   const client = await scoped.connect();
   try {
-    if (seeded) await seed(client);
+    if (seeded) {
+      await seed(client);
+      await copyFile(new URL('../../mock/data/sample-cv.pdf', import.meta.url), join(uploads, 'seed-preview.pdf'));
+    }
     else {
       await client.query(await readFile(new URL('../src/schema.sql', import.meta.url), 'utf8'));
       const roles = ['executive', 'applicant', 'interviewer'];
@@ -69,7 +76,7 @@ async function fixture(t, seeded = false) {
     base = 'http://127.0.0.1:' + port;
     child = spawn(process.execPath, ['src/start.js'], {
       cwd: new URL('../', import.meta.url),
-      env: { ...process.env, DATABASE_URL: url.href, JWT_SECRET: secret, PORT: String(port), APP_TODAY: today },
+      env: { ...process.env, DATABASE_URL: url.href, JWT_SECRET: secret, PORT: String(port), APP_TODAY: today, UPLOAD_DIR: uploads },
     });
     let errors = '';
     child.stderr.on('data', chunk => { errors += chunk; });
@@ -83,8 +90,8 @@ async function fixture(t, seeded = false) {
   async function request(route, { method = 'GET', token, body } = {}) {
     const headers = {};
     if (token) headers.authorization = 'Bearer ' + token;
-    if (body !== undefined) headers['content-type'] = 'application/json';
-    const res = await fetch(base + route, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) });
+    if (body !== undefined && !(body instanceof FormData)) headers['content-type'] = 'application/json';
+    const res = await fetch(base + route, { method, headers, body: body instanceof FormData ? body : JSON.stringify(body) });
     return { status: res.status, location: res.headers.get('location'), body: await res.json() };
   }
 
@@ -94,7 +101,8 @@ async function fixture(t, seeded = false) {
     assert.equal(result.status, 200);
     return result.body.token;
   }
-  return { scoped, start, request, executive: await login('1'), applicant: await login('2'), interviewer: await login('3') };
+  return { scoped, start, request, uploads, fetchRoute: (route, options) => fetch(base + route, options),
+    executive: await login('1'), applicant: await login('2'), interviewer: await login('3') };
 }
 
 function expectValidation(response, fieldErrors) {
@@ -228,4 +236,95 @@ test('default seed exposes published validation but has no path back to a draft'
     assert.equal(lockedWrite.status, 409);
     assert.equal(lockedWrite.body.code, 'campaign_locked');
   }
+});
+
+const applications = item + '/applications';
+const pdf = Buffer.from('%PDF-1.4\nfictional test');
+const limit = 5 * 1024 * 1024;
+
+function submitForm({ bytes = pdf, filename = 'example.pdf', position = 'P-CONTENT' } = {}) {
+  const form = new FormData();
+  for (const [key,value] of Object.entries({
+    studentName: 'Student B', studentId: 'DEMO-B', email: 'studentb@clubflow.test',
+    phone: '0900000002', positionId: position, motivation: 'I want to help.', availabilitySlotIds: 'S01',
+  })) form.set(key, value);
+  form.set('cv', new Blob([bytes]), filename);
+  return form;
+}
+
+async function studentB(request) {
+  const login = await request('/api/auth/login', {method:'POST',body:{email:'studentb@clubflow.test',password:'studentb-demo'}});
+  assert.equal(login.status, 200);
+  return login.body.token;
+}
+
+test('R2 and S5 reject invalid submission fields and PDFs without storage changes', async t => {
+  const { request, uploads, scoped, executive } = await fixture(t, true);
+  const token = await studentB(request);
+  const submit = (body, caller = token) => request(applications, {method:'POST',token:caller,body});
+  assert.equal((await submit(submitForm(), executive)).status, 403);
+  const invalid = submitForm();
+  invalid.delete('studentName');
+  invalid.set('positionId', 'missing');
+  invalid.set('availabilitySlotIds', 'missing');
+  invalid.set('motivation', 'word '.repeat(301));
+  invalid.set('ownerId', 'U-A');
+  expectValidation(await submit(invalid), {
+    studentName:'Enter text.',positionId:'Choose a valid value.',availabilitySlotIds:'Select unique, available IDs.',
+    motivation:'Enter a valid motivation.',ownerId:'Unexpected form field.',
+  });
+  for (const bytes of [Buffer.from('Not a PDF'), Buffer.concat([pdf, Buffer.alloc(limit + 1 - pdf.length)])]) {
+    const response = await submit(submitForm({ bytes }));
+    expectValidation(response, {cv:'Use a PDF of at most 5 MiB.'});
+  }
+  assert.deepEqual(await readdir(uploads), ['seed-preview.pdf']);
+  assert.equal((await scoped.query('SELECT count(*)::int AS count FROM applications')).rows[0].count, 3);
+});
+
+test('R3 S4 S5 persist separate positions and isolate application detail and CVs', async t => {
+  const { request, start, fetchRoute, uploads, applicant, executive, interviewer, scoped } = await fixture(t, true);
+  const token = await studentB(request);
+  const bytes = Buffer.concat([pdf, Buffer.alloc(limit - pdf.length)]);
+  async function submit(body) { return request(applications, {method:'POST',token,body}); }
+  assert.equal((await request(applications,{method:'POST',body:submitForm()})).status, 401);
+  const created = await submit(submitForm({bytes,filename:'../../unsafe.exe'}));
+  assert.equal(created.status,201);
+  assert.equal(created.location,'/api/applications/A04');
+  assert.deepEqual(created.body.application.cv,{fileName:'cv.pdf',sizeBytes:limit});
+  const duplicate = await submit(submitForm());
+  assert.equal(duplicate.status,409);
+  assert.deepEqual(duplicate.body,{code:'duplicate_application',message:'You already applied for this position.',fieldErrors:{},details:{applicationId:'A04'}});
+  assert.equal((await submit(submitForm({position:'P-COMMS'}))).body.details.applicationId,'A03');
+  assert.equal((await readdir(uploads)).length,2);
+  await start();
+  const mine = await request(created.location,{token});
+  assert.equal(mine.status,200);
+  assert.deepEqual(mine.body,created.body);
+  assert.equal((await request(created.location,{token:applicant})).status,404);
+  assert.equal((await request('/api/applications/A01',{token})).status,404);
+  assert.equal(Object.hasOwn((await request('/api/applications/A01',{token:applicant})).body.application,'internalNote'),false);
+  assert.equal(typeof (await request('/api/applications/A01',{token:executive})).body.application.internalNote,'string');
+  const list = await request(applications,{token});
+  assert.equal(list.status,200);
+  assert.deepEqual(list.body.items.map(row=>row.id),['A04','A03']);
+  for (const [caller,status] of [[undefined,401],[token,403],[interviewer,404],[executive,200]]) {
+    const cv = await fetchRoute(created.location+'/cv',{headers:caller?{authorization:'Bearer '+caller}:{}});
+    assert.equal(cv.status,status);
+    if(status===200){
+      assert.equal(cv.headers.get('content-type'),'application/pdf');
+      assert.equal(cv.headers.get('cache-control'),'no-store');
+      assert.deepEqual(Buffer.from(await cv.arrayBuffer()),bytes);
+    }
+  }
+  await scoped.query("UPDATE campaigns SET details = details || $2::jsonb WHERE id = $1",
+    ['CF-2026', {locked:true, confirmedInterviews:{A04:{interviewerId:'I01',id:'V-A04',startsAt:'2026-11-10T09:00:00+07:00',endsAt:'2026-11-10T09:20:00+07:00',roomId:'R01',roomName:'Room 101'}}}]);
+  const assigned = await fetchRoute(created.location+'/cv',{headers:{authorization:'Bearer '+interviewer}});
+  assert.equal(assigned.status,200);
+  assert.deepEqual(Buffer.from(await assigned.arrayBuffer()),bytes);
+  assert.equal((await request(created.location,{token:interviewer})).status,403);
+  await start('2026-11-05T23:59:00+07:00');
+  const closed = await submit(submitForm());
+  assert.equal(closed.status,409);
+  assert.equal(closed.body.code,'applications_closed');
+  assert.equal((await readdir(uploads)).length,2);
 });
