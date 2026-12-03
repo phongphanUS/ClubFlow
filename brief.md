@@ -100,3 +100,13 @@ The user asked to audit the existing archive against the rubric, then replace it
 ## Current project references
 
 Use the [project rules](AGENTS.md), [OpenSpec tasks](openspec/changes/clubflow-pa3/tasks.md), [PA3 design and grading matrix](openspec/changes/clubflow-pa3/design.md), and [API contract](docs/api/README.md) as project references for the agreed stack and checks. The Git history keeps the contract, mock and frontend in that order.
+
+## PA4 R5 scheduling request
+
+> Checkpoint CI passed. Record the verified run in HARNESS.md and AI-LOG.md.
+>
+> Next, implement R5 scheduling generation according to the PA4 rubric and existing API contract. Cover interviewer qualifications, applicant/interviewer/room availability, allowed durations, and explicit unassigned reasons.
+>
+> Follow AGENTS.md and test-first history. Run relevant gates and report commits, test results, and blockers.
+>
+> Keep R6 conflict recalculation and R7 confirmation for the next stage. Don't push yet.

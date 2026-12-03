@@ -25,4 +25,10 @@ On a fresh default seed, the course checker passed 13 applicable examples in a t
 
 `R3 concurrent submissions create one row` sends three simultaneous requests for Student B and Content, observes one 201 and two 409 responses with the winning application ID, and checks for one new file. It then bypasses the HTTP guard with a direct duplicate insert and verifies PostgreSQL rejects it with `23505` on the campaign, owner and position constraint.
 
-Screening integration with a working schedule draft remains pending. Scheduling will need to update shortlist eligibility, draft revision and blockers in the same transaction as a screening decision.
+For a generated draft, a screening decision updates shortlist eligibility and advances the draft revision in the same transaction. Removing a shortlist drops its draft assignment. Restoring eligibility gives it an unassigned row until generation runs again.
+
+## R5 schedule generation
+
+The Executive can read `GET /api/campaigns/{campaignId}/schedule` and generate or regenerate a working draft with `POST /api/campaigns/{campaignId}/schedule/generate`. The tests cover durations of 15, 20 and 30 minutes, interviewer qualification, overlapping occupancy for applicants, interviewers and rooms, shared availability, and explicit `no_eligible_slot` rows. They also check deterministic assignment order, the draft revision and persistence after restart. [Schedule contract](docs/api/scheduling.md) · [HTTP tests](server/test/campaigns.test.js)
+
+Generation uses the persisted campaign setup. Test variations provision setup directly in the disposable PostgreSQL schema. The interview-setup endpoints, R6 manual conflict recalculation and R7 confirmation remain pending.
