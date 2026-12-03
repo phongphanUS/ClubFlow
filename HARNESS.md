@@ -32,6 +32,12 @@ For PA4 use Node 22 and a dedicated PostgreSQL 17 database. Run `npm --prefix se
 
 All three commands are configured in the push workflow at `4176b38`. Local verification used Node 22.23.5 and PostgreSQL 17.12. The clean install, two consecutive seeds and Express JSON 404 smoke check passed. Client format and lint passed for 33 files, mock tests passed 8/8, and Vite built successfully. Remote backend CI, business contract checks and final-tag evidence remain pending.
 
+The expanded integration test in `8ac3bfb` runs the seed command in a disposable schema with a temporary upload directory. It checks campaign state and setup, hashed credentials, application ownership and status, CV filenames and bytes, and A04 allocation after reseeding. It also verifies that a foreign key from an unlisted table blocks the reset while preserving the dependent row. Workflow commit `decd6a0` runs this test against the disposable PostgreSQL 17 service. The job runs the seed through the test only. The workflow YAML, commands and PostgreSQL wiring were checked locally. Remote execution is pending.
+
+Run the manual seed against a disposable development or grading database. Its transaction truncates every row in the listed ClubFlow tables, resets the application sequence and inserts the fixtures. Keep the truncation list explicit. When a future ClubFlow table adds a foreign key to a listed table, decide whether it belongs in the reset and update the same transaction and test. PostgreSQL rejects a reset with an unlisted foreign-key dependency. The preview file is refreshed before the database transaction, so database rollback cannot roll back that file write. Other upload filenames are outside the seed's cleanup scope.
+
+Express startup requires `JWT_SECRET`. The current CI job installs dependencies, checks source and runs seed tests, so it requires no JWT configuration. Give future authentication or startup tests a clearly test-only secret scoped to their test step or spawned process.
+
 ## Rules file timeline
 
 | Date | Commit | Rule change | Reason or evidence |
