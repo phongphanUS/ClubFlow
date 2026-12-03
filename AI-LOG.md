@@ -383,3 +383,12 @@ Final package tracking: OpenSpec confirmed 27/30 tasks complete; only 2.3, 5.1 a
 - Changed: Commit 6da4bc9 added HTTP coverage for signed JWT role decisions and account role changes and deletion. Commit 3688019 extracted common validation into a shared module. Commit e10328e included that module in both quality gates.
 - Rejected: Treating the new coverage as a historical failure. The existing middleware already met these cases.
 - Checks: The clean install resolved jsonwebtoken 9.0.3. All 24 backend tests passed both before and after extraction. Client and server format and lint, PA3 mock tests (8/8), and the Vite build passed. The test diff was append-only. S4 and remote CI evidence remain pending.
+
+### 2026-12-04 — Implement and verify campaign lifecycle
+
+- Tool: Codex, Git, Node 22, PostgreSQL 17 and the course contract checker.
+- Asked for: Implement the documented campaign endpoints, commit failing HTTP tests first, verify R1 and campaign field errors, and report what a default reseed can demonstrate.
+- Kept: The approved API, PA3 behavior and default published seed.
+- Changed: Added five HTTP cases in 007eb60. Extracted shared campaign validation and date rules in 6639fc8. Added the PostgreSQL campaign routes in 2946a4e and recorded the R1 grading boundary in BACKEND.md.
+- Rejected: A reset endpoint or seed change to create a draft for the default-seed check. The draft test provisions accounts and creates the draft through the documented API. The rubric calls application submission validation R2, which remains outside the campaign scope.
+- Checks: The campaign suite failed 5/5 at 007eb60 with live route 404s and passed 5/5 after implementation. The full backend suite passed 29/29, PA3 mock tests passed 8/8, both format and lint gates passed, and Vite built successfully. The strict course checker passed 8/8 campaign examples after a fresh seed. All results were local.
