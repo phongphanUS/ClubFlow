@@ -435,3 +435,12 @@ Final package tracking: OpenSpec confirmed 27/30 tasks complete; only 2.3, 5.1 a
 - Changed: Added red HTTP cases at 379e42f, moved common validation to shared code at e1e41a6, and implemented the routes at 0579eda. Changed setup clears the draft and advances its revision. An identical save preserves both.
 - Rejected: Preloading setup for the end-to-end proof. The test provisions the identity and room catalogs, then creates the campaign and configures scheduling through HTTP.
 - Checks: Two tests failed on missing routes and passed after implementation with the same assertions. The backend passed 38/38, PA3 mock tests passed 8/8, all format and lint gates passed and Vite built. Strict interview-setup examples passed 3/3 after a fresh seed, and the PA3 mock passed 67/67 baseline examples. R6 and R7 remain pending.
+
+### 2026-12-04 — Recalculate conflicts and confirm schedules
+
+- Tool: Codex, Git, Node 22, PostgreSQL 17 and the course contract checker.
+- Asked for: Implement R6 and R7 according to the contract, including conflict types, revisions, confirmation blockers and write protection.
+- Kept: The PA3 mock, fixture, API contract and prior test assertions.
+- Changed: Commit 763c463 added red HTTP cases. Commit 246bddc added assignment edits, draft save, schedule CSV and atomic confirmation with placement revalidation and stable interview IDs. The same write transaction locks the campaign and publishes the persisted assignment projection used by authorized readers.
+- Rejected: Accepting an overlapping draft, allowing stale writes, or treating changes in the test clock as permission to submit to a locked campaign.
+- Checks: Both tests failed on missing routes and passed after implementation. Backend 40/40, PA3 mock 8/8, both format and lint gates and production build passed. Strict replay passed 6/6 scheduling examples and 15/15 workflow examples. Standard workflow replay passed 16/16, with confirmed CSV headers and exact bytes checked separately. Interviewer listing, assessments and results remain pending.
