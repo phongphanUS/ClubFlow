@@ -10,7 +10,7 @@ const backend = process.argv[3] === 'server';
 const directories = backend ? ['server/src', 'server/test'] : ['client/src', 'client/scripts', 'mock'];
 const configuration = backend ? ['server/package.json', 'server/.env.example'] : ['client/index.html', 'client/package.json', 'client/vite.config.js'];
 const sourceFiles = [
-  ...directories.flatMap((dir) => (
+  ...[...directories, 'shared'].flatMap((dir) => (
     readdirSync(resolve(root, dir), { recursive: true }).filter((path) => /\.(css|jsx?|mjs|json|sql)$/.test(path))
       .map((path) => resolve(root, dir, path))
   )),
