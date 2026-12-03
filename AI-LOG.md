@@ -365,3 +365,12 @@ Final package tracking: OpenSpec confirmed 27/30 tasks complete; only 2.3, 5.1 a
 - Changed: In 8ac3bfb, exercised the seed CLI in a disposable schema and temporary directory. Verified demo hashes and aliases, published campaign and setup, application data, PDF metadata and bytes, reset repeatability, and refusal with an unlisted foreign-key dependency. In decd6a0, configured CI to run the seed through the isolated test against a disposable database.
 - Rejected: Adding a job-wide JWT secret for a seed-only test and counting a local run as GitHub Actions evidence.
 - Checks: The expanded PostgreSQL test passed locally on Node 22 and PostgreSQL 17. Backend and client format and lint passed and the PA3 mock suite passed 8/8. Parsed the workflow YAML and checked backend wiring and exact equality of the PA3 job and triggers against the previous workflow. The expanded seed test passed against the existing implementation. No new historical failure is claimed.
+
+### 2026-12-04 — Implement authentication and reusable role authorization
+
+- Tool: Codex, Git, Node 22 and local PostgreSQL 17.
+- Asked for: Implement only login, current identity and reusable authentication/role middleware. Commit failing HTTP tests first, verify all demo login methods and JWT refusals, and leave S4 ownership for the resource endpoints.
+- Kept: Existing API shapes, seed hashes, demo aliases, contract and earlier tests.
+- Changed: Added isolated HTTP tests and the locked JWT library at 90b8a82. Implemented parameterized credential and identity queries, asynchronous scrypt verification, signed JWTs and middleware in b70c638.
+- Rejected: Counting a 404 as a token refusal or a role guard as evidence of object ownership. HTTP assertions require exact status and response bodies. The test server receives a generated process-local secret.
+- Checks: Locally observed 19 failures and two passes before implementation and 21/21 passing after a locked install with lifecycle scripts disabled. The test tree matched 90b8a82. Client/server format and lint, eight mock tests and the Vite build passed. S4 and remote CI evidence remain pending.
