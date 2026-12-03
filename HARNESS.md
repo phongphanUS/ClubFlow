@@ -40,6 +40,8 @@ Express startup requires `JWT_SECRET`. The authentication integration suite gene
 
 On December 4, local `npm --prefix server test` at `90b8a82` recorded 19 failures and two passes. The HTTP requests reached Express and received 404 for the missing auth routes. The role-guard test also found the middleware module missing. The existing seed and missing-secret startup checks passed. At `b70c638`, all 21 tests passed on Node 22 and PostgreSQL 17 after a clean `npm ci --ignore-scripts`. The test tree matched the red commit. This evidence covers authentication and role middleware. Resource ownership (S4) remains pending.
 
+The follow-up test commit `6da4bc9` exercised the chained middleware over HTTP using tokens issued by `/api/auth/login`. It verified an executive success, an applicant 403, and 401 responses after a role change or account deletion. All 24 backend tests passed before and after the helper extraction in `3688019`. Node 22.23.5 installed the lockfile with lifecycle scripts disabled and resolved `jsonwebtoken@9.0.3`. Commit `e10328e` added the shared module to both quality gates. This verification was local.
+
 ## Rules file timeline
 
 | Date | Commit | Rule change | Reason or evidence |
