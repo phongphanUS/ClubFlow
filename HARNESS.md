@@ -36,7 +36,9 @@ The expanded integration test in `8ac3bfb` runs the seed command in a disposable
 
 Run the manual seed against a disposable development or grading database. Its transaction truncates every row in the listed ClubFlow tables, resets the application sequence and inserts the fixtures. Keep the truncation list explicit. When a future ClubFlow table adds a foreign key to a listed table, decide whether it belongs in the reset and update the same transaction and test. PostgreSQL rejects a reset with an unlisted foreign-key dependency. The preview file is refreshed before the database transaction, so database rollback cannot roll back that file write. Other upload filenames are outside the seed's cleanup scope.
 
-Express startup requires `JWT_SECRET`. The current CI job installs dependencies, checks source and runs seed tests, so it requires no JWT configuration. Give future authentication or startup tests a clearly test-only secret scoped to their test step or spawned process.
+Express startup requires `JWT_SECRET`. The authentication integration suite generates a fresh test-only secret for its spawned server and provisions accounts in a disposable PostgreSQL schema. The existing backend test command discovers this suite automatically.
+
+On December 4, local `npm --prefix server test` at `90b8a82` recorded 19 failures and two passes. The HTTP requests reached Express and received 404 for the missing auth routes. The role-guard test also found the middleware module missing. The existing seed and missing-secret startup checks passed. At `b70c638`, all 21 tests passed on Node 22 and PostgreSQL 17 after a clean `npm ci --ignore-scripts`. The test tree matched the red commit. This evidence covers authentication and role middleware. Resource ownership (S4) remains pending.
 
 ## Rules file timeline
 
