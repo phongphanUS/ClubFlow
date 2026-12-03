@@ -356,3 +356,12 @@ Final package tracking: OpenSpec confirmed 27/30 tasks complete; only 2.3, 5.1 a
 - Changed: Committed the failing seed test in 35fa810, then the implementation in 403eab5. The PostgreSQL run caught malformed SQL in the initial ID default. Corrected the schema and reran the same test successfully. Shared formatting/lint and CI were committed separately in 9af86ca and 4176b38.
 - Rejected: Counting a missing database connection as a successful test or claiming a remote run. Started the disposable database in the same verification session and checked the actual result.
 - Checks: Node 22 locked install with scripts disabled, seed test (1/1), two seed commands and Express JSON 404 passed. Client and server formatting/lint, mock tests (8/8) and production build passed locally. See HARNESS.md for commands.
+
+### 2026-12-03 — Verify seed isolation and review backend CI
+
+- Tool: Codex, Git, Node 22, PostgreSQL 17 and PyYAML.
+- Asked for: Verify the tracked backend manifests and workflow, broaden seed coverage, and review reseed safety, foreign keys and CI JWT configuration.
+- Kept: The production seed, existing test-first history and PA3 CI job.
+- Changed: In 8ac3bfb, exercised the seed CLI in a disposable schema and temporary directory. Verified demo hashes and aliases, published campaign and setup, application data, PDF metadata and bytes, reset repeatability, and refusal with an unlisted foreign-key dependency. In decd6a0, configured CI to run the seed through the isolated test against a disposable database.
+- Rejected: Adding a job-wide JWT secret for a seed-only test and counting a local run as GitHub Actions evidence.
+- Checks: The expanded PostgreSQL test passed locally on Node 22 and PostgreSQL 17. Backend and client format and lint passed and the PA3 mock suite passed 8/8. Parsed the workflow YAML and checked backend wiring and exact equality of the PA3 job and triggers against the previous workflow. The expanded seed test passed against the existing implementation. No new historical failure is claimed.
