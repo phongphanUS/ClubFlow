@@ -410,3 +410,10 @@ Final package tracking: OpenSpec confirmed 27/30 tasks complete; only 2.3, 5.1 a
 - Changed: The test commit 15ef683 covers independent decisions, private notes, concurrent note and decision writes, restart persistence, validation and locks. The implementation commit e0d27c8 updates only the targeted row and the supplied screening fields.
 - Rejected: Treating the database uniqueness check as a new implementation failure. Three concurrent HTTP submissions and a direct duplicate insert passed the regression before the screening route was added.
 - Checks: Both screening tests failed on the missing route before implementation and passed afterward. Backend tests passed 34/34, PA3 mock tests passed 8/8, both format and lint gates passed, and Vite built. Applicable contract examples passed 16/16 in standard mode and 14/14 in strict-value mode. The checker runs used temporary copies of the documented examples. Working-schedule integration and remote CI evidence remain pending.
+
+### 2026-12-04 — Verify the approved GitHub checkpoint
+
+- Tool: Codex, Git and GitHub Actions.
+- Asked for: Push the exact audited commit after checking the remote, then monitor the run and record the verified result.
+- Changed: Fast-forwarded master from ffcdced to e12e808 after the remote check. Recorded the run in HARNESS.md.
+- Checks: GitHub Actions run 47180511014 completed successfully. Both gates and backend passed, including service startup and the integration test steps. No job or step failed.
