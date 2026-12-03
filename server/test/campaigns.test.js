@@ -263,6 +263,7 @@ test('R2 and S5 reject invalid submission fields and PDFs without storage change
   const token = await studentB(request);
   const submit = (body, caller = token) => request(applications, {method:'POST',token:caller,body});
   assert.equal((await submit(submitForm(), executive)).status, 403);
+  expectValidation(await request('/api/applications/%ZZ', { token }), { applicationId: 'Enter a valid resource ID.' });
   const invalid = submitForm();
   invalid.delete('studentName');
   invalid.set('positionId', 'missing');
