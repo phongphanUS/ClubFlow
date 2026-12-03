@@ -1,0 +1,56 @@
+# ClubFlow harness
+
+## Team
+
+| Member | Student ID | Work recorded so far |
+| --- | --- | --- |
+| Phan Tuấn Phong | 24127099 | PA2 prototype and PA3 API contract, mock, frontend and gates. See `c3acdf1`, `f807725`, `50e6bfe`, `8398267` and `a2ac631`. |
+| Nguyễn Kim Thiên Phước | 24127510 | Took over PA4 and PA5. Approved the PA4 seed and directed the API and harness handoff recorded in `680c49e` and `23620da`. |
+
+## Gates
+
+| Gate | Tool | Command from the root | Where it runs | Added in | Failure evidence |
+| --- | --- | --- | --- | --- | --- |
+| Source formatting | Local Node script | `npm --prefix client run format:check` | Local and Actions | `a2ac631` | Pending |
+| Source lint | Local Node script and `node --check` | `npm --prefix client run lint` | Local and Actions | `a2ac631` | Pending |
+| Mock HTTP integration | Node test runner | `npm --prefix client test` | Local and Actions | Tests in `50e6bfe`, shared command and Actions in `a2ac631` | Pending |
+| Production build | Vite | `npm --prefix client run build` | Local and Actions | Build command in `8398267`, Actions in `a2ac631` | Pending |
+
+GitHub Actions returned four successful PA3 push runs for the commits inspected from `a2ac631` through `ffcdced`. [First successful run](https://github.com/phongphanUS/ClubFlow/actions/runs/46287951920) · [PA3 head run](https://github.com/phongphanUS/ClubFlow/actions/runs/46298389905) · [Recorded local output and CI commands](checks/pa3-ci.md)
+
+## How to run
+
+For the existing gates, use Node 24 to match the current workflow. From a clean checkout, run `npm --prefix client ci` from the root, then run each command above. The workflow runs on pushes, pull requests and manual dispatch. [Actions history](https://github.com/phongphanUS/ClubFlow/actions)
+
+The PA4 Node 22 and PostgreSQL gates, clean database setup, and per-file contract verification are pending the server scaffold. The final tag, clean-checkout output and multi-milestone Actions evidence are pending the final build.
+
+## Rules file timeline
+
+| Date | Commit | Rule change | Reason or evidence |
+| --- | --- | --- | --- |
+| 2026-11-08 | `c3acdf1` | Added PA2 static prototype scope, domain rules and checks. | The assignment constraints and initial setup are recorded in `brief.md` and the PA2 AI log. |
+| 2026-11-08 | `2a07523` | Added staged review, plain HTML/CSS, and the no-JavaScript interaction contract. | The user corrected the assistant for starting setup before review, then requested step-by-step OpenSpec work. See the PA2 AI log and this commit. |
+| 2026-11-29 | `7ded8eb` | Moved the active scope to PA3 and required contract approval before mock and client work. | PA3 endpoint inventory review and contract checkpoint. See the PA3 AI log and `f807725`. |
+| 2026-12-03 | `23620da` | Added PA4 seed and clock rules, separate red test commits, positive controls, and review of the `server/test` diff. | The PA4 test-first rubric and the approved seed and contract handoff in `680c49e`. See the PA4 AI log. |
+
+## Self-review
+
+| Milestone | What happened and which check caught it | Correction and rule |
+| --- | --- | --- |
+| PA2 | The assistant began setup before the user authorized implementation. The user caught it and requested staged work. See the PA2 AI log entry about starting setup prematurely. | `2a07523` recorded the agreed scope and introduced rules for stage-by-stage user review. |
+| PA3 | Browser checks found a clipped skip link and a stale general validation message after field correction. See the PA3 AI log entry covering the remaining groups. | `ff85117` corrected the focus and form feedback. The existing visible-focus and form feedback conventions covered the defects. |
+| PA3 | Preview showed a wrong-role URL remaining active and a too-short scheduling window reaching the mock. See the PA3 UI follow-up evidence. | `3505573` corrected the role redirect and blocked the invalid window at the form. The existing role and form-validation rules already covered these cases. |
+
+Automated-gate incident evidence is pending. [AI log](AI-LOG.md) · [PA3 browser follow-up](checks/pa3-ui-followup.json)
+
+## Human gates
+
+The team reviews changes before a push or submission. PA3 records that the repository was created and pushed after user approval. The PA4 handoff records the user's approval of the seed choices and the instruction to stop at the documentation commits. Record the person and evidence for any later shared database reset, schedule confirmation or result publication used as human-gate evidence. [Project rules](AGENTS.md) · [AI log](AI-LOG.md)
+
+## What we would change
+
+Set up the same local and push-based gates at the first milestone, so observations such as the PA2 review corrections have a commit and a reproducible check from the day they occur.
+
+## PA4 R1 reporting gap
+
+From the default seed, the `BACKEND.md` check can demonstrate field-specific refusal of invalid publish requests and unchanged published `CF-2026`. The automated R1 test will create a real draft through the API in an isolated database and demonstrate draft preservation. The default seed has no route back to draft, so whether the grader accepts the isolated test for that part of the default-seed check is unresolved. [Campaign contract](docs/api/campaigns.md)
