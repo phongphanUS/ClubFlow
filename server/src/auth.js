@@ -2,7 +2,7 @@ import express from 'express';
 import jwt from 'jsonwebtoken';
 import { scrypt, timingSafeEqual } from 'node:crypto';
 import { promisify } from 'node:util';
-import { ApiError, Fields, isEmail } from '../../mock/http.mjs';
+import { ApiError, Fields, isEmail } from '../../shared/validation.mjs';
 
 const derive = promisify(scrypt);
 const algorithm = 'HS256';
