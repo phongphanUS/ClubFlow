@@ -401,3 +401,12 @@ Final package tracking: OpenSpec confirmed 27/30 tasks complete; only 2.3, 5.1 a
 - Changed: Added failing integration cases at eddc9ba and the application endpoints at c01a3b7. Added the encoded-ID regression at 0b366ae and mapped its 500 to the documented 400 at 1f88739. Added the assignment access check using persisted confirmed state for this stage.
 - Rejected: Suppressing valid PDF and CSV bodies to satisfy the strict checker. It flags those two header-only examples when bodies are present. Verified each download's exact bytes and headers separately while keeping the supplied examples intact.
 - Checks: Backend 31/31, PA3 mock 8/8, PA3 build, and both format and lint gates passed. Fresh-seed checker replay passed 13/13 applicable examples in standard mode and 11/11 strict status and value examples from a temporary copy. No earlier assertions were weakened. Scheduling and screening integration remain pending.
+
+### 2026-12-04 — Implement per-application screening
+
+- Tool: Codex, Git, Node 22, PostgreSQL 17 and the course contract checker.
+- Asked for: Implement Executive-only screening with test-first HTTP coverage and verify the existing R3 database guarantee. Keep scheduling outside this stage.
+- Kept: The documented contract, seed, PA3 behavior and application and CV access.
+- Changed: The test commit 15ef683 covers independent decisions, private notes, concurrent note and decision writes, restart persistence, validation and locks. The implementation commit e0d27c8 updates only the targeted row and the supplied screening fields.
+- Rejected: Treating the database uniqueness check as a new implementation failure. Three concurrent HTTP submissions and a direct duplicate insert passed the regression before the screening route was added.
+- Checks: Both screening tests failed on the missing route before implementation and passed afterward. Backend tests passed 34/34, PA3 mock tests passed 8/8, both format and lint gates passed, and Vite built. Applicable contract examples passed 16/16 in standard mode and 14/14 in strict-value mode. The checker runs used temporary copies of the documented examples. Working-schedule integration and remote CI evidence remain pending.
