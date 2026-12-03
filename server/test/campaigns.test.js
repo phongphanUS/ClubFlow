@@ -672,3 +672,155 @@ test('interview setup refuses overlapping slots and writes to a locked campaign'
   assert.equal(locked.body.code, 'campaign_locked');
   assert.deepEqual((await request(setupPath, { token: executive })).body, { ...before.body, locked: true });
 });
+
+test('R6 recalculates applicant, interviewer and room conflicts across the revisioned draft', async t => {
+  const { request, executive, applicant, fetchRoute, start } = await fixture(t, true);
+  const patch = (id, revision, assignment, token = executive) => request(schedule + '/assignments/' + id, {
+    method: 'PATCH', token, body: { revision, assignment },
+  });
+  const generate = () => request(schedule + '/generate', { method: 'POST', token: executive, body: settings });
+  assert.equal((await patch('A02', 1, null)).body.code, 'schedule_not_generated');
+  const view = await request(setupPath, { token: executive });
+  const setup = setupInput(view.body);
+  setup.interviewers[0].positionIds.push('P-COMMS');
+  assert.equal((await request(setupPath, { method: 'PUT', token: executive, body: setup })).status, 200);
+  for (const id of ['A01','A03']) {
+    assert.equal((await request('/api/applications/' + id + '/screening', {
+      method: 'PATCH', token: executive, body: { screeningStatus: 'shortlisted' },
+    })).status, 200);
+  }
+  const draft = await generate();
+  assert.equal(draft.status, 200);
+  let revision = draft.body.revision;
+  assert.equal((await patch('A02', revision, null, applicant)).status, 403);
+  assert.equal((await patch('MISSING', revision, null)).status, 404);
+  expectValidation(await patch('A02', revision, { slotId: 'missing', interviewerId: 'missing', roomId: 'missing' }), {
+    'assignment.slotId': 'Use an available club slot within the draft window.',
+    'assignment.interviewerId': 'Use an interviewer qualified and available for this position and slot.',
+    'assignment.roomId': 'Use a configured room.',
+  });
+  const stale = await patch('A02', revision - 1, null);
+  assert.equal(stale.status, 409);
+  assert.equal(stale.body.code, 'stale_schedule');
+  assert.deepEqual(stale.body.details, { currentRevision: revision });
+  assert.deepEqual((await request(schedule, { token: executive })).body, draft.body);
+
+  for (const [interviewerId, roomId, types] of [
+    ['I02', 'R02', ['applicant']],
+    ['I01', 'R02', ['applicant', 'interviewer']],
+    ['I02', 'R01', ['applicant', 'room']],
+  ]) {
+    const edited = await patch('A02', revision, { slotId: 'S01', interviewerId, roomId });
+    assert.equal(edited.status, 200);
+    assert.equal(edited.body.revision, ++revision);
+    assert.deepEqual(edited.body.rows[0].conflicts.filter(conflict => conflict.applicationId === 'A02')
+      .map(conflict => conflict.type), types);
+  }
+  const collision = await patch('A02', revision, { slotId: 'S01', interviewerId: 'I01', roomId: 'R01' });
+  assert.equal(collision.status, 200);
+  assert.equal(collision.body.revision, ++revision);
+  const [content, comms] = collision.body.rows;
+  for (const [row, other] of [[content, 'A02'], [comms, 'A01']]) {
+    assert.equal(row.status, 'conflict');
+    assert.deepEqual(row.conflicts.filter(conflict => conflict.applicationId === other), [
+      { type: 'applicant', applicationId: other },
+      { type: 'interviewer', applicationId: other },
+      { type: 'room', applicationId: other },
+    ]);
+  }
+  const cleared = await patch('A02', revision, null);
+  assert.equal(cleared.status, 200);
+  assert.equal(cleared.body.revision, ++revision);
+  assert.deepEqual(cleared.body.rows[0].conflicts, []);
+  assert.equal(cleared.body.rows[1].status, 'unassigned');
+  assert.deepEqual(cleared.body.rows[1].reason, { code: 'manually_unassigned', message: 'This application was manually unassigned.' });
+  const saved = await request(schedule + '/draft', { method: 'PUT', token: executive, body: { revision } });
+  assert.equal(saved.status, 200);
+  assert.equal(saved.body.revision, revision);
+  assert.equal(saved.body.savedRevision, revision);
+  const csv = await fetchRoute(schedule + '.csv', { headers: { authorization: 'Bearer ' + executive } });
+  assert.equal(csv.status, 200);
+  assert.match(csv.headers.get('content-type'), /^text\/csv; charset=utf-8$/i);
+  assert.match(await csv.text(), /A02,Student A,Communications,unassigned,,,,/);
+  await start();
+  assert.deepEqual((await request(schedule, { token: executive })).body, saved.body);
+});
+
+test('R7 blocks incomplete drafts then confirms atomically and locks invalidating writes', async t => {
+  const { request, executive, applicant, interviewer, fetchRoute, start } = await fixture(t, true);
+  const confirm = revision => request(schedule + '/confirm', { method: 'POST', token: executive, body: { revision } });
+  const generate = body => request(schedule + '/generate', { method: 'POST', token: executive, body });
+  const patch = (revision, assignment) => request(schedule + '/assignments/A02', {
+    method: 'PATCH', token: executive, body: { revision, assignment },
+  });
+  assert.equal((await confirm(1)).body.code, 'schedule_not_generated');
+  const open = await generate(settings);
+  assert.equal(open.status, 200);
+  const blockedOpen = await confirm(open.body.revision);
+  assert.equal(blockedOpen.status, 409);
+  assert.deepEqual(blockedOpen.body, {
+    code: 'confirmation_blocked', message: 'Resolve the listed blockers before confirming.', fieldErrors: {},
+    details: { blockers: [{ code: 'applications_open', applicationIds: [] },
+      { code: 'screening_incomplete', applicationIds: ['A01'] }] },
+  });
+  assert.deepEqual((await request(schedule, { token: executive })).body, open.body);
+  assert.equal((await request(item + '/close', { method: 'POST', token: executive })).status, 200);
+  assert.equal((await request('/api/applications/A01/screening', {
+    method: 'PATCH', token: executive, body: { screeningStatus: 'shortlisted' },
+  })).status, 200);
+  const narrow = await generate({ ...settings, endTime: '09:20' });
+  assert.deepEqual((await confirm(narrow.body.revision)).body.details.blockers, [
+    { code: 'unassigned', applicationIds: ['A02'] },
+  ]);
+  const wide = await generate(settings);
+  const conflicted = await patch(wide.body.revision, { slotId: 'S01', interviewerId: 'I02', roomId: 'R02' });
+  assert.equal(conflicted.status, 200);
+  assert.deepEqual((await confirm(conflicted.body.revision)).body.details.blockers, [
+    { code: 'conflict', applicationIds: ['A01','A02'] },
+  ]);
+  const resolved = await patch(conflicted.body.revision, { slotId: 'S02', interviewerId: 'I02', roomId: 'R01' });
+  assert.equal(resolved.status, 200);
+  const revision = resolved.body.revision;
+  const confirmations = await Promise.all([confirm(revision), confirm(revision)]);
+  assert.deepEqual(confirmations[1], confirmations[0]);
+  const confirmed = confirmations[0];
+  assert.equal(confirmed.status, 200);
+  assert.equal(confirmed.body.state, 'confirmed');
+  assert.equal(confirmed.body.revision, revision + 1);
+  assert.equal(confirmed.body.confirmedAt, clock);
+  assert.deepEqual(confirmed.body.blockers, []);
+  assert.deepEqual(confirmed.body.rows.map(row => [row.status, row.assignment.interviewId]), [
+    ['confirmed', 'V-A01'], ['confirmed', 'V-A02'],
+  ]);
+  await start();
+  assert.deepEqual((await confirm(revision + 1)).body, confirmed.body);
+  assert.equal((await confirm(revision - 1)).body.code, 'stale_schedule');
+  assert.deepEqual((await request(schedule, { token: executive })).body, confirmed.body);
+  const campaign = await request(item, { token: executive });
+  assert.equal(campaign.body.campaign.locked, true);
+  const setup = await request(setupPath, { token: executive });
+  assert.equal(setup.body.locked, true);
+  for (const [route, method, body] of [
+    [item, 'PATCH', { name: 'Changed' }], [item + '/publish', 'POST', {}], [item + '/close', 'POST', undefined],
+    [setupPath, 'PUT', setupInput(setup.body)], [schedule + '/generate', 'POST', settings],
+    [schedule + '/draft', 'PUT', { revision: revision + 1 }],
+    ['/api/applications/A01/screening', 'PATCH', { screeningStatus: 'rejected' }],
+  ]) {
+    const denied = await request(route, { method, token: executive, body });
+    assert.equal(denied.status, 409);
+    assert.equal(denied.body.code, 'campaign_locked');
+  }
+  assert.equal((await patch(revision + 1, null)).body.code, 'campaign_locked');
+  assert.equal((await request(applications, { method: 'POST', token: applicant, body: submitForm() })).body.code, 'applications_closed');
+  const detail = await request('/api/applications/A01', { token: applicant });
+  assert.equal(detail.body.application.summary.interview.id, 'V-A01');
+  const cv = route => fetchRoute(route, { headers: { authorization: 'Bearer ' + interviewer } });
+  assert.equal((await cv('/api/applications/A01/cv')).status, 200);
+  assert.equal((await cv('/api/applications/A02/cv')).status, 404);
+  assert.deepEqual((await request(schedule, { token: executive })).body, confirmed.body);
+  await start('2026-11-01T09:00:00+07:00');
+  const student = await studentB(request);
+  const refused = await request(applications, { method: 'POST', token: student, body: submitForm() });
+  assert.equal(refused.status, 409);
+  assert.equal(refused.body.code, 'applications_closed');
+});
