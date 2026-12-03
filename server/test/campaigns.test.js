@@ -433,3 +433,121 @@ test('R3 concurrent submissions create one row and PostgreSQL rejects a duplicat
   assert.deepEqual(rows, [{ id: winner }]);
   assert.equal((await readdir(uploads)).length, 2);
 });
+
+const schedule = item + '/schedule';
+const settings = { date: '2026-11-10', startTime: '09:00', endTime: '09:40', durationMinutes: 20 };
+const noSlot = { code: 'no_eligible_slot', message: 'No eligible slot fits the schedule window.' };
+
+test('R5 generates deterministic shortlist rows and persists their revision', async t => {
+  const { request, executive, applicant, interviewer, start } = await fixture(t, true);
+  const generate = body => request(schedule + '/generate', { method: 'POST', token: executive, body });
+  const initial = await request(schedule, { token: executive });
+  assert.equal(initial.status, 200);
+  assert.deepEqual(initial.body, {
+    campaignId: 'CF-2026', state: 'not_generated', revision: 0, savedRevision: null, settings: null,
+    rows: [], counts: { proposed: 0, unassigned: 0, conflict: 0, confirmed: 0 },
+    blockers: [{ code: 'applications_open', applicationIds: [] }, { code: 'screening_incomplete', applicationIds: ['A01'] },
+      { code: 'schedule_not_generated', applicationIds: [] }], confirmedAt: null,
+  });
+  assert.equal((await request(schedule)).status, 401);
+  for (const token of [applicant, interviewer]) {
+    assert.equal((await request(schedule + '/generate', { method: 'POST', token, body: settings })).status, 403);
+  }
+  expectValidation(await generate({ ...settings, durationMinutes: 25 }), { durationMinutes: 'Use the campaign slot duration.' });
+  expectValidation(await generate({ ...settings, endTime: '09:19' }), { endTime: 'End after at least one full slot.' });
+  expectValidation(await generate({ ...settings, date: '2026-11-31' }), { date: 'Enter a valid local date.' });
+  assert.equal((await request('/api/applications/A01/screening', {
+    method: 'PATCH', token: executive, body: { screeningStatus: 'shortlisted' },
+  })).status, 200);
+  const narrow = await generate({ ...settings, endTime: '09:20' });
+  assert.equal(narrow.status, 200);
+  assert.equal(narrow.body.state, 'draft');
+  assert.equal(narrow.body.revision, 1);
+  assert.equal(narrow.body.savedRevision, null);
+  assert.equal(narrow.body.confirmedAt, null);
+  assert.deepEqual(narrow.body.rows.map(row => [row.applicationId, row.status, row.reason]), [
+    ['A01', 'proposed', null], ['A02', 'unassigned', noSlot],
+  ]);
+  assert.deepEqual(narrow.body.blockers, [
+    { code: 'applications_open', applicationIds: [] }, { code: 'unassigned', applicationIds: ['A02'] },
+  ]);
+  const wide = await generate(settings);
+  assert.equal(wide.status, 200);
+  assert.equal(wide.body.revision, 2);
+  assert.deepEqual(wide.body.counts, { proposed: 2, unassigned: 0, conflict: 0, confirmed: 0 });
+  assert.deepEqual(wide.body.rows.map(row => [row.applicationId,row.assignment.slotId,row.assignment.interviewerId,row.assignment.roomId]), [
+    ['A01','S01','I01','R01'], ['A02','S02','I02','R01'],
+  ]);
+  assert.deepEqual(wide.body.rows.map(row => row.conflicts), [[], []]);
+  await start();
+  assert.deepEqual((await request(schedule, { token: executive })).body, wide.body);
+  assert.equal((await request('/api/applications/A02/screening', {
+    method: 'PATCH', token: executive, body: { screeningStatus: 'rejected' },
+  })).status, 200);
+  const pending = await request(schedule, { token: executive });
+  assert.equal(pending.body.revision, 3);
+  assert.deepEqual(pending.body.rows.map(row => row.applicationId), ['A01']);
+  assert.equal((await request('/api/applications/A02/screening', {
+    method: 'PATCH', token: executive, body: { screeningStatus: 'shortlisted' },
+  })).status, 200);
+  const restored = await request(schedule, { token: executive });
+  assert.equal(restored.body.revision, 4);
+  assert.equal(restored.body.rows[1].assignment, null);
+  assert.deepEqual(restored.body.rows[1].reason, noSlot);
+});
+
+test('R5 respects configured durations, qualifications, both availabilities and occupied rooms', async t => {
+  const { request, executive, scoped } = await fixture(t, true);
+  const generate = body => request(schedule + '/generate', { method: 'POST', token: executive, body });
+  await scoped.query("UPDATE applications SET status = 'shortlisted'");
+  await scoped.query("UPDATE applications SET details = jsonb_set(details, '{availabilitySlotIds}', $2::jsonb) WHERE id = $1",
+    ['A02', JSON.stringify(['S01'])]);
+  for (const durationMinutes of [15, 20, 30]) {
+    const endTime = '09:' + durationMinutes;
+    const setup = {
+      durationMinutes, roomIds: ['R01'],
+      slots: [{ id: 'S01', startsAt: '2026-11-10T09:00:00+07:00', endsAt: '2026-11-10T' + endTime + ':00+07:00' }],
+      interviewers: [
+        { interviewerId: 'I01', positionIds: ['P-CONTENT'], availableSlotIds: ['S01'] },
+        { interviewerId: 'I02', positionIds: ['P-COMMS'], availableSlotIds: ['S01'] },
+      ],
+    };
+    await scoped.query('UPDATE campaigns SET setup = $1', [setup]);
+    const result = await generate({ ...settings, endTime, durationMinutes });
+    assert.equal(result.status, 200);
+    assert.equal(result.body.rows[0].assignment.endsAt, setup.slots[0].endsAt);
+    assert.deepEqual(result.body.rows.slice(1).map(row => row.reason), [noSlot, noSlot]);
+    setup.roomIds.push('R02');
+    await scoped.query('UPDATE campaigns SET setup = $1', [setup]);
+    const secondRoom = await generate({ ...settings, endTime, durationMinutes });
+    assert.equal(secondRoom.status, 200);
+    assert.equal(secondRoom.body.rows[1].assignment, null);
+    assert.equal(secondRoom.body.rows[2].assignment?.roomId, 'R02');
+    setup.interviewers[0].positionIds.push('P-COMMS');
+    setup.interviewers[1].availableSlotIds = [];
+    await scoped.query('UPDATE campaigns SET setup = $1', [setup]);
+    const occupiedInterviewer = await generate({ ...settings, endTime, durationMinutes });
+    assert.equal(occupiedInterviewer.status, 200);
+    assert.equal(occupiedInterviewer.body.rows[2].assignment, null);
+    setup.interviewers[0].availableSlotIds = [];
+    await scoped.query('UPDATE campaigns SET setup = $1', [setup]);
+    const unavailable = await generate({ ...settings, endTime, durationMinutes });
+    assert.equal(unavailable.status, 200);
+    assert.deepEqual(unavailable.body.rows.map(row => row.reason), [noSlot, noSlot, noSlot]);
+    setup.interviewers[0].availableSlotIds = ['S01'];
+    setup.interviewers[0].positionIds = ['P-COMMS'];
+    setup.interviewers[1].availableSlotIds = ['S01'];
+    await scoped.query('UPDATE campaigns SET setup = $1', [setup]);
+    await scoped.query("UPDATE applications SET details = jsonb_set(details, '{availabilitySlotIds}', '[]') WHERE id = 'A03'");
+    const qualifications = await generate({ ...settings, endTime, durationMinutes });
+    assert.equal(qualifications.status, 200);
+    assert.equal(qualifications.body.rows[0].assignment, null);
+    assert.equal(qualifications.body.rows[1].assignment?.interviewerId, 'I01');
+    assert.equal(qualifications.body.rows[2].assignment, null);
+    await scoped.query("UPDATE applications SET details = jsonb_set(details, '{availabilitySlotIds}', '[\"S01\"]') WHERE id = 'A03'");
+  }
+  await scoped.query("UPDATE applications SET status = 'rejected'");
+  const empty = await generate({ ...settings, durationMinutes: 30 });
+  assert.equal(empty.status, 409);
+  assert.equal(empty.body.code, 'no_shortlisted_applications');
+});
