@@ -417,3 +417,12 @@ Final package tracking: OpenSpec confirmed 27/30 tasks complete; only 2.3, 5.1 a
 - Asked for: Push the exact audited commit after checking the remote, then monitor the run and record the verified result.
 - Changed: Fast-forwarded master from ffcdced to e12e808 after the remote check. Recorded the run in HARNESS.md.
 - Checks: GitHub Actions run 47180511014 completed successfully. Both gates and backend passed, including service startup and the integration test steps. No job or step failed.
+
+### 2026-12-04 — Generate R5 working schedules
+
+- Tool: Codex, Git, Node 22, PostgreSQL 17 and the course contract checker.
+- Asked for: Record the checkpoint, then implement and verify R5 generation with eligibility, availability, supported durations and explicit reasons for unassigned rows.
+- Kept: The API contract, PA3 behavior and default seed.
+- Changed: The two HTTP cases in b4f76bd failed on missing routes. Commit 0647208 added draft generation and retrieval with persisted assignments and revision. Screening changes update shortlist membership and revision in the same transaction.
+- Rejected: Treating an unplaced candidate as assigned or passing off the earlier checkpoint run as R5 CI evidence. The supplied draft contract uses no_eligible_slot for unplaced candidates.
+- Checks: Both tests passed with the original assertions. The full backend suite passed 36/36 and PA3 mock tests passed 8/8. Both format and lint gates and the PA3 build passed. The strict checker passed 10/10 applicable HTTP examples across the two fresh-seed runs. Interview-setup endpoints, R6 and R7 remain pending.
