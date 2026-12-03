@@ -392,3 +392,12 @@ Final package tracking: OpenSpec confirmed 27/30 tasks complete; only 2.3, 5.1 a
 - Changed: Added five HTTP cases in 007eb60. Extracted shared campaign validation and date rules in 6639fc8. Added the PostgreSQL campaign routes in 2946a4e and recorded the R1 grading boundary in BACKEND.md.
 - Rejected: A reset endpoint or seed change to create a draft for the default-seed check. The draft test provisions accounts and creates the draft through the documented API. The rubric calls application submission validation R2, which remains outside the campaign scope.
 - Checks: The campaign suite failed 5/5 at 007eb60 with live route 404s and passed 5/5 after implementation. The full backend suite passed 29/29, PA3 mock tests passed 8/8, both format and lint gates passed, and Vite built successfully. The strict course checker passed 8/8 campaign examples after a fresh seed. All results were local.
+
+### 2026-12-04 — Implement application submission and access
+
+- Tool: Codex, Git, Node 22, PostgreSQL 17 and the course contract checker.
+- Asked for: Limit this stage to application submission, reads, listing and CV access, and prove the R2/R3 and S4/S5 behavior through real HTTP.
+- Kept: The approved contract, PA3 application behavior and default A01–A03 seed.
+- Changed: Added failing integration cases at eddc9ba and the application endpoints at c01a3b7. Added the encoded-ID regression at 0b366ae and mapped its 500 to the documented 400 at 1f88739. Added the assignment access check using persisted confirmed state for this stage.
+- Rejected: Suppressing valid PDF and CSV bodies to satisfy the strict checker. It flags those two header-only examples when bodies are present. Verified each download's exact bytes and headers separately while keeping the supplied examples intact.
+- Checks: Backend 31/31, PA3 mock 8/8, PA3 build, and both format and lint gates passed. Fresh-seed checker replay passed 13/13 applicable examples in standard mode and 11/11 strict status and value examples from a temporary copy. No earlier assertions were weakened. Scheduling and screening integration remain pending.
