@@ -329,3 +329,107 @@ test('R3 S4 S5 persist separate positions and isolate application detail and CVs
   assert.equal(closed.body.code,'applications_closed');
   assert.equal((await readdir(uploads)).length,2);
 });
+
+test('R4 screens one application at a time and persists private notes and decisions', async t => {
+  const { request, executive, applicant, interviewer, start, fetchRoute } = await fixture(t, true);
+  const otherApplicant = await studentB(request);
+  const first = '/api/applications/A01';
+  const second = '/api/applications/A02';
+  const before = await request(first, { token: executive });
+  const sibling = await request(second, { token: executive });
+  const other = await request('/api/applications/A03', { token: executive });
+  assert.equal(before.status, 200);
+  assert.equal(sibling.body.application.summary.screeningStatus, 'shortlisted');
+  const patch = (body, token = executive, route = first) =>
+    request(route + '/screening', { method: 'PATCH', token, body });
+
+  const shortlisted = await patch({ screeningStatus: 'shortlisted' });
+  const expected = structuredClone(before.body);
+  expected.application.summary.screeningStatus = 'shortlisted';
+  assert.equal(shortlisted.status, 200);
+  assert.deepEqual(shortlisted.body, expected);
+
+  const [note, decision] = await Promise.all([
+    patch({ internalNote: '  Private review for Content  ' }),
+    patch({ screeningStatus: 'rejected' }),
+  ]);
+  assert.equal(note.status, 200);
+  assert.equal(decision.status, 200);
+  expected.application.internalNote = 'Private review for Content';
+  expected.application.summary.screeningStatus = 'rejected';
+
+  await start();
+  assert.deepEqual((await request(first, { token: executive })).body, expected);
+  assert.deepEqual((await request(second, { token: executive })).body, sibling.body);
+  assert.deepEqual((await request('/api/applications/A03', { token: executive })).body, other.body);
+  const ownerView = await request(first, { token: applicant });
+  assert.equal(ownerView.status, 200);
+  assert.deepEqual(ownerView.body, { application: Object.fromEntries(
+    Object.entries(expected.application).filter(([key]) => !['internalNote', 'assessment', 'resultDraft'].includes(key)),
+  ) });
+  assert.equal((await request(first, { token: otherApplicant })).status, 404);
+  assert.equal((await request(first, { token: interviewer })).status, 403);
+  const list = await request(applications, { token: applicant });
+  assert.equal(list.status, 200);
+  assert.equal(JSON.stringify(list.body).includes('Private review'), false);
+  const cv = await fetchRoute(first + '/cv', { headers: { authorization: 'Bearer ' + executive } });
+  assert.equal(cv.status, 200);
+  assert.deepEqual(Buffer.from(await cv.arrayBuffer()), await readFile(new URL('../../mock/data/sample-cv.pdf', import.meta.url)));
+
+  const cleared = await patch({ internalNote: '' });
+  expected.application.internalNote = '';
+  assert.equal(cleared.status, 200);
+  assert.deepEqual(cleared.body, expected);
+});
+
+test('R4 screening enforces authentication, validation and campaign lock', async t => {
+  const { request, executive, applicant, interviewer, scoped } = await fixture(t, true);
+  const first = '/api/applications/A01';
+  const patch = (body, token, route = first) =>
+    request(route + '/screening', { method: 'PATCH', token, body });
+  const before = await request(first, { token: executive });
+  const unauthorized = await patch({ screeningStatus: 'submitted' });
+  assert.equal(unauthorized.status, 401);
+  assert.deepEqual(unauthorized.body, { code: 'authentication_required', message: 'Sign in to continue.', fieldErrors: {}, details: {} });
+  for (const token of [applicant, await studentB(request), interviewer]) {
+    const forbidden = await patch({ screeningStatus: 'submitted' }, token);
+    assert.equal(forbidden.status, 403);
+    assert.deepEqual(forbidden.body, { code: 'forbidden', message: 'This role cannot perform this action.', fieldErrors: {}, details: {} });
+  }
+  expectValidation(await patch({}, executive), { body: 'Supply a decision or an internal note.' });
+  expectValidation(await patch({ screeningStatus: 'submitted', internalNote: 'x'.repeat(2001), ownerId: 'U-B' }, executive), {
+    screeningStatus: 'Choose a valid value.', internalNote: 'Enter a valid internalNote.', ownerId: 'Unexpected field.',
+  });
+  assert.equal((await patch({ internalNote: 'note' }, executive, '/api/applications/A999')).status, 404);
+  await scoped.query("UPDATE campaigns SET details = jsonb_set(details, '{locked}', 'true') WHERE id = $1", ['CF-2026']);
+  const locked = await patch({ internalNote: 'note' }, executive);
+  assert.equal(locked.status, 409);
+  assert.deepEqual(locked.body, { code: 'campaign_locked', message: 'The confirmed campaign is read-only.', fieldErrors: {}, details: {} });
+  assert.deepEqual((await request(first, { token: executive })).body, before.body);
+});
+
+test('R3 concurrent submissions create one row and PostgreSQL rejects a duplicate directly', async t => {
+  const { request, scoped, uploads } = await fixture(t, true);
+  const token = await studentB(request);
+  const results = await Promise.all(Array.from({ length: 3 }, () =>
+    request(applications, { method: 'POST', token, body: submitForm() })));
+  assert.deepEqual(results.map(result => result.status).sort(), [201, 409, 409]);
+  const winner = results.find(result => result.status === 201).body.application.summary.id;
+  for (const result of results.filter(entry => entry.status === 409)) {
+    assert.deepEqual(result.body, {
+      code: 'duplicate_application', message: 'You already applied for this position.',
+      fieldErrors: {}, details: { applicationId: winner },
+    });
+  }
+  await assert.rejects(scoped.query(
+    'INSERT INTO applications (id, campaign_id, owner_id, position_id, status, details, cv_key) ' +
+    'SELECT $1, campaign_id, owner_id, position_id, status, details, cv_key FROM applications WHERE id = $2',
+    ['RACE-PROBE', winner],
+  ), { code: '23505', constraint: 'applications_campaign_id_owner_id_position_id_key' });
+  const { rows } = await scoped.query(
+    'SELECT id FROM applications WHERE campaign_id = $1 AND owner_id = $2 AND position_id = $3',
+    ['CF-2026', 'U-B', 'P-CONTENT'],
+  );
+  assert.deepEqual(rows, [{ id: winner }]);
+  assert.equal((await readdir(uploads)).length, 2);
+});
