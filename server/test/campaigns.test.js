@@ -21,7 +21,7 @@ const draft = {
   departments: [{ name: 'Team', positions: [{ name: 'Writer', quota: 1, description: 'Write', requirements: 'Apply' }] }],
 };
 
-async function fixture(t, seeded = false) {
+async function fixture(t, seeded = false, roomCatalog = []) {
   const url = new URL(process.env.DATABASE_URL);
   const db = new Pool({ connectionString: url.href });
   const schema = 'campaign_' + randomUUID().replaceAll('-', '');
@@ -62,6 +62,9 @@ async function fixture(t, seeded = false) {
         const hash = scryptSync(id, salt, 64).toString('hex');
         await client.query('INSERT INTO accounts VALUES ($1,$2,$3,$4)', [id, role, role + '@clubflow.test', role]);
         await client.query('INSERT INTO credentials VALUES ($1,$2,$3)', [id, id, salt + ':' + hash]);
+      }
+      for (const [id, name] of roomCatalog) {
+        await client.query('INSERT INTO rooms (id, name) VALUES ($1,$2)', [id, name]);
       }
     }
   } finally { client.release(); }
@@ -550,4 +553,122 @@ test('R5 respects configured durations, qualifications, both availabilities and 
   const empty = await generate({ ...settings, durationMinutes: 30 });
   assert.equal(empty.status, 409);
   assert.equal(empty.body.code, 'no_shortlisted_applications');
+});
+
+const setupPath = item + '/interview-setup';
+const slotsPath = item + '/application-slots';
+
+function setupInput(view) {
+  const { durationMinutes, slots, interviewers, roomIds } = view;
+  return { durationMinutes, slots, interviewers, roomIds };
+}
+
+test('interview setup drives application and schedule generation entirely through HTTP', async t => {
+  const { request, executive, applicant, interviewer, start } = await fixture(t, false, [
+    ['R01', 'Room 101'], ['R02', 'Room 102'],
+  ]);
+  const put = body => request(setupPath, { method: 'PUT', token: executive, body });
+  const created = await request(path, { method: 'POST', token: executive, body: draft });
+  assert.equal(created.status, 201);
+  const { id, status, locked, applicationState, publishedAt, closedAt, ...form } = created.body.campaign;
+  const positionId = form.departments[0].positions[0].id;
+  const initial = await request(setupPath, { token: executive });
+  assert.equal(initial.status, 200);
+  assert.deepEqual(initial.body, {
+    campaignId: id, durationMinutes: 20, slots: [], interviewers: [], roomIds: [],
+    positionOptions: [{ id: positionId, name: 'Writer' }],
+    interviewerOptions: [{ id: '3', name: 'interviewer' }],
+    roomOptions: [{ id: 'R01', name: 'Room 101' }, { id: 'R02', name: 'Room 102' }], locked: false,
+  });
+  assert.equal((await request(slotsPath, { token: applicant })).status, 404);
+  assert.equal((await request(setupPath)).status, 401);
+  assert.equal((await request(setupPath, { token: interviewer })).status, 403);
+  assert.equal((await request(setupPath, { method: 'PUT', token: applicant, body: {} })).status, 403);
+  assert.equal((await request(slotsPath, { token: executive })).status, 403);
+
+  const replacement = {
+    durationMinutes: 30, roomIds: ['R02'], interviewers: [],
+    slots: [
+      { startsAt: '2026-11-10T09:30:00+07:00', endsAt: '2026-11-10T10:00:00+07:00' },
+      { startsAt: '2026-11-10T02:00:00Z', endsAt: '2026-11-10T02:30:00Z' },
+    ],
+  };
+  expectValidation(await put({ ...replacement, roomIds: ['UNKNOWN'] }), {
+    roomIds: 'Select unique, available IDs.',
+  });
+  expectValidation(await put({ ...replacement, interviewers: [
+    { interviewerId: '3', positionIds: [positionId], availableSlotIds: ['S01'] },
+  ] }), { 'interviewers.0.availableSlotIds': 'Select unique, available IDs.' });
+  const slotsSaved = await put(replacement);
+  assert.equal(slotsSaved.status, 200);
+  const slots = slotsSaved.body.slots;
+  assert.deepEqual(slots.map(slot => slot.startsAt), [
+    '2026-11-10T09:00:00+07:00', '2026-11-10T09:30:00+07:00',
+  ]);
+  assert.equal(new Set(slots.map(slot => slot.id)).size, 2);
+  const setup = { ...setupInput(slotsSaved.body), interviewers: [
+    { interviewerId: '3', positionIds: [positionId], availableSlotIds: [slots[1].id] },
+  ] };
+  const configured = await put(setup);
+  assert.equal(configured.status, 200);
+  assert.deepEqual(setupInput(configured.body), setup);
+  assert.equal((await request(item + '/publish', { method: 'POST', token: executive, body: form })).status, 200);
+  const selectable = await request(slotsPath, { token: applicant });
+  assert.equal(selectable.status, 200);
+  assert.deepEqual(selectable.body, { campaignId: id, durationMinutes: 30, items: slots });
+  const submission = submitForm({ position: positionId });
+  submission.set('availabilitySlotIds', slots[0].id);
+  submission.append('availabilitySlotIds', slots[1].id);
+  const applied = await request(applications, { method: 'POST', token: applicant, body: submission });
+  assert.equal(applied.status, 201);
+  const decision = await request(applied.location + '/screening', {
+    method: 'PATCH', token: executive, body: { screeningStatus: 'shortlisted' },
+  });
+  assert.equal(decision.status, 200);
+  const firstDraft = await request(schedule + '/generate', {
+    method: 'POST', token: executive, body: { date: '2026-11-10', startTime: '09:00', endTime: '10:00', durationMinutes: 30 },
+  });
+  assert.equal(firstDraft.status, 200);
+  assert.equal(firstDraft.body.rows.length, 1);
+  assert.deepEqual(firstDraft.body.rows[0].assignment, {
+    slotId: slots[1].id, startsAt: slots[1].startsAt, endsAt: slots[1].endsAt,
+    interviewerId: '3', interviewerName: 'interviewer', roomId: 'R02', roomName: 'Room 102', interviewId: null,
+  });
+  await start();
+  assert.deepEqual((await request(setupPath, { token: executive })).body, configured.body);
+  assert.deepEqual((await request(schedule, { token: executive })).body, firstDraft.body);
+  assert.equal((await put(setup)).status, 200);
+  assert.deepEqual((await request(schedule, { token: executive })).body, firstDraft.body);
+  const removed = await put({ ...setup, slots: [slots[1]] });
+  assert.equal(removed.status, 409);
+  assert.deepEqual(removed.body, { code: 'slots_in_use', message: 'An application uses one or more changed slots.',
+    fieldErrors: {}, details: { slotIds: [slots[0].id] } });
+  assert.deepEqual((await request(schedule, { token: executive })).body, firstDraft.body);
+  assert.equal((await put({ ...setup, roomIds: ['R01'] })).status, 200);
+  const reset = await request(schedule, { token: executive });
+  assert.equal(reset.body.state, 'not_generated');
+  assert.equal(reset.body.revision, firstDraft.body.revision + 1);
+  assert.equal(reset.body.savedRevision, null);
+  assert.deepEqual(reset.body.rows, []);
+  await request(item + '/close', { method: 'POST', token: executive });
+  assert.deepEqual((await request(slotsPath, { token: applicant })).body, selectable.body);
+});
+
+test('interview setup refuses overlapping slots and writes to a locked campaign', async t => {
+  const { request, executive, scoped } = await fixture(t, true);
+  const before = await request(setupPath, { token: executive });
+  assert.equal(before.status, 200);
+  const setup = setupInput(before.body);
+  const overlapping = { ...setup, slots: [...setup.slots, {
+    startsAt: '2026-11-10T09:10:00+07:00', endsAt: '2026-11-10T09:30:00+07:00',
+  }] };
+  expectValidation(await request(setupPath, { method: 'PUT', token: executive, body: overlapping }), {
+    'slots.2.startsAt': 'Club slots cannot overlap.', 'slots.1.startsAt': 'Club slots cannot overlap.',
+  });
+  assert.deepEqual((await request(setupPath, { token: executive })).body, before.body);
+  await scoped.query("UPDATE campaigns SET details = jsonb_set(details, '{locked}', 'true') WHERE id = $1", ['CF-2026']);
+  const locked = await request(setupPath, { method: 'PUT', token: executive, body: setup });
+  assert.equal(locked.status, 409);
+  assert.equal(locked.body.code, 'campaign_locked');
+  assert.deepEqual((await request(setupPath, { token: executive })).body, { ...before.body, locked: true });
 });
