@@ -347,3 +347,12 @@ Final package tracking: OpenSpec confirmed 27/30 tasks complete; only 2.3, 5.1 a
 - Changed: Contract commit `680c49e` documents Student B's rejected Communications application A03, next ID A04, and `APP_TODAY=2026-11-02T09:00:00+07:00`. It updates seed counts and ownership examples, preserves A01's note during screening, and documents JWTs, safe CV display names and per-file reseeding. Rules commit `23620da` adds the PA4 test-first process. Harness commit `1ae7b7c` records existing gates and runs, the rules timeline and historical incidents.
 - Rejected: Treating the published default seed as proof that an invalid publish leaves a draft unchanged. The future automated R1 test must create a draft through the API in an isolated database. The future `BACKEND.md` check will describe the refusal and unchanged published state demonstrable from the default seed and record the remaining grading question.
 - Checks: Codex used the course parser without sending requests. It parsed 68 HTTP/curl example pairs, found coverage of all 29 unchanged method/path pairs, and checked the ownership lists, counts, A04 workflow, A01 screening blocker and fixed timestamps. Git's whitespace check passed. Live PA4 verification and new CI evidence remain pending.
+
+### 2026-12-03 — Build and verify the backend foundation
+
+- Tool: Codex, Git, npm, Node 22 and a disposable PostgreSQL 17 cluster.
+- Asked for: Set up Express, schema, repeatable seed and backend quality gates, verify locally, and keep business endpoints and the GitHub push for later.
+- Kept: Existing PA3 commands, workflow job, mock fixtures and approved PA4 contract.
+- Changed: Committed the failing seed test in 35fa810, then the implementation in 403eab5. The PostgreSQL run caught malformed SQL in the initial ID default. Corrected the schema and reran the same test successfully. Shared formatting/lint and CI were committed separately in 9af86ca and 4176b38.
+- Rejected: Counting a missing database connection as a successful test or claiming a remote run. Started the disposable database in the same verification session and checked the actual result.
+- Checks: Node 22 locked install with scripts disabled, seed test (1/1), two seed commands and Express JSON 404 passed. Client and server formatting/lint, mock tests (8/8) and production build passed locally. See HARNESS.md for commands.
