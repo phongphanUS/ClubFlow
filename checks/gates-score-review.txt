@@ -1,0 +1,375 @@
+Local candidate 01cac8893ba98f7de76906bff60cdc8bce40f6f3 | 2026-12-04 | fresh local clone | offline npm installs | disposable PostgreSQL 17
+Client v24.11.1
+npm --prefix client ci
+
+added 20 packages, and audited 21 packages in 2s
+
+6 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+Exit 0
+npm --prefix client run format:check
+
+> clubflow-client@0.1.0 format:check
+> node scripts/quality.mjs format
+
+format check passed for 36 files.
+Exit 0
+npm --prefix client run lint
+
+> clubflow-client@0.1.0 lint
+> node scripts/quality.mjs lint
+
+lint check passed for 36 files.
+Exit 0
+npm --prefix client test
+
+> clubflow-client@0.1.0 test
+> node --test ../mock/mock.test.mjs
+
+✔ normal fixture, stable roles, PDF/CSV downloads and one-line logs (1903.5639ms)
+ℹ Normal public response: 190 ms
+✔ numbered demo logins preserve identity and reject a mismatched password (2198.9601ms)
+▶ restart preserves tokens, slow delays, error retains login, empty clears lists/counts
+  ✔ obtain token in normal mode and modify the seed copy (497.4421ms)
+  ✔ slow restart resets records without invalidating the token (2153.2947ms)
+  ℹ Slow detail response: 2015 ms
+  ✔ error responds with the shared 500 shape and sign-in still works (468.0829ms)
+  ✔ empty clears nested lists, aggregate counts and CSV rows (937.0895ms)
+✔ restart preserves tokens, slow delays, error retains login, empty clears lists/counts (4057.0445ms)
+✔ live-demo campaign starts empty and runs through real scheduling safeguards (5164.6175ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13474.1502
+Exit 0
+npm --prefix client run build
+
+> clubflow-client@0.1.0 build
+> vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+node_modules/react-router/dist/development/index.mjs (11:0): Module level directives cause errors when bundled, "use client" in "node_modules/react-router/dist/development/index.mjs" was ignored.
+✓ 54 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.45 kB │ gzip:  0.29 kB
+dist/assets/index-Bbt27DJq.css   19.03 kB │ gzip:  4.51 kB
+dist/assets/index-9ySJGoex.js   316.55 kB │ gzip: 96.27 kB
+✓ built in 1.14s
+Exit 0
+Server v22.23.5
+npm --prefix server ci --ignore-scripts
+
+added 93 packages, and audited 94 packages in 1s
+
+32 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+Exit 0
+npm --prefix server run format:check
+
+> clubflow-server@0.1.0 format:check
+> node ../client/scripts/quality.mjs format server
+
+format check passed for 20 files.
+Exit 0
+npm --prefix server run lint
+
+> clubflow-server@0.1.0 lint
+> node ../client/scripts/quality.mjs lint server
+
+lint check passed for 20 files.
+Exit 0
+npm --prefix server test
+
+> clubflow-server@0.1.0 test
+> node --env-file-if-exists=.env --test
+
+.env not found. Continuing without it.
+TAP version 13
+# .env not found. Continuing without it.
+# Subtest: login and me: exec@clubflow.test
+ok 1 - login and me: exec@clubflow.test
+  ---
+  duration_ms: 1489.9127
+  type: 'test'
+  ...
+# Subtest: login and me: 1
+ok 2 - login and me: 1
+  ---
+  duration_ms: 82.4579
+  type: 'test'
+  ...
+# Subtest: login and me: studenta@clubflow.test
+ok 3 - login and me: studenta@clubflow.test
+  ---
+  duration_ms: 74.9227
+  type: 'test'
+  ...
+# Subtest: login and me: 2
+ok 4 - login and me: 2
+  ---
+  duration_ms: 81.5668
+  type: 'test'
+  ...
+# Subtest: login and me: studentb@clubflow.test
+ok 5 - login and me: studentb@clubflow.test
+  ---
+  duration_ms: 77.1536
+  type: 'test'
+  ...
+# Subtest: login and me: content@clubflow.test
+ok 6 - login and me: content@clubflow.test
+  ---
+  duration_ms: 75.0606
+  type: 'test'
+  ...
+# Subtest: login and me: 3
+ok 7 - login and me: 3
+  ---
+  duration_ms: 72.715
+  type: 'test'
+  ...
+# Subtest: login and me: comms@clubflow.test
+ok 8 - login and me: comms@clubflow.test
+  ---
+  duration_ms: 75.7066
+  type: 'test'
+  ...
+# Subtest: login and me: 4
+ok 9 - login and me: 4
+  ---
+  duration_ms: 75.5275
+  type: 'test'
+  ...
+# Subtest: credential failures are indistinguishable
+ok 10 - credential failures are indistinguishable
+  ---
+  duration_ms: 151.0781
+  type: 'test'
+  ...
+# Subtest: caller-supplied role is refused
+ok 11 - caller-supplied role is refused
+  ---
+  duration_ms: 4.0541
+  type: 'test'
+  ...
+# Subtest: me rejects missing
+ok 12 - me rejects missing
+  ---
+  duration_ms: 2.1155
+  type: 'test'
+  ...
+# Subtest: me rejects malformed
+ok 13 - me rejects malformed
+  ---
+  duration_ms: 2.287
+  type: 'test'
+  ...
+# Subtest: me rejects invalid signature
+ok 14 - me rejects invalid signature
+  ---
+  duration_ms: 2.678
+  type: 'test'
+  ...
+# Subtest: me rejects modified payload
+ok 15 - me rejects modified payload
+  ---
+  duration_ms: 3.749
+  type: 'test'
+  ...
+# Subtest: me rejects expired
+ok 16 - me rejects expired
+  ---
+  duration_ms: 2.015
+  type: 'test'
+  ...
+# Subtest: me rejects unsigned
+ok 17 - me rejects unsigned
+  ---
+  duration_ms: 2.3391
+  type: 'test'
+  ...
+# Subtest: me rejects malformed Bearer
+ok 18 - me rejects malformed Bearer
+  ---
+  duration_ms: 2.1048
+  type: 'test'
+  ...
+# Subtest: S2 startup requires JWT_SECRET
+ok 19 - S2 startup requires JWT_SECRET
+  ---
+  duration_ms: 439.9637
+  type: 'test'
+  ...
+# Subtest: role middleware permits executive and refuses applicant
+ok 20 - role middleware permits executive and refuses applicant
+  ---
+  duration_ms: 167.1176
+  type: 'test'
+  ...
+# Subtest: signed JWTs pass through authentication and the executive role guard
+    # Subtest: changing an account role invalidates its previously issued JWT
+    ok 1 - changing an account role invalidates its previously issued JWT
+      ---
+      duration_ms: 8.0994
+      type: 'test'
+      ...
+    # Subtest: deleting an account invalidates its previously issued JWT
+    ok 2 - deleting an account invalidates its previously issued JWT
+      ---
+      duration_ms: 12.0218
+      type: 'test'
+      ...
+    1..2
+ok 21 - signed JWTs pass through authentication and the executive role guard
+  ---
+  duration_ms: 293.1919
+  type: 'test'
+  ...
+# .env not found. Continuing without it.
+# Subtest: R1 incomplete and invalid publication leave the persisted campaign in draft
+ok 22 - R1 incomplete and invalid publication leave the persisted campaign in draft
+  ---
+  duration_ms: 2071.8706
+  type: 'test'
+  ...
+# Subtest: campaign lifecycle persists edits, stable IDs, publication and early closure
+ok 23 - campaign lifecycle persists edits, stable IDs, publication and early closure
+  ---
+  duration_ms: 3342.3154
+  type: 'test'
+  ...
+# Subtest: campaign role, path, query and field validation return contract errors
+ok 24 - campaign role, path, query and field validation return contract errors
+  ---
+  duration_ms: 1582.8889
+  type: 'test'
+  ...
+# Subtest: concurrent creates persist only one draft
+ok 25 - concurrent creates persist only one draft
+  ---
+  duration_ms: 1100.9162
+  type: 'test'
+  ...
+# Subtest: default seed exposes published validation but has no path back to a draft
+ok 26 - default seed exposes published validation but has no path back to a draft
+  ---
+  duration_ms: 1637.0544
+  type: 'test'
+  ...
+# Subtest: R2 and S5 reject invalid submission fields and PDFs without storage changes
+ok 27 - R2 and S5 reject invalid submission fields and PDFs without storage changes
+  ---
+  duration_ms: 1483.4869
+  type: 'test'
+  ...
+# Subtest: R3 S4 S5 persist separate positions and isolate application detail and CVs
+ok 28 - R3 S4 S5 persist separate positions and isolate application detail and CVs
+  ---
+  duration_ms: 2745.9707
+  type: 'test'
+  ...
+# Subtest: R4 screens one application at a time and persists private notes and decisions
+ok 29 - R4 screens one application at a time and persists private notes and decisions
+  ---
+  duration_ms: 1955.2858
+  type: 'test'
+  ...
+# Subtest: R4 screening enforces authentication, validation and campaign lock
+ok 30 - R4 screening enforces authentication, validation and campaign lock
+  ---
+  duration_ms: 1551.9041
+  type: 'test'
+  ...
+# Subtest: R3 concurrent submissions create one row and PostgreSQL rejects a duplicate directly
+ok 31 - R3 concurrent submissions create one row and PostgreSQL rejects a duplicate directly
+  ---
+  duration_ms: 1585.5947
+  type: 'test'
+  ...
+# Subtest: R5 generates deterministic shortlist rows and persists their revision
+ok 32 - R5 generates deterministic shortlist rows and persists their revision
+  ---
+  duration_ms: 2186.1791
+  type: 'test'
+  ...
+# Subtest: R5 respects configured durations, qualifications, both availabilities and occupied rooms
+ok 33 - R5 respects configured durations, qualifications, both availabilities and occupied rooms
+  ---
+  duration_ms: 1813.3459
+  type: 'test'
+  ...
+# Subtest: interview setup drives application and schedule generation entirely through HTTP
+ok 34 - interview setup drives application and schedule generation entirely through HTTP
+  ---
+  duration_ms: 1783.0436
+  type: 'test'
+  ...
+# Subtest: interview setup refuses overlapping slots and writes to a locked campaign
+ok 35 - interview setup refuses overlapping slots and writes to a locked campaign
+  ---
+  duration_ms: 1592.9731
+  type: 'test'
+  ...
+# Subtest: R6 recalculates applicant, interviewer and room conflicts across the revisioned draft
+ok 36 - R6 recalculates applicant, interviewer and room conflicts across the revisioned draft
+  ---
+  duration_ms: 2000.764
+  type: 'test'
+  ...
+# Subtest: R7 blocks incomplete drafts then confirms atomically and locks invalidating writes
+ok 37 - R7 blocks incomplete drafts then confirms atomically and locks invalidating writes
+  ---
+  duration_ms: 2904.3634
+  type: 'test'
+  ...
+# Subtest: R8 assessments, independent results and owner notifications require confirmed assignments
+ok 38 - R8 assessments, independent results and owner notifications require confirmed assignments
+  ---
+  duration_ms: 2257.5956
+  type: 'test'
+  ...
+# Subtest: S1 treats quoted SQL inputs as data and allowlists list and CSV sorting
+ok 39 - S1 treats quoted SQL inputs as data and allowlists list and CSV sorting
+  ---
+  duration_ms: 1722.2788
+  type: 'test'
+  ...
+# Subtest: S3 serves same-origin API data and grants no cross-origin reads or Bearer preflight
+ok 40 - S3 serves same-origin API data and grants no cross-origin reads or Bearer preflight
+  ---
+  duration_ms: 1532.1431
+  type: 'test'
+  ...
+# Subtest: S4 keeps screening notes private across draft, confirmation and assessment
+ok 41 - S4 keeps screening notes private across draft, confirmation and assessment
+  ---
+  duration_ms: 1879.8912
+  type: 'test'
+  ...
+# .env not found. Continuing without it.
+# Subtest: seed command restores campaign, credentials, applications and CVs in isolation
+ok 42 - seed command restores campaign, credentials, applications and CVs in isolation
+  ---
+  duration_ms: 3760.9323
+  type: 'test'
+  ...
+1..42
+# tests 44
+# suites 0
+# pass 44
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 39007.5301
+Exit 0
