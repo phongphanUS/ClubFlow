@@ -453,3 +453,12 @@ Final package tracking: OpenSpec confirmed 27/30 tasks complete; only 2.3, 5.1 a
 - Changed: Added the R8 HTTP test at ee993a8 and implemented the routes and application projections at e4e4c3e. Assessment and publication writes use the existing campaign transaction. Publishing merges the result and notification into the same application row.
 - Rejected: Accepting assessments before confirmation, exposing drafts to applicants or delivering duplicate notices on concurrent publication.
 - Checks: The HTTP test failed with 404 on the missing interviewer listing and passed with the same assertions. Backend 41/41, PA3 mock 8/8, both format and lint gates and Vite build passed. Standard contract replay passed 68/68 across 29 endpoints. Strict per-file replay passed 64/64 JSON examples, including 26 workflow examples. Four successful PDF or CSV responses ran in standard mode. No post-checkpoint Actions run was claimed.
+
+### 2026-12-04 — Integrate the PA3 React client with PA4
+
+- Tool: Codex, Git, Node 22, PostgreSQL 17, Playwright 1.65.2, Microsoft Edge and the course contract checker.
+- Asked for: Connect the existing client to Express and verify the workflow and expired-session recovery in the real UI without changing the API contract.
+- Kept: Relative API requests, approved API examples and PA3 mock test behavior.
+- Changed: The browser check at d513fe6 first failed with 404 at the production entry point. Commit 07eee49 serves the built client on the Express origin. Commit 92d17f7 adds an expired-session notice and preserves the requested return route.
+- Rejected: Using the mock as evidence for the production UI. The test starts Express and provisions a disposable PostgreSQL schema. The sandboxed Edge launch failed with a crash-handler pipe error, so the browser check was rerun outside the sandbox.
+- Checks: The unchanged browser check passed against the production build using Express and PostgreSQL. Both format and lint gates passed, backend tests passed 41/41, PA3 mock tests passed 8/8 and Vite built. Standard contract replay passed 68/68 across 29 endpoints and per-file strict replay passed 64/64 JSON examples. All results for this stage are local.
