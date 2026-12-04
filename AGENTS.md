@@ -23,6 +23,6 @@
 
 ## Checks and delivery
 
-- Existing gates from the root are `npm --prefix client run format:check`, `npm --prefix client run lint`, `npm --prefix client test` and `npm --prefix client run build`. Document backend commands in `HARNESS.md` when they run. Use the same gate commands in CI and locally, and record real failures and fixes.
+- Match CI locally. For the client, use Node 24 with `npm --prefix client run format:check`, `npm --prefix client run lint`, `npm --prefix client test` and `npm --prefix client run build`. For the backend, use Node 22 and PostgreSQL 17 with `npm --prefix server run format:check`, `npm --prefix server run lint` and `npm --prefix server test`. See `HARNESS.md` for setup, run evidence and real failures.
 - Verify a clean install and offline `npm test` against an empty database. Reseed and restart before each contract file and `BACKEND.md` check. Rebuild `client/dist/`, walk C1–C11 on Express, and confirm data survives a server restart. Record only checks actually performed.
 - Keep evidence and self-assessments tied to files, commits or runs. The submission ZIP includes `.git` and `client/dist/` and excludes installed dependencies, `.env` and uploaded files. Pushing, publishing and Classroom submission require user authorization.
