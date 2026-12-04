@@ -53,6 +53,7 @@ function assignment(details, id) {
 function summary(row, campaign) {
   const { id, campaign_id, position_id, status, details } = row;
   const interview = assignment(campaign, id);
+  const outcome = details.result;
   return {
     id, campaignId: campaign_id, positionId: position_id,
     positionName: positionsFor(campaign).find(position => position.id === position_id).name,
@@ -61,14 +62,15 @@ function summary(row, campaign) {
       id: interview.id, startsAt: interview.startsAt, endsAt: interview.endsAt,
       roomId: interview.roomId, roomName: interview.roomName,
     } : null,
-    result: null,
+    result: outcome?.publishedAt ? { decision: outcome.decision, publishedAt: outcome.publishedAt } : null,
   };
 }
 
 function detail(row, campaign, executive = false) {
   const { student, motivation, availabilitySlotIds, cv, internalNote } = row.details;
   const common = { summary: summary(row, campaign), student, motivation, availabilitySlotIds, cv };
-  return executive ? { ...common, internalNote, assessment: null, resultDraft: null } : common;
+  return executive ? { ...common, internalNote, assessment: row.details.assessment ?? null,
+    resultDraft: row.details.result ?? null } : common;
 }
 
 function positive(fields, value, key, fallback, max = Number.MAX_SAFE_INTEGER) {
