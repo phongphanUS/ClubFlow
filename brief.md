@@ -152,3 +152,11 @@ Use the [project rules](AGENTS.md), [OpenSpec tasks](openspec/changes/clubflow-p
 > Draft separate English self-assessments: 10 PA4 criteria and 6 PA5 criteria, with justified scores and honest limitations. Preserve the existing PA3 report and avoid overwriting one assessment with the other.
 >
 > Follow the rubrics and actual Git evidence. Commit documentation changes separately. Report remaining gaps and proposed scores. Don't push, tag, or package yet.
+
+## PA5 dossier evidence request
+
+> Complete the PA5 dossier gaps first: gate evidence, verified AI self-review incidents, human approvals, and remaining HARNESS.md/AI-LOG.md details.
+>
+> Use only real Git, test, and CI evidence. Verify which automated gate caught the encoded-ID incident, and don't invent missing failures or approvals.
+>
+> Commit documentation changes separately. Report remaining blockers and the revised defensible PA5 score. Don't push or tag yet.
