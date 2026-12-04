@@ -126,3 +126,11 @@ Use the [project rules](AGENTS.md), [OpenSpec tasks](openspec/changes/clubflow-p
 > Cover applicant/interviewer/room conflicts, draft revisions, unassigned reasons, and confirmation blockers. Confirmation must require a closed campaign, reviewed applications, and a valid schedule. After confirmation, prevent changes that would invalidate the locked result, including interview setup changes.
 >
 > Follow AGENTS.md and test-first commits. Run regression and strict contract checks. Report commits, test results, and remaining blockers. Don't push.
+
+## PA4 R8 request
+
+> Implement the remaining interviewer listings, R8 assessments, Executive outcomes, and notifications according to the existing PA4 API contract.
+>
+> Enforce assigned-interviewer access, one assessment per assigned interview, independent outcomes per application, and correct applicant notifications. Verify authorization, persistence, and confirmed-schedule requirements.
+>
+> Follow AGENTS.md and test-first commits. Run backend/PA3 regression gates and strict contract checks. Report commits, test results, and blockers. Don't push.
