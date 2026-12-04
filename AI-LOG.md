@@ -462,3 +462,12 @@ Final package tracking: OpenSpec confirmed 27/30 tasks complete; only 2.3, 5.1 a
 - Changed: The browser check at d513fe6 first failed with 404 at the production entry point. Commit 07eee49 serves the built client on the Express origin. Commit 92d17f7 adds an expired-session notice and preserves the requested return route.
 - Rejected: Using the mock as evidence for the production UI. The test starts Express and provisions a disposable PostgreSQL schema. The sandboxed Edge launch failed with a crash-handler pipe error, so the browser check was rerun outside the sandbox.
 - Checks: The unchanged browser check passed against the production build using Express and PostgreSQL. Both format and lint gates passed, backend tests passed 41/41, PA3 mock tests passed 8/8 and Vite built. Standard contract replay passed 68/68 across 29 endpoints and per-file strict replay passed 64/64 JSON examples. All results for this stage are local.
+
+### 2026-12-04 — Prepare the PA4 grading guide and both assessment drafts
+
+- Tool: Codex, Git, Python, Node 22.23.5 and a disposable PostgreSQL 17 cluster.
+- Asked for: Complete the grading guide with R1–R8 and S1–S5 evidence, draft separate English assessments grounded in the rubrics and history, and commit the documents locally.
+- Kept: The PA3 assessment at its existing path, the earlier log and history, and the application code, fixtures, contract, tests and workflow.
+- Changed: `bc18631` documents the grader's setup, demo accounts, schema, lifecycle, CV handling, sign-in and HTTP replays. `d2419c9` and `bb4a592` propose 85/100 for PA4 and 73/100 for PA5, respectively.
+- Rejected: Treating the default published seed as a draft demonstration, treating late manual security probes as test-first evidence, or treating the earlier green checkpoint as a final CI run.
+- Checks: Checked rubric row counts and score arithmetic, linked test labels and document targets, and Git whitespace. The existing backend suite passed 41/41 on an empty disposable PostgreSQL 17 database. After seeding, direct HTTP probes passed for R2 validation, S1 login and filters, S3 origin handling, and S5 file rejection, generated name and exact download bytes. An S2 startup without `JWT_SECRET` exited 1 with the expected error. The final clean-copy marking walk, PA5 gate transcript, Actions screenshot, and final tag remain pending.
