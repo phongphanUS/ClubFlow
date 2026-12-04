@@ -47,6 +47,28 @@ The last full recorded local replay passed 68/68 examples across 29 endpoints. F
 
 Build the client first, make Playwright available to Node, and set `DATABASE_URL` to a disposable PostgreSQL database with permission to create schemas. Run `node checks/pa4-production-ui.mjs` from the repository root. The script defaults to headless Microsoft Edge. Set `CLUBFLOW_BROWSER_CHANNEL` to use a different installed Playwright browser channel. It starts Express with a temporary schema and upload directory and verifies login, application upload and CV access, screening, schedule generation and confirmation, assessment, result release, notification, and expired JWT recovery. For the full marking walk, also follow C1–C11 in the grader's static/proxy setup and stop and restart Express without reseeding to check the data created during the walk. Use the isolated R1 test for creating a draft from an empty campaign store. [Browser test](checks/pa4-production-ui.mjs) · [Frontend routes](FRONTEND.md#routes)
 
+### Grader-style browser rehearsal
+
+Run `npm --prefix client run build` and make Playwright available to Node. Set `DATABASE_URL` to a disposable PostgreSQL 17 database that permits creating schemas. With Node 22, run:
+
+```sh
+node checks/pa4-grader-rehearsal.mjs
+```
+
+The script starts Vite Preview on one loopback port to serve the production build and proxy `/api` to Express on another. It blocks external browser requests. It first loads the normal seed for the public page and sign-in checks. Since the published seed occupies the single campaign slot, it then switches to an isolated empty campaign schema with only fictional accounts and the room catalog provisioned. The browser creates all campaigns, setup, applications, schedules, assessments and results in that schema through Express. The default seed and API remain unchanged. The script stops Express, starts it on the same schema and upload directory without reseeding, and rotates the test JWT secret to reproduce the marking session check. Set `CLUBFLOW_BROWSER_CHANNEL` to use an installed Playwright browser other than the default Microsoft Edge.
+
+| Check | Observed result |
+| --- | --- |
+| C1–C2 | The seeded campaign and public position details rendered. Apply redirected to sign-in. A real failed login showed the documented error, and sign-in restored the protected route. Role redirect and sign-out worked. |
+| C3–C4 | An Executive created and previewed a draft, saw missing-field, quota, date and overlapping-slot validation, and published the corrected form. The API also rejected incomplete publication with 400 and preserved the draft. Slots, qualifications, availability, both rooms and the 20-minute duration were saved through the UI. |
+| C5–C6 | Student A submitted separate PDF applications for Content and Communications. Duplicate submission opened the existing application. A filled form in another tab received the closed-state refusal and kept its input and selected PDF. Student B could access only their own application. |
+| C7 | Search, filter, sort, pagination and CSV export worked. The Executive retrieved the exact uploaded PDF bytes and screened each application separately. The private note stayed on its original application. |
+| C8–C9 | A narrow draft showed the unassigned reason. Confirmation named outstanding screening and assignment blockers and explained that applications were open. The manual 09:00–09:20 edit displayed applicant, interviewer and room overlaps on both rows. Confirmation returned 409 with both IDs. Resolving and saving allowed confirmation. Campaign and interview setup then rendered read-only. |
+| C10–C11 | Both assigned interviewers could open their assigned applicants' CVs. A repeat assessment from a stale browser tab was refused. The two applications progressed independently from private drafts to published Pass and Fail results with one notification per result for the owner. |
+| Restart | Without reseeding, the confirmed schedule, screening note, uploaded PDF bytes, assessment, published results and notifications were still available. The old JWT returned 401, the browser showed the sign-in message and a new sign-in restored the requested application. The run had zero browser page errors and zero external page requests. |
+
+This rehearsal used headless Edge on Windows and the grader's static/proxy topology. The course-operated grading container remains unverified. [Rehearsal script](checks/pa4-grader-rehearsal.mjs) · [Recorded output](checks/pa4-grader-rehearsal.txt)
+
 ## Demo accounts
 
 These credentials belong to fictional fixtures.
@@ -254,4 +276,4 @@ The workflow follows the final project brief and approved course API contract. I
 
 - The default-seed manual R1 replay checks refusal and unchanged published state. Draft preservation is covered by the isolated R1 HTTP test. The rubric's default-seed replay cannot demonstrate both in the same fixture.
 - S1 and S3 have manual checks and source evidence but no dedicated named HTTP integration tests. Some S4 and S5 coverage shares test names with R2 and R3.
-- The full fresh-copy marking rehearsal, including the static/proxy C1–C11 walk and persistence after restarting Express, is still pending. The production browser workflow and separate persistence tests already run are recorded in [HARNESS.md](HARNESS.md).
+- The grader-style C1–C11 walk and restart verification passed as recorded above. The combined final clean-copy rehearsal of the full contract, guide and browser walk in the marking environment is still pending.
