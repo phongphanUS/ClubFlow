@@ -915,3 +915,141 @@ test('R8 assessments, independent results and owner notifications require confir
   ]);
   assert.deepEqual((await request(notifications,{token:otherApplicant})).body,{items:[]});
 });
+
+test('S1 treats quoted SQL inputs as data and allowlists list and CSV sorting', async t => {
+  const { request, fetchRoute, executive } = await fixture(t, true);
+  const list = query => request(applications + query, { token: executive });
+  const before = await list('');
+  assert.equal(before.status, 200);
+  assert.equal(before.body.pagination.totalItems, 3);
+  const login = await request('/api/auth/login', {
+    method: 'POST', body: { email: "o'brien@clubflow.test", password: '1' },
+  });
+  assert.equal(login.status, 401);
+  assert.deepEqual(login.body, {
+    code: 'invalid_credentials', message: 'Email or password is incorrect.', fieldErrors: {}, details: {},
+  });
+  const password = await request('/api/auth/login', {
+    method: 'POST', body: { email: '1', password: "O'Brien" },
+  });
+  assert.deepEqual(password, login);
+  const literal = await list('?' + new URLSearchParams({ q: "O'Brien" }));
+  assert.equal(literal.status, 200);
+  assert.equal(literal.body.pagination.totalItems, 0);
+  assert.deepEqual(literal.body.items, []);
+  for (const [order, expected] of [['asc', ['A02', 'A03', 'A01']], ['desc', ['A01', 'A02', 'A03']]]) {
+    const sorted = await list('?sort=positionName&order=' + order);
+    assert.equal(sorted.status, 200);
+    assert.deepEqual(sorted.body.items.map(row => row.id), expected);
+  }
+  for (const suffix of ['', '.csv']) {
+    for (const [key, value] of [
+      ['positionId', "O'Brien"], ['status', "O'Brien"], ['sort', 'lower(positionName)'],
+      ['sort', 'internalNote'], ['order', 'desc nulls last'],
+    ]) {
+      const refused = await list(suffix + '?' + new URLSearchParams({ [key]: value }));
+      expectValidation(refused, { [key]: 'Choose a valid value.' });
+    }
+  }
+  const csv = await fetchRoute(applications + '.csv?sort=positionName&order=asc', {
+    headers: { authorization: 'Bearer ' + executive },
+  });
+  assert.equal(csv.status, 200);
+  assert.deepEqual((await csv.text()).trimEnd().split('\r\n').slice(1).map(line => line.split(',')[0]), ['A02', 'A03', 'A01']);
+  assert.deepEqual(await list(''), before);
+});
+
+test('S3 serves same-origin API data and grants no cross-origin reads or Bearer preflight', async t => {
+  const { fetchRoute, executive } = await fixture(t, true);
+  const route = '/api/auth/me';
+  const authorization = 'Bearer ' + executive;
+  const sameOrigin = await fetchRoute(route, { headers: { authorization } });
+  assert.equal(sameOrigin.status, 200);
+  const identity = await sameOrigin.json();
+  assert.equal(identity.user.role, 'executive');
+  const origin = 'https://untrusted.example';
+  const crossOrigin = await fetchRoute(route, { headers: { authorization, origin } });
+  assert.equal(crossOrigin.status, 200);
+  assert.deepEqual(await crossOrigin.json(), identity);
+  const preflight = await fetchRoute(route, { method: 'OPTIONS', headers: {
+    origin, 'access-control-request-method': 'GET', 'access-control-request-headers': 'authorization',
+  } });
+  const publicRead = await fetchRoute(path + '/current', { headers: { origin } });
+  assert.equal(publicRead.status, 200);
+  assert.equal((await publicRead.json()).campaign.id, 'CF-2026');
+  for (const response of [publicRead, crossOrigin, preflight]) {
+    assert.equal(response.headers.get('access-control-allow-origin'), null);
+    assert.equal(response.headers.get('access-control-allow-credentials'), null);
+  }
+  assert.equal(preflight.headers.get('access-control-allow-headers'), null);
+  await preflight.arrayBuffer();
+});
+
+test('S4 keeps screening notes private across draft, confirmation and assessment', async t => {
+  const { request, executive, interviewer, applicant, fetchRoute } = await fixture(t, true);
+  const login = await request('/api/auth/login', { method: 'POST', body: { email: '4', password: '4' } });
+  assert.equal(login.status, 200);
+  const second = login.body.token;
+  const detail = '/api/applications/A01';
+  const note = 'Seed screening note for A01.';
+  const other = await studentB(request);
+  const write = (route, body, method = 'POST') => request(route, { method, token: executive, body });
+  const pdf = await readFile(new URL('../../mock/data/sample-cv.pdf', import.meta.url));
+  assert.equal((await write(item + '/close')).status, 200);
+  assert.equal((await write(detail + '/screening', { screeningStatus: 'shortlisted' }, 'PATCH')).status, 200);
+  const draft = await write(schedule + '/generate', settings);
+  assert.equal(draft.status, 200);
+  const denied = await request(schedule + '/confirm', {
+    method: 'POST', token: applicant, body: { revision: draft.body.revision },
+  });
+  assert.equal(denied.status, 403);
+  assert.equal(denied.body.code, 'forbidden');
+  assert.deepEqual((await request(schedule, { token: executive })).body, draft.body);
+  for (const phase of ['draft', 'confirmed', 'assessed']) {
+    if (phase === 'confirmed') assert.equal((await write(schedule + '/confirm', { revision: draft.body.revision })).status, 200);
+    if (phase === 'assessed') {
+      const assessment = await request('/api/interviews/V-A01/assessment', {
+        method: 'POST', token: interviewer, body: { rating: 4, feedback: 'Review complete' },
+      });
+      assert.equal(assessment.status, 201);
+    }
+    const privileged = await request(detail, { token: executive });
+    assert.equal(privileged.status, 200);
+    assert.equal(privileged.body.application.internalNote, note);
+    for (const [token, route, status] of [
+      ...[applicant, interviewer, second].flatMap(token => [[token, path + '/current', 200], [token, '/api/auth/me', 200]]),
+      [applicant, slotsPath, 200], [applicant, '/api/applications/A02', 200], [other, '/api/applications/A03', 200],
+      [applicant, detail, 200], [other, detail, 404], [applicant, applications, 200], [other, applications, 200],
+      [applicant, '/api/me/notifications', 200], [other, '/api/me/notifications', 200],
+      [interviewer, detail, 403], [second, detail, 403], [interviewer, applications, 403], [second, applications, 403],
+      [applicant, applications + '.csv', 403], [interviewer, applications + '.csv', 403],
+      [interviewer, '/api/me/interviews', 200], [second, '/api/me/interviews', 200],
+    ]) {
+      const response = await request(route, { token });
+      assert.equal(response.status, status, phase + ' ' + route);
+      const json = JSON.stringify(response.body);
+      assert.equal(json.includes('"internalNote"'), false);
+      assert.equal(json.includes(note), false);
+      if (route === applications && status === 200) {
+        assert.deepEqual(response.body.items.map(row => row.id).sort(), token === applicant ? ['A01', 'A02'] : ['A03']);
+      }
+      if (route === '/api/me/interviews') {
+        const expected = token === interviewer ? 'A01' : 'A02';
+        assert.deepEqual(response.body.items.map(row => row.applicationId), phase === 'draft' ? [] : [expected]);
+      }
+    }
+    for (const [token, id, status] of [
+      [interviewer, 'A01', phase === 'draft' ? 404 : 200], [second, 'A02', phase === 'draft' ? 404 : 200],
+      [second, 'A01', 404], [interviewer, 'A02', 404], [applicant, 'A01', 403],
+    ]) {
+      const response = await fetchRoute('/api/applications/' + id + '/cv', { headers: { authorization: 'Bearer ' + token } });
+      assert.equal(response.status, status, phase + ' CV');
+      const bytes = Buffer.from(await response.arrayBuffer());
+      assert.equal(bytes.includes(note), false);
+      if (status === 200) {
+        assert.equal(response.headers.get('content-type'), 'application/pdf');
+        assert.deepEqual(bytes, pdf);
+      }
+    }
+  }
+});
