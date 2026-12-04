@@ -1,4 +1,6 @@
 import express from 'express';
+import { extname } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { database, required } from './database.js';
 
 import { authRouter, handleError } from './auth.js';
@@ -22,6 +24,15 @@ app.use('/api', interviewResultsRouter(pool, secret));
 app.use('/api', (req, res) => res.status(404).json({
   code: 'not_found', message: 'The requested resource was not found.', fieldErrors: {}, details: {},
 }));
+
+const frontend = new URL('../../client/dist/', import.meta.url);
+app.use(express.static(fileURLToPath(frontend)));
+app.get('/{*route}', (req, res, next) => {
+  if (!req.accepts('html') || extname(req.path) || req.path.startsWith('/assets/')) return next();
+  res.sendFile(fileURLToPath(new URL('index.html', frontend)), error => {
+    if (error) next(error.code === 'ENOENT' ? undefined : error);
+  });
+});
 app.use(handleError);
 const server = app.listen(Number(required('PORT')));
 for (const signal of ['SIGINT', 'SIGTERM']) {
