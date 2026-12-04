@@ -1,0 +1,22 @@
+PA4 grader-style browser rehearsal | 2026-12-04 (Asia/Saigon)
+Application source at b6c499eaad57af990da7e20972e58c3d2cd203a2
+Node v22.23.5; postgres (PostgreSQL) 17.12
+Playwright 1.65.2; headless Microsoft Edge
+node checks/pa4-grader-rehearsal.mjs
+  ➜  Local:   http://127.0.0.1:56575/
+PASS C1 default seed, public detail and protected Apply
+PASS C2 real rejected credentials, role redirect, sign-out and protected return
+PASS C3 create, preview, reject invalid publication and publish
+PASS C4 save slots, duration, rooms and interviewer eligibility through HTTP
+PASS C5 apply twice, inline validation, real PDF uploads and duplicate recovery
+PASS C6 application ownership and distinct positions
+PASS C7 search, filters, pagination, CSV, PDF bytes and independent screening
+PASS C8 narrow draft and C9 open, incomplete and unassigned blockers
+PASS C5 server closure refusal retains a filled form
+PASS C8 all three visible overlaps, resolve, save and export
+PASS C9 confirm valid schedule and verify read-only campaign and setup
+PASS C10 assigned CV and assessment, accepted once and blocked on a stale tab
+PASS C11 private drafts, independent Pass and Fail publication, and owner notifications
+PASS Restart Express without reseeding, rotate JWT secret and verify persisted workflow
+PA4 grader-style rehearsal passed through Vite preview and Express. Live applications: A04, A05, A06
+Exit 0
