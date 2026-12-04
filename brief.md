@@ -160,3 +160,11 @@ Use the [project rules](AGENTS.md), [OpenSpec tasks](openspec/changes/clubflow-p
 > Use only real Git, test, and CI evidence. Verify which automated gate caught the encoded-ID incident, and don't invent missing failures or approvals.
 >
 > Commit documentation changes separately. Report remaining blockers and the revised defensible PA5 score. Don't push or tag yet.
+
+## PA4 final browser rehearsal request
+
+> Run the final PA4 grader-style browser rehearsal against production React + Express + PostgreSQL.
+>
+> Cover C1–C11, campaign setup, validation errors, visible scheduling conflicts, confirmation blockers, completed workflow, and persistence after restart.
+>
+> Use a disposable database. Record actual pass/fail results and fix only confirmed blockers. Follow AGENTS.md and report commits and remaining gaps. Don't push, tag, or package yet.
