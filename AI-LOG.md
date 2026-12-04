@@ -337,6 +337,14 @@ Final package tracking: OpenSpec confirmed 27/30 tasks complete; only 2.3, 5.1 a
 - **Rejected** Reusing the previous ZIP because its bundle predated the revised navigation and its mock accepted only three numbered logins.
 - **Checks** Codex reran C1–C11 across 84 viewport cases and tested all four numbered logins, the three protected-route cases, and recovery across 16 data routes. The mock suite passed 8/8 and the lecturer checker passed 67/67 examples for 29 operations. Nu Html Checker reported zero errors in 23 rendered documents. [Acceptance evidence](checks/pa3-acceptance.md)
 
+### 2026-11-30 — Clean the workspace and export the milestone logs
+
+- **Tool** Codex, Git, and Python.
+- **Asked for (original Vietnamese excerpt)** “những gì của PA2 nhưng k cần đến nữa có thể xóa đi.” The full request is in `brief.md`.
+- **Changed** Moved retired PA2 prototype files and local evidence to a verified local archive. Their committed versions are available at `ffcdced`. Exported separate PA2 and PA3 reading copies alongside the submission ZIP.
+- **Rejected** Replacing the combined log in the submission with separate files. The rubric calls for `AI-LOG.md` with PA2 entries above `## PA#3`.
+- **Checks** Codex compared the archived copies with their originals before removing them from the working folder. The PA2 direct-file verification items remain open.
+
 ## PA#4
 
 ### 2026-12-03 — Update the PA4 contract and start the harness dossier
