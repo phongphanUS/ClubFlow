@@ -142,3 +142,13 @@ Use the [project rules](AGENTS.md), [OpenSpec tasks](openspec/changes/clubflow-p
 > Verify login, application submission/CV, screening, scheduling, assessments, and results through the real UI. Handle expired sessions with a clear sign-in message and ensure production does not depend on the mock server.
 >
 > Follow AGENTS.md, run relevant gates, and report blockers, test results, and commits. Don't push yet.
+
+## PA4 and PA5 grading documentation request
+
+> Complete the PA4/PA5 P0 documentation first.
+>
+> Finish BACKEND.md with all rubric-required grading instructions and R1–R8/S1–S5 evidence.
+>
+> Draft separate English self-assessments: 10 PA4 criteria and 6 PA5 criteria, with justified scores and honest limitations. Preserve the existing PA3 report and avoid overwriting one assessment with the other.
+>
+> Follow the rubrics and actual Git evidence. Commit documentation changes separately. Report remaining gaps and proposed scores. Don't push, tag, or package yet.
