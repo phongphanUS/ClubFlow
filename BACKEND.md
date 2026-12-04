@@ -279,3 +279,15 @@ The workflow follows the final project brief and approved course API contract. I
 - The default-seed manual R1 replay checks refusal and unchanged published state. Draft preservation is covered by the isolated R1 HTTP test. The rubric's default-seed replay cannot demonstrate both in the same fixture.
 - The S1, S3 and three-phase S4 tests in `c3bf55a` passed on existing behavior. They provide late regression coverage. The S1 inputs are representative. The complete rubric input matrix has no recorded replay. S5 coverage shares test names with R2 and R3.
 - The grader-style C1–C11 walk and restart verification passed as recorded above. The combined final clean-copy rehearsal of the full contract, guide and browser walk in the marking environment is still pending.
+
+### Original test files on the current server
+
+On 2026-12-04 we extracted the first Git version of each backend test file. We compared each extracted file's `git hash-object --no-filters` output with its Git blob ID, placed the three copies together one directory below `server/` to preserve their import paths, and ran Node 22's `--test` on those files against the implementation at `d266f9c` and a new PostgreSQL 17 cluster. All 26 passed in 11.85 seconds with zero skips. This checks the rubric's original-file replay separately from the current 44-test suite.
+
+| Original file | Commit | Verified Git blob |
+| --- | --- | --- |
+| `server/test/foundation.test.js` | `35fa810` | `4eb18883e0dcf0b02a722ae50b913deee9c08b64` |
+| `server/test/auth.test.js` | `90b8a82` | `51d619c536df8a471f6dc4f0912385a813e4b2d5` |
+| `server/test/campaigns.test.js` | `007eb60` | `9f52507e157d9c7daeaf6f1564b1b25060c7ee7f` |
+
+The late S1, S3 and S4 regressions have their own history at `c3bf55a`. The original-file replay does not change when any test was written.
