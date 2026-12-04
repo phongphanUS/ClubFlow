@@ -5,42 +5,58 @@
 | Member | Student ID | Work recorded so far |
 | --- | --- | --- |
 | Phan Tuấn Phong | 24127099 | PA2 prototype and PA3 API contract, mock, frontend and gates. See `c3acdf1`, `f807725`, `50e6bfe`, `8398267` and `a2ac631`. |
-| Nguyễn Kim Thiên Phước | 24127510 | Took over PA4 and PA5. Approved the PA4 seed and directed the API and harness handoff recorded in `680c49e` and `23620da`. |
+| Nguyễn Kim Thiên Phước | 24127510 | PA4 API, Express/PostgreSQL implementation, security and production React integration. PA5 gate verification and dossier. See `680c49e`, `b70c638`, `e4e4c3e`, `07eee49` and the PA5 AI log. |
 
 ## Gates
 
-| Gate | Tool | Command from the root | Where it runs | Added in | Failure evidence |
-| --- | --- | --- | --- | --- | --- |
-| Source formatting | Local Node script | `npm --prefix client run format:check` | Local and Actions | `a2ac631` | Pending |
-| Source lint | Local Node script and `node --check` | `npm --prefix client run lint` | Local and Actions | `a2ac631` | Pending |
-| Mock HTTP integration | Node test runner | `npm --prefix client test` | Local and Actions | Tests in `50e6bfe`, shared command and Actions in `a2ac631` | Pending |
-| Production build | Vite | `npm --prefix client run build` | Local and Actions | Build command in `8398267`, Actions in `a2ac631` | Pending |
+All seven commands run locally and on every push in [ClubFlow checks](.github/workflows/clubflow-checks.yml). The workflow also runs on pull requests and manual dispatch.
 
-GitHub Actions returned four successful PA3 push runs for the commits inspected from `a2ac631` through `ffcdced`. [First successful run](https://github.com/phongphanUS/ClubFlow/actions/runs/46287951920) · [PA3 head run](https://github.com/phongphanUS/ClubFlow/actions/runs/46298389905) · [Recorded local output and CI commands](checks/pa3-ci.md)
+| Gate | Tool and check | Command from the root | Local and CI job | Added in | Verified failure and recovery |
+| --- | --- | --- | --- | --- | --- |
+| Client format | Shared Node quality script checks indentation, trailing whitespace and the final newline. | `npm --prefix client run format:check` | Node 24, `gates` | `a2ac631` | Controlled challenge at the candidate source snapshot. Trailing whitespace in `client/src/api.js` produced exit 1. Restoring the file returned exit 0. |
+| Client lint | Shared Node quality script checks module syntax, JSON and browser import boundaries. | `npm --prefix client run lint` | Node 24, `gates` | `a2ac631` | Controlled challenge at the candidate source snapshot. Invalid JavaScript in `client/src/api.js` produced exit 1. Restoration returned exit 0. |
+| PA3 mock HTTP integration | Node test runner exercises fixture modes, role access, downloads and the recruitment workflow. | `npm --prefix client test` | Node 24, `gates` | Tests in `50e6bfe`, command and CI in `a2ac631` | Controlled challenge at the candidate source snapshot. An intentional error in the mock test module produced exit 1. The restored suite passed 8/8. |
+| Production build | Vite compiles the React and JSX sources into the browser bundle. | `npm --prefix client run build` | Node 24, `gates` | Build in `8398267`, CI in `a2ac631` | Controlled challenge at the candidate source snapshot. Invalid JSX module syntax in `client/src/main.jsx` failed the transform. The restored build passed. |
+| Backend format | Shared Node quality script checks server, test and shared source formatting. | `npm --prefix server run format:check` | Node 22, `backend` | `9af86ca`, CI in `4176b38` | Controlled challenge at the candidate source snapshot. Trailing whitespace in `server/src/database.js` produced exit 1. Restoration returned exit 0. |
+| Backend lint | Shared Node quality script checks server JavaScript syntax and JSON. | `npm --prefix server run lint` | Node 22, `backend` | `9af86ca`, CI in `4176b38` | Controlled challenge at the candidate source snapshot. Invalid JavaScript in `server/src/database.js` produced exit 1. Restoration returned exit 0. |
+| Backend HTTP and PostgreSQL integration | Node test runner exercises seeded data, auth, lifecycle rules, upload and interview access against Express and PostgreSQL 17. | `npm --prefix server test` | Node 22 and PostgreSQL 17, `backend` | Seed test in `35fa810`, command in `9af86ca`, CI in `4176b38` | Actual application regression. The malformed-ID check in `0b366ae` expected 400 and got 500. `1f88739` fixed it without touching `server/test`. See Self-review. |
+
+The controlled challenges were run during this audit on an isolated source copy. The changes were restored and each command rerun. They show that the gates can fail. A historical project failure is verified for the backend integration gate. Sources for historical failures of the other six gates remain unverified. [Candidate gate transcript](checks/gates-candidate.txt) · [Historical replay and controlled challenges](checks/gates-failure-replay.txt)
+
+### Verified CI
+
+| Milestone | Pushed commit | Verified run and jobs |
+| --- | --- | --- |
+| PA3 initial gates | `a2ac631` | [Run 46287951920](https://github.com/phongphanUS/ClubFlow/actions/runs/46287951920). The `gates` job passed. |
+| PA3 handoff | `ffcdced` | [Run 46298389905](https://github.com/phongphanUS/ClubFlow/actions/runs/46298389905). The `gates` job passed. |
+| PA4 screening checkpoint | `e12e808` | [Run 47180511014](https://github.com/phongphanUS/ClubFlow/actions/runs/47180511014). Both the `gates` and `backend` jobs passed. |
+
+The Actions connector returned no push runs for `0b366ae`, `1f88739`, or pre-audit `e61a456`. The Actions connector reported `e12e808` as remote `master`. The inspected runs are green. A red Actions run has yet to be verified. The Actions page timed out during the screenshot attempt, so `checks/ci-runs.png` remains pending. [Actions history](https://github.com/phongphanUS/ClubFlow/actions) · [PA3 run notes](checks/pa3-ci.md)
 
 ## How to run
 
-For the existing gates, use Node 24 to match the current workflow. From a clean checkout, run `npm --prefix client ci` from the root, then run each command above. The workflow runs on pushes, pull requests and manual dispatch. [Actions history](https://github.com/phongphanUS/ClubFlow/actions)
+From a fresh copy, use Node 24 for the client. From the repository root, run:
 
-For PA4 use Node 22 and a dedicated PostgreSQL 17 database. Run `npm --prefix server ci --ignore-scripts`, copy `server/.env.example` to `server/.env`, set `DATABASE_URL` and supply a private `JWT_SECRET`. The database user needs permission to create tables and test schemas. The seed replaces ClubFlow fixture rows. Use `npm --prefix server run seed` and `npm --prefix server start` from the repository root.
+```sh
+npm --prefix client ci
+npm --prefix client run format:check
+npm --prefix client run lint
+npm --prefix client test
+npm --prefix client run build
+```
 
-| Backend gate | Command from the root | Added in | Local evidence on December 3 |
-| --- | --- | --- | --- |
-| Shared formatter | `npm --prefix server run format:check` | `9af86ca` | Passed for 8 files. Failure evidence pending. |
-| Shared lint and syntax checks | `npm --prefix server run lint` | `9af86ca` | Passed for 8 files. Failure evidence pending. |
-| PostgreSQL seed integration | `npm --prefix server test` | `35fa810` | Failed before the seed existed. Passed at `403eab5` after a schema syntax correction. |
+Switch to Node 22 for the backend and start a disposable PostgreSQL 17 database. Use a database user that can create test schemas. Copy `server/.env.example` to `server/.env` and set `DATABASE_URL`. For the tests, a shell-provided `DATABASE_URL` works as well. The test suite sets process-local secrets for its Express children. For manual startup or grading, supply a private `JWT_SECRET` and keep the example `PORT`, `UPLOAD_DIR`, and `APP_TODAY` unless using a different disposable port or directory.
 
-All three commands are configured in the push workflow at `4176b38`. Local verification used Node 22.23.5 and PostgreSQL 17.12. The clean install, two consecutive seeds and Express JSON 404 smoke check passed. Client format and lint passed for 33 files, mock tests passed 8/8, and Vite built successfully. Remote backend CI, business contract checks and final-tag evidence remain pending.
+```sh
+npm --prefix server ci --ignore-scripts
+npm --prefix server run format:check
+npm --prefix server run lint
+npm --prefix server test
+```
 
-The expanded integration test in `8ac3bfb` runs the seed command in a disposable schema with a temporary upload directory. It checks campaign state and setup, hashed credentials, application ownership and status, CV filenames and bytes, and A04 allocation after reseeding. It also verifies that a foreign key from an unlisted table blocks the reset while preserving the dependent row. Workflow commit `decd6a0` runs this test against the disposable PostgreSQL 17 service. The job runs the seed through the test only. The workflow YAML, commands and PostgreSQL wiring were checked locally. Remote execution is pending.
+The backend test gate starts from an empty database and creates fixtures in disposable schemas and upload directories. The seed CLI test in `8ac3bfb` also covers repeatability and an unlisted foreign-key dependency. The tracked workflow runs this isolated test at `decd6a0`. For manual API replays, see [BACKEND.md](BACKEND.md#how-to-run-it). Reseeding replaces the listed ClubFlow rows and refreshes the preview file. Use a disposable database and upload directory.
 
-Run the manual seed against a disposable development or grading database. Its transaction truncates every row in the listed ClubFlow tables, resets the application sequence and inserts the fixtures. Keep the truncation list explicit. When a future ClubFlow table adds a foreign key to a listed table, decide whether it belongs in the reset and update the same transaction and test. PostgreSQL rejects a reset with an unlisted foreign-key dependency. The preview file is refreshed before the database transaction, so database rollback cannot roll back that file write. Other upload filenames are outside the seed's cleanup scope.
-
-Express startup requires `JWT_SECRET`. The authentication integration suite generates a fresh test-only secret for its spawned server and provisions accounts in a disposable PostgreSQL schema. The existing backend test command discovers this suite automatically.
-
-On December 4, local `npm --prefix server test` at `90b8a82` recorded 19 failures and two passes. The HTTP requests reached Express and received 404 for the missing auth routes. The role-guard test also found the middleware module missing. The existing seed and missing-secret startup checks passed. At `b70c638`, all 21 tests passed on Node 22 and PostgreSQL 17 after a clean `npm ci --ignore-scripts`. The test tree matched the red commit. This evidence covers authentication and role middleware. Resource ownership (S4) remains pending.
-
-The follow-up test commit `6da4bc9` exercised the chained middleware over HTTP using tokens issued by `/api/auth/login`. It verified an executive success, an applicant 403, and 401 responses after a role change or account deletion. All 24 backend tests passed before and after the helper extraction in `3688019`. Node 22.23.5 installed the lockfile with lifecycle scripts disabled and resolved `jsonwebtoken@9.0.3`. Commit `e10328e` added the shared module to both quality gates. This verification was local.
+The candidate transcript records the commands on a fresh export of tracked source with a cache populated from the lockfile tarballs. A fresh copy of the agreed `final` commit and `checks/gates-final.txt` are still required for submission. [Candidate transcript](checks/gates-candidate.txt) · [Actions history](https://github.com/phongphanUS/ClubFlow/actions)
 
 ## Rules file timeline
 
@@ -50,43 +66,56 @@ The follow-up test commit `6da4bc9` exercised the chained middleware over HTTP u
 | 2026-11-08 | `2a07523` | Added staged review, plain HTML/CSS, and the no-JavaScript interaction contract. | The user corrected the assistant for starting setup before review, then requested step-by-step OpenSpec work. See the PA2 AI log and this commit. |
 | 2026-11-29 | `7ded8eb` | Moved the active scope to PA3 and required contract approval before mock and client work. | PA3 endpoint inventory review and contract checkpoint. See the PA3 AI log and `f807725`. |
 | 2026-12-03 | `23620da` | Added PA4 seed and clock rules, separate red test commits, positive controls, and review of the `server/test` diff. | The PA4 test-first rubric and the approved seed and contract handoff in `680c49e`. See the PA4 AI log. |
+| 2026-12-04 | `995b1ac` | Aligned the Node versions and local gate commands with both Actions jobs. | The PA5 dossier audit compared the working gate commands with the workflow. |
 
 ## Self-review
 
-| Milestone | What happened and which check caught it | Correction and rule |
+| Milestone | What the assistant produced and what caught it | Fix and applicable rule |
 | --- | --- | --- |
-| PA2 | The assistant began setup before the user authorized implementation. The user caught it and requested staged work. See the PA2 AI log entry about starting setup prematurely. | `2a07523` recorded the agreed scope and introduced rules for stage-by-stage user review. |
-| PA3 | Browser checks found a clipped skip link and a stale general validation message after field correction. See the PA3 AI log entry covering the remaining groups. | `ff85117` corrected the focus and form feedback. The existing visible-focus and form feedback conventions covered the defects. |
-| PA3 | Preview showed a wrong-role URL remaining active and a too-short scheduling window reaching the mock. See the PA3 UI follow-up evidence. | `3505573` corrected the role redirect and blocked the invalid window at the form. The existing role and form-validation rules already covered these cases. |
-
-Automated-gate incident evidence is pending. [AI log](AI-LOG.md) · [PA3 browser follow-up](checks/pa3-ui-followup.json)
+| PA2 | The assistant initialized Git and wrote initial rules and notes in `c3acdf1` before the user authorized implementation. The user stopped the work and requested review between stages. | `2a07523` recorded the staged approval rule. The user's correction is quoted in the [PA2 AI log](AI-LOG.md). |
+| PA3 | The integrated browser check found a clipped keyboard skip link and a general validation error that remained after the last field error was corrected. | `ff85117` corrected focus and cleared stale feedback. Existing visible-focus and form-feedback conventions already covered the defects. [Browser handoff](checks/pa3-acceptance.md) |
+| PA3 | Vite Preview showed an Applicant stranded on an Executive URL and a schedule window shorter than one slot being sent to the mock. | `3505573` returned signed-in users to the correct home and validated the window before sending. The existing role and form-validation rules covered both. [UI follow-up](checks/pa3-ui-followup.json) |
+| PA4 | The application router introduced in `c01a3b7` let an Express URI decoding error for an authenticated `GET /api/applications/%ZZ` become 500. The local backend integration gate, `npm --prefix server test`, caught it in `R2 and S5 reject invalid submission fields and PDFs without storage changes`. `0b366ae` adds the assertion for 400 and the exact `applicationId` error. | `1f88739` handles the decode error after auth and role checks. The test diff between red and green is empty. A targeted replay on both original commits reproduced 500 versus 400 on red and passed on green. The existing contract validation and auth-order rules in `23620da` apply. [Command output](checks/gates-failure-replay.txt) · [Application AI log](AI-LOG.md#2026-12-04--implement-application-submission-and-access) |
 
 ## Human gates
 
-The team reviews changes before a push or submission. PA3 records that the repository was created and pushed after user approval. The PA4 handoff records the user's approval of the seed choices and the instruction to stop at the documentation commits. Record the person and evidence for any later shared database reset, schedule confirmation or result publication used as human-gate evidence. [Project rules](AGENTS.md) · [AI log](AI-LOG.md)
+| Action or decision | Who reviewed or performed it | Record and limit |
+| --- | --- | --- |
+| PA2 and PA3 self-assessment totals and local archive scope | The milestone user chose 91/100 for PA2 and 90/100 for PA3. The assistant prepared and checked local archive candidates after approval. | `3d3d6f2` and `d441d9d` record the approved scores under the PA2/PA3 maintainer's Git identity. The AI log records local archive work. These are decisions the human kept. They do not establish a Classroom upload. |
+| PA3 GitHub creation and push | The PA3 user gave approval. The assistant created the private repository and pushed the existing history. | [PA3 AI-log entry](AI-LOG.md#2026-11-29--continue-the-remaining-pa3-groups) and [first green run](https://github.com/phongphanUS/ClubFlow/actions/runs/46287951920). The log identifies the approval by user role. |
+| PA4 seed and contract approval | The PA4 user chose A03 for Student B, A04 as the next ID, and the fixed clock, and scoped draft verification separately. The assistant committed the contract and rules after approval. | `680c49e` and `23620da`, under the PA4 maintainer's Git identity. This authorizes fixture design and disposable testing. |
+| PA4 checkpoint push | The PA4 user retained the release decision and authorized only `e12e808` if remote HEAD matched. The assistant checked the remote, fast-forwarded `origin/master`, and verified both jobs. | `5bdb708` records the authorization and its execution. [Checkpoint log](AI-LOG.md#2026-12-04--verify-the-approved-github-checkpoint) · [Run](https://github.com/phongphanUS/ClubFlow/actions/runs/47180511014) |
+| Database reset, schedule confirmation, result release and CV handling | The assistant ran these operations only in verified disposable test and demo contexts. Executive or applicant demo identities are fixture roles. | [Seed test](server/test/foundation.test.js) · [Production browser check](checks/pa4-production-ui.mjs). No shared database reset, live schedule or result approval, or real CV upload is evidenced. |
+| Final tag, package and delivery | Pending team decision and execution. No approval is recorded for this dossier stage. | [Project rules](AGENTS.md#checks-and-delivery) and the dated PA5 AI-log entry. |
+
+The team retained decisions about marks, fixture policy and the checkpoint release. The record does not identify an implementation task retained because a team member did not yet understand it. A targeted tracked-history scan found `server/.env.example`, with placeholders and marking defaults, and no committed private-key patterns, actual `.env` files or runtime uploads. [Project rules](AGENTS.md#server-invariants)
 
 ## What we would change
 
-Set up the same local and push-based gates at the first milestone, so observations such as the PA2 review corrections have a commit and a reproducible check from the day they occur.
+We would set up the automated test gate first, run the same command locally and on every push, and save the first observed failure with its fix commit. That would give regressions such as the encoded-ID response a reproducible record while the implementation context is still fresh.
 
-## PA4 R1 reporting gap
+## PA4 verification by stage
+
+The seed test in `35fa810` preceded the CLI and schema in `403eab5`. The local PostgreSQL check also caught malformed SQL in the first ID default attempt before the implementation was committed. The isolated repeatability and foreign-key checks were added in `8ac3bfb`. [Foundation AI log](AI-LOG.md#2026-12-03--build-and-verify-the-backend-foundation)
+
+At `90b8a82`, the local backend gate had 19 failures and two passes on the first authentication cases. Login and identity requests reached Express and returned 404, and the role middleware module was absent. The seed and missing-secret cases already passed. `b70c638` passed all 21 cases with the same tests. The later middleware-composition checks at `6da4bc9` passed before and after the shared-helper extraction at `3688019`. [Authentication AI log](AI-LOG.md#2026-12-04--implement-authentication-and-reusable-role-authorization)
 
 The R1 test creates its draft over HTTP in an otherwise empty campaign schema with test accounts. It verifies that invalid publication leaves the draft intact across a restart. The default-seed test verifies that invalid publication leaves `CF-2026` published and a second create returns `campaign_exists`. The documented API has no transition from published to draft. [Backend verification](BACKEND.md)
 
-The campaign HTTP suite failed 5/5 at `007eb60` on missing routes and passed 5/5 with the implementation at `2946a4e`. All 29 backend and eight PA3 mock tests passed locally. Both format and lint gates and the PA3 build passed. The course checker passed 8/8 campaign examples with `--strict-values` from a fresh seed. This verification covers campaign input validation. Rubric R2 covers application submission and remains pending.
+The campaign HTTP suite failed 5/5 at `007eb60` on missing routes and passed 5/5 with the implementation at `2946a4e`. All 29 backend and eight PA3 mock tests passed locally. Both format and lint gates and the PA3 build passed. The course checker passed 8/8 campaign examples with `--strict-values` from a fresh seed. This verification covers campaign input validation. R2 application submission was verified in the following stage.
 
 The application HTTP cases failed on missing routes at `eddc9ba` and passed at `c01a3b7`. The encoded-ID assertion at `0b366ae` caught an Express 500 where the contract requires 400. Commit `1f88739` corrected that response after authentication and authorization. The final run passed 31 backend checks and eight PA3 mock tests. Both format and lint gates and the PA3 build passed locally. The strict checker passed 11 applicable status and value examples. The standard checker passed all 13 applicable examples, including two downloads verified separately for exact bytes and headers. [Application evidence](BACKEND.md)
 
-At `15ef683` both R4 HTTP tests failed on the missing screening route. The new R3 regression already passed and confirmed the PostgreSQL unique constraint. At `e0d27c8` all three tests passed with the same assertions. The full local run passed 34 backend checks and eight PA3 mock tests, both format and lint gates, and the PA3 build. On a default reseed the course checker passed 16 applicable examples in standard mode and 14 in strict-value mode, including all three screening examples in both modes. The two successful PDF and CSV examples ran in standard mode. [Screening evidence](BACKEND.md#r4-screening-and-r3-concurrency)
+At `15ef683` both R4 HTTP tests failed on the missing screening route. The new R3 regression already passed and confirmed the PostgreSQL unique constraint. At `e0d27c8` all three tests passed with the same assertions. The full local run passed 34 backend checks and eight PA3 mock tests, both format and lint gates, and the PA3 build. On a default reseed the course checker passed 16 applicable examples in standard mode and 14 in strict-value mode, including all three screening examples in both modes. The two successful PDF and CSV examples ran in standard mode. [Screening evidence](BACKEND.md#rules-and-checks)
 
 The approved fast-forward advanced `origin/master` from `ffcdced` to `e12e808`. GitHub Actions run `47180511014` completed successfully. The `gates` job passed the locked client install, format, lint, PA3 mock tests and production build. The `backend` job passed PostgreSQL 17 startup, the locked Node 22 install, format, lint and integration tests. [Checkpoint run](https://github.com/phongphanUS/ClubFlow/actions/runs/47180511014)
 
-The R5 tests failed with 404 on missing schedule routes at `b4f76bd` and passed at `0647208`. The local Node 22 and PostgreSQL 17 run passed all 36 backend checks and eight PA3 mock tests. Both format and lint gates and the production build passed. The strict course checker passed two scheduling examples and all eight applicable workflow requests, including both generation examples. The two files replayed from fresh seed state in temporary copies. The checkpoint Actions run predates R5. [R5 evidence](BACKEND.md#r5-schedule-generation)
+The R5 tests failed with 404 on missing schedule routes at `b4f76bd` and passed at `0647208`. The local Node 22 and PostgreSQL 17 run passed all 36 backend checks and eight PA3 mock tests. Both format and lint gates and the production build passed. The strict course checker passed two scheduling examples and all eight applicable workflow requests, including both generation examples. The two files replayed from fresh seed state in temporary copies. The checkpoint Actions run predates R5. [R5 evidence](BACKEND.md#rules-and-checks)
 
-Both interview-setup HTTP tests failed with 404 at `379e42f` and passed at `0579eda`. The setup-to-generation test writes all setup through HTTP, using an isolated schema with only accounts and a room catalog provisioned. Local checks passed 38 backend tests, eight PA3 mock tests, both format and lint gates and the PA3 production build. The strict checker passed all three interview-setup examples against a fresh PA4 seed. The current PA3 mock also passed all 67 examples from the PA3 baseline. [Setup verification](BACKEND.md#r5-schedule-generation)
+Both interview-setup HTTP tests failed with 404 at `379e42f` and passed at `0579eda`. The setup-to-generation test writes all setup through HTTP, using an isolated schema with only accounts and a room catalog provisioned. Local checks passed 38 backend tests, eight PA3 mock tests, both format and lint gates and the PA3 production build. The strict checker passed all three interview-setup examples against a fresh PA4 seed. The current PA3 mock also passed all 67 examples from the PA3 baseline. [Setup verification](BACKEND.md#rules-and-checks)
 
-At `763c463`, the R6 and R7 HTTP tests failed because the draft edit and confirmation routes were missing. Both passed with the same assertions at `246bddc`. The local run passed 40 backend checks, eight PA3 mock checks, both format and lint gates, and the PA3 build. The strict checker passed all six scheduling examples and 15 workflow examples through confirmation. Standard mode passed all 16 workflow examples in that scope, and the confirmed CSV headers and exact bytes passed a separate check. Each replay used a fresh seed. [R6 and R7 verification](BACKEND.md#r6-conflict-recalculation-and-r7-confirmation)
+At `763c463`, the R6 and R7 HTTP tests failed because the draft edit and confirmation routes were missing. Both passed with the same assertions at `246bddc`. The local run passed 40 backend checks, eight PA3 mock checks, both format and lint gates, and the PA3 build. The strict checker passed all six scheduling examples and 15 workflow examples through confirmation. Standard mode passed all 16 workflow examples in that scope, and the confirmed CSV headers and exact bytes passed a separate check. Each replay used a fresh seed. [R6 and R7 verification](BACKEND.md#rules-and-checks)
 
-At `ee993a8`, the R8 workflow test reached Express and received 404 on the missing interviewer listing. It passed with the same assertions at `e4e4c3e`. The local run passed 41 backend checks, eight PA3 mock checks, both format and lint gates, and the PA3 build. The standard contract checker passed all 68 examples and covered 29 endpoints. Per-file strict replays from fresh seeds passed 64 JSON examples, including both interview examples, all three result examples and 26 workflow examples. Four successful binary or CSV responses ran in standard mode. [R8 verification](BACKEND.md#r8-assessments-and-results)
+At `ee993a8`, the R8 workflow test reached Express and received 404 on the missing interviewer listing. It passed with the same assertions at `e4e4c3e`. The local run passed 41 backend checks, eight PA3 mock checks, both format and lint gates, and the PA3 build. The standard contract checker passed all 68 examples and covered 29 endpoints. Per-file strict replays from fresh seeds passed 64 JSON examples, including both interview examples, all three result examples and 26 workflow examples. Four successful binary or CSV responses ran in standard mode. [R8 verification](BACKEND.md#rules-and-checks)
 
 The production browser check in `d513fe6` initially received 404 when opening the React entry point on Express. Commits `07eee49` and `92d17f7` serve the production bundle and explain expired sessions. The same browser check passed with Playwright 1.65.2 and headless Edge against Express and a disposable PostgreSQL 17 schema. It verified login, application upload and CV bytes, screening, schedule generation and confirmation, assessment, result publication, notifications, and a real expired-JWT refusal followed by sign-in recovery. The local backend suite passed 41/41, PA3 mock tests passed 8/8, format and lint passed, and the production build succeeded. The standard contract checker passed 68/68 and all 29 endpoints. The fresh-seed strict checks passed 64/64 JSON examples. [Browser verification](BACKEND.md#production-browser-verification)
