@@ -1,105 +1,60 @@
-# PA3 brief supplied to the assistant
+# PA4 brief supplied to the assistant
 
-The following is the PA3 portion of the actual conversation. Vietnamese quotes reproduce the user's messages. The English explanations are annotations. The PA2 brief is preserved in the Git history before PA3.
+These excerpts from the team's original requests are in conversation order. They were transcribed on 2026-12-04 during the assessment review. The PA3 brief is preserved at `git show ffcdced:brief.md`. The later requests below retain their original wording.
 
-## 1. Review later milestones and confirm the workspace
+## Repository handoff and contract
 
-> Tôi nghĩ giờ bạn nên đọc hết tất cả các yêu cầu của các PA sau nữa đi để nắm rõ. sau đó trả lời câu hỏi cho tôi là folder bây giờ có thích hợp để làm environment phát triển web này đến hết project ko
+> I'm taking over PA4 and PA5 after my teammate completed PA3. Please read the three rubrics and inspect our existing ClubFlow repository and Git history.
 
-The user asked the assistant to read the requirements for later milestones and assess the existing project folder.
+> I agree with your proposed PA4 seed: A03 belongs to Student B (Communications, rejected), the next application is A04, and APP_TODAY stays fixed as proposed. Keep the 29 endpoints and existing response shapes.
 
-## 2. Update the rules and draft the API inventory
+> One concern: R1 needs a real draft, but the default seed already contains a published campaign. Use an empty database and API-created draft for the automated R1 tests. For BACKEND.md, don't assume a special seed is accepted by the grader. Identify what can actually be demonstrated from the default seed, and flag any unresolved rubric conflict.
 
-> Vậy dùng D:\PA2 luôn. Giờ bắt đầu PA3 đi, cập nhật AGENTS.md rồi lên danh sách API cần cho C1–C11 để tôi duyệt trước khi làm mock. mà đổi tên folder thành WAD-PA đi, ủa mà chỉ dùng git thì có chạy github-action được ko hay phải cho lên github
+> Please update the API contract and its Changes sections first, checking all affected examples, IDs, counts, CV filename behavior, and JWT requirements. Commit the contract separately before backend code.
 
-The user confirmed the existing Git repository and requested the rules update and a reviewable API inventory before the mock. The attempted folder rename was blocked by Windows. The workspace remains at `D:\PA2`.
+## Foundation and verification
 
-## 3. Create the OpenSpec plan
+> Use Node 22 and PostgreSQL 17. Set up the modular Express project in `server/`, database connection through DATABASE_URL, schema, repeatable seed, and `.env.example`. Make sure dependencies work with `npm ci --ignore-scripts`.
 
-> À khoan tạo openspec cho phần này đã nhỉ
+> Keep commits small and separate, especially harness changes. For behavior that needs implementation, write and commit a failing test first, then make it pass. Update AI-LOG.md and HARNESS.md with actual evidence.
 
-> lập spec sao cho mục tiêu là hoàn thành bài PA3 này với điểm cao nhất nhé
+> Please also review the destructive reseed behavior, future foreign-key constraints, and the missing JWT_SECRET in the backend CI job. Use a clearly test-only secret when authentication tests need one.
 
-The user requested a PA3 OpenSpec change that covers the highest band of all nine grading criteria.
+## Authentication and team review
 
-## 4. Review the submission plan and approve API coverage
-
-> đã có yêu cầu về việc tổng hợp các file cần nộp với yêu cầu về việc commit chưa? còn phần github action thì sao
-
-> Vậy gom danh sách file cần nộp và thứ tự commit vào checklist OpenSpec, rồi thêm kế hoạch bật GitHub Actions từ PA3 để có bằng chứng cho PA5 nhé. Và tôi duyệt danh sách API rồi đó
-
-The user approved the endpoint list and requested explicit submission, Git ordering and CI work in the plan.
-
-## 5. Complete the API contract
-
-> Ok, apply OpenSpec clubflow-pa3 tiếp đi. Hoàn thiện contract cho 29 API đã duyệt, gồm request, response, lỗi và ví dụ chạy được. Kiểm tra rồi commit contract trước, chưa làm mock nhé.
-
-Complete and verify the contract for all 29 approved endpoints, then make its Git commit. Keep the mock for a later stage.
-
-## 6. Implement and verify the PA3 mock
-
-> Ok, apply OpenSpec clubflow-pa3 tiếp đi. Làm mock server theo 29 API đã commit, kiểm tra đủ 4 chế độ và chạy contract-check.mjs. Kiểm tra xong thì commit mock, chưa làm frontend nhé.
-
-The user requested the mock against the committed API, all four mode checks and a run of the lecturer's checker, followed by the mock commit. The frontend remains a separate stage.
-
-## 7. Build the React foundation and C1–C2
-
-> apply change clubflow-pa3
-
-The user invoked the next staged OpenSpec group. The scope was React/Vite setup, public campaign, role sign-in and browser checks for C1–C2.
-
-## 8. Apply the remaining PA3 work in order
-
-> Tự động apply hết đi
-
-Continue the remaining OpenSpec groups in order with separate checks and commits, through the integrated build and submission preparation. Team approval of the evidence and score is part of the delivery checklist.
-
-> Tạo repo GitHub riêng tư cho ClubFlow
+> Use the existing password-hash format and PostgreSQL data.
 >
-> nhớ thêm thienphuoc
+> Use parameterized database queries.
 
-The user authorized a private ClubFlow repository and requested a collaborator invitation for `nguyenkimthienphuoc`, the username provided earlier.
+> Do not modify contract examples, seed data, or existing tests just to make implementation pass.
 
-> điểm ở 90 đi
+> If a genuine conflict exists, report it before changing the contract.
 
-The user confirmed a team self-assessment of 90/100 for the PA3 archive. The two IDs were provided and verified earlier in the project and appear in ascending order.
+> Remove the backend's runtime dependency on mock/http.mjs. Extract or relocate the required validation/error helpers without changing the API contract or weakening existing tests.
 
-## 9. Recheck the UI routes and the submission archive
+> Add a real HTTP integration test that chains authenticate() and allowRoles() using valid signed JWTs. Also test that changing or deleting an account after token issuance causes authentication to fail appropriately.
 
-> [@Impeccable](plugin://impeccable@openai-curated-remote) [$unslop](C:\Users\ADMIN\\.codex\skills\unslop\SKILL.md) check các flow UI và sửa các lỗi nếu có
-> Lưu ý: có 3 luồng đăng nhập thầy Khánh nói lớp mình chưa học trên lớp: mở trang cần đăng nhập thì đăng nhập xong phải quay lại đúng trang nếu có quyền; reload vẫn giữ phiên; Applicant mở trang Executive thì về trang chủ Applicant. [Slides 17–22](https://classroom.google.com/c/ODg3NzU5NzcwNzk5/m/OTAwODczNjQxNTQx/details) có ví dụ để đối chiếu.
+## Campaign, applications and screening
+
+> Implement the existing campaign endpoints according to docs/api/README.md, without changing the approved contract or PA3 behavior.
+
+> Run backend and PA3 regression gates, update AI-LOG.md and HARNESS.md with real evidence, and commit changes separately.
+
+> Scope this stage to the existing application endpoints needed for:
 >
-> Lúc đóng gói, mở lại ZIP để chắc có thư mục `.git` thật (không phải file trỏ của worktree) và `client/dist/`.
+> - Application submission and retrieval/listing
+> - R2: submission field validation
+> - R3: duplicate applications for the same position
+> - S4: application ownership and protected CV access
+> - S5: secure PDF upload and storage
 
-The user requested a UI review and fixes, with particular attention to direct links, session restoration and redirecting an Applicant to their own home from Executive routes. The user also requested a check of the reopened submission ZIP for real Git metadata and built assets.
+> Use genuine HTTP integration tests and commit failing tests before implementation. Include boundary, negative, cross-user, persistence, and file-system assertions. Run the strict contract checker for all application examples applicable to this stage.
 
-## 10. Add numbered PA3 demo logins
+> Also verify that R3 duplicate prevention is race-safe at the database level; add a regression test if that guarantee is currently missing.
 
-> đổi tên các tài khoản thành 1 2 3 lần lượt đi, mật khẩu là 1 2 3
->
-> ý tôi chỉ là đổi 4 account kia lần lượt đăng nhập bằng 1/1 2/2 3/3 4/4 thôi mà? tại sao bạn lại làm lâu thế
+## Checkpoint release decision
 
-The user requested numbered demo credentials for Executive, Student A, Interviewer Content and Interviewer Communications. The accounts can also sign in with their email credentials.
-
-## 11. Improve the PA3 website workflow and layout
-
-> trang web đang có UI UX khá là khó chịu và khó nhìn&#x20;
-> Flow làm việc ko rõ ràng, các section ko rõ ràng&#x20;
-> [@Impeccable](plugin://impeccable@openai-curated-remote) [$unslop](C:\Users\ADMIN\\.codex\skills\unslop\SKILL.md) [$ui-ux-pro-max](C:\Users\ADMIN\.codex\skills\ui-ux-pro-max\SKILL.md) Check cho tôi. Hãy sửa lại UIUX
-
-The student asked to make the website easier to read, clarify the recruitment workflow, and make the sections easier to find.
-
-## 12. Update the PA3 submission archive
-
-> Kiểm tra gói zip đi coi chuẩn yêu cầu PA3 chưa
->
-> Cập nhật theo bản mới đi chứ
-
-The user asked to audit the existing archive against the rubric, then replace it with the current tested version.
-
-## Current project references
-
-Use the [project rules](AGENTS.md), [OpenSpec tasks](openspec/changes/clubflow-pa3/tasks.md), [PA3 design and grading matrix](openspec/changes/clubflow-pa3/design.md), and [API contract](docs/api/README.md) as project references for the agreed stack and checks. The Git history keeps the contract, mock and frontend in that order.
+> Approved. Push the audited commit e12e808 to origin/master using a normal fast-forward push, provided the remote HEAD is unchanged.
 
 ## PA4 R5 scheduling request
 
@@ -178,3 +133,11 @@ Use the [project rules](AGENTS.md), [OpenSpec tasks](openspec/changes/clubflow-p
 > Keep the new tests honest as late coverage; don't rewrite Git history. Run all relevant gates and update BACKEND.md and the PA4 self-assessment with verified evidence.
 >
 > Report commits, test results, and remaining deductions. Don't push or package yet.
+
+## PA4 and PA5 score review request
+
+> Our team wants to self-assess both PA4 and PA5 above 90/100.
+>
+> Review the remaining rubric deductions and strengthen the supporting evidence wherever possible. Propose criterion-level scores above 90, clearly identifying any weaker claims or remaining risks.
+>
+> Preserve genuine Git and CI history. Do not fabricate evidence or alter tests merely to justify higher scores. Don't push or package yet.
