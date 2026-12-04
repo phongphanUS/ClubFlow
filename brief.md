@@ -168,3 +168,13 @@ Use the [project rules](AGENTS.md), [OpenSpec tasks](openspec/changes/clubflow-p
 > Cover C1–C11, campaign setup, validation errors, visible scheduling conflicts, confirmation blockers, completed workflow, and persistence after restart.
 >
 > Use a disposable database. Record actual pass/fail results and fix only confirmed blockers. Follow AGENTS.md and report commits and remaining gaps. Don't push, tag, or package yet.
+
+## PA4 security regression request
+
+> Let's improve the defensible PA4 score before finalizing.
+>
+> Add dedicated HTTP regression tests for S1 (SQL injection and sort whitelisting) and S3 (CORS), plus any clearly missing S4 authorization cases. Fix only confirmed bugs.
+>
+> Keep the new tests honest as late coverage; don't rewrite Git history. Run all relevant gates and update BACKEND.md and the PA4 self-assessment with verified evidence.
+>
+> Report commits, test results, and remaining deductions. Don't push or package yet.
