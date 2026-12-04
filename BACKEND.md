@@ -1,5 +1,15 @@
 # ClubFlow PA4 backend
 
+## Run the production client
+
+Install the client and server dependencies from the repository root with `npm --prefix client ci` and `npm --prefix server ci --ignore-scripts`. Configure PostgreSQL 17 and `server/.env` using `server/.env.example`. Use a private `JWT_SECRET` and keep `UPLOAD_DIR` outside the frontend build directory. To load demo data, run `npm --prefix server run seed` against a disposable database.
+
+Build with `npm --prefix client run build`, then start Express with `npm --prefix server start` and open the configured port. Express serves `client/dist` and the relative `/api` endpoints on one origin. Direct browser routes use the React entry point. Missing API paths still return JSON 404 responses. For development, `npm --prefix client run dev` proxies to Express on port 3001 by default. Set `CLUBFLOW_API_TARGET` in the Vite process if Express is listening elsewhere.
+
+### Production browser verification
+
+Build the client first, make Playwright available to Node, and set `DATABASE_URL` to a disposable PostgreSQL database with permission to create schemas. Run `node checks/pa4-production-ui.mjs` from the repository root. The script defaults to headless Microsoft Edge. Set `CLUBFLOW_BROWSER_CHANNEL` to use a different installed Playwright browser channel. The test starts Express with a temporary schema and upload directory and exercises the seeded workflow, including an expired JWT and return to the original page after signing in again. [Browser test](checks/pa4-production-ui.mjs)
+
 ## R1 verification
 
 On a default reseed, read published CF-2026 as Executive, submit its existing form to Publish with a closing instant equal to its opening instant, and read it again. The campaign example returns a field-specific 400 for `closesAt`. The test also verifies that the published campaign is unchanged and a second create returns 409 `campaign_exists`. [Campaign contract](docs/api/campaigns.md)

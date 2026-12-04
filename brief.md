@@ -134,3 +134,11 @@ Use the [project rules](AGENTS.md), [OpenSpec tasks](openspec/changes/clubflow-p
 > Enforce assigned-interviewer access, one assessment per assigned interview, independent outcomes per application, and correct applicant notifications. Verify authorization, persistence, and confirmed-schedule requirements.
 >
 > Follow AGENTS.md and test-first commits. Run backend/PA3 regression gates and strict contract checks. Report commits, test results, and blockers. Don't push.
+
+## PA4 React integration request
+
+> Move to PA4 React integration. Connect the existing PA3 frontend to the real Express/PostgreSQL backend without changing the approved API contract.
+>
+> Verify login, application submission/CV, screening, scheduling, assessments, and results through the real UI. Handle expired sessions with a clear sign-in message and ensure production does not depend on the mock server.
+>
+> Follow AGENTS.md, run relevant gates, and report blockers, test results, and commits. Don't push yet.
