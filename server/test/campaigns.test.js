@@ -824,3 +824,94 @@ test('R7 blocks incomplete drafts then confirms atomically and locks invalidatin
   assert.equal(refused.status, 409);
   assert.equal(refused.body.code, 'applications_closed');
 });
+
+test('R8 assessments, independent results and owner notifications require confirmed assignments', async t => {
+  const { request, executive, applicant, interviewer, start } = await fixture(t, true);
+  const otherApplicant = await studentB(request);
+  const comms = await request('/api/auth/login', { method:'POST', body:{email:'4',password:'4'} });
+  assert.equal(comms.status,200);
+  const secondInterviewer = comms.body.token;
+  const interviews = '/api/me/interviews';
+  const notifications = '/api/me/notifications';
+  const assess = (id, token, body = {rating:4,feedback:'  Clear answers  '}) =>
+    request('/api/interviews/' + id + '/assessment', {method:'POST',token,body});
+  const outcome = (id, token, decision) =>
+    request('/api/applications/' + id + '/result', {method:'PUT',token,body:{decision}});
+  const publish = (id, token) => request('/api/applications/' + id + '/result/publish', {method:'POST',token});
+  const empty = await request(interviews,{token:interviewer});
+  assert.equal(empty.status,200);
+  assert.deepEqual(empty.body,{items:[]});
+  assert.equal((await request(interviews)).status,401);
+  assert.equal((await request(interviews,{token:executive})).status,403);
+  assert.equal((await assess('V-A01',interviewer)).status,404);
+  assert.equal((await outcome('A01',executive,'pass')).body.code,'assessment_required');
+  assert.equal((await publish('A01',executive)).body.code,'result_not_recorded');
+  assert.equal((await request(notifications,{token:interviewer})).status,403);
+  assert.equal((await request(notifications)).status,401);
+  assert.equal((await request(item+'/close',{method:'POST',token:executive})).status,200);
+  assert.equal((await request('/api/applications/A01/screening',{
+    method:'PATCH',token:executive,body:{screeningStatus:'shortlisted'},
+  })).status,200);
+  const draft = await request(schedule+'/generate',{method:'POST',token:executive,body:settings});
+  assert.equal(draft.status,200);
+  assert.equal((await assess('V-A01',interviewer)).status,404);
+  assert.equal((await request(schedule+'/confirm',{
+    method:'POST',token:executive,body:{revision:draft.body.revision},
+  })).status,200);
+  const assigned = await request(interviews,{token:interviewer});
+  assert.equal(assigned.status,200);
+  assert.deepEqual(assigned.body.items, [{
+    id:'V-A01',applicationId:'A01',applicantName:'Student A',positionName:'Content',
+    startsAt:'2026-11-10T09:00:00+07:00',endsAt:'2026-11-10T09:20:00+07:00',
+    roomId:'R01',roomName:'Room 101',cvPath:'/api/applications/A01/cv',assessment:null,
+  }]);
+  assert.deepEqual((await request(interviews,{token:secondInterviewer})).body.items.map(row=>row.id),['V-A02']);
+  assert.equal((await assess('V-A01',secondInterviewer)).status,404);
+  assert.equal((await assess('V-A01',applicant)).status,403);
+  expectValidation(await assess('V-A01',interviewer,{rating:6,feedback:' '}),{
+    rating:'Enter a whole number from 1 to 5.',feedback:'Enter a valid feedback.',
+  });
+  const assessed = await Promise.all([assess('V-A01',interviewer),assess('V-A01',interviewer)]);
+  assert.deepEqual(assessed.map(response=>response.status).sort(),[201,409]);
+  const assessment = assessed.find(response=>response.status===201).body.assessment;
+  assert.deepEqual(assessment,{interviewId:'V-A01',interviewerId:'I01',rating:4,feedback:'Clear answers',submittedAt:clock});
+  assert.equal(assessed.find(response=>response.status===409).body.code,'assessment_exists');
+  assert.equal((await assess('V-A02',secondInterviewer)).status,201);
+  assert.equal((await outcome('A01',applicant,'pass')).status,403);
+  expectValidation(await outcome('A01',executive,'maybe'),{decision:'Choose a valid value.'});
+  const firstDraft = await outcome('A01',executive,'pass');
+  assert.equal(firstDraft.status,200);
+  assert.deepEqual(firstDraft.body,{result:{applicationId:'A01',decision:'pass',publishedAt:null}});
+  assert.equal((await outcome('A02',executive,'fail')).status,200);
+  assert.equal((await outcome('A02',executive,'pass')).status,200);
+  assert.equal((await outcome('A02',executive,'fail')).status,200);
+  const view = (id, token) => request('/api/applications/'+id,{token});
+  assert.equal((await view('A01',applicant)).body.application.summary.result,null);
+  assert.equal((await view('A01',executive)).body.application.assessment.feedback,'Clear answers');
+  assert.deepEqual((await view('A01',executive)).body.application.resultDraft,firstDraft.body.result);
+  assert.deepEqual((await request(notifications,{token:applicant})).body,{items:[]});
+  assert.equal((await publish('A01',secondInterviewer)).status,403);
+  const published = await Promise.all([publish('A01',executive),publish('A01',executive)]);
+  assert.deepEqual(published[0],published[1]);
+  assert.equal(published[0].status,200);
+  assert.equal(published[0].body.result.publishedAt,clock);
+  assert.equal((await view('A02',applicant)).body.application.summary.result,null);
+  assert.equal((await outcome('A01',executive,'fail')).body.code,'result_already_published');
+  assert.equal((await publish('A02',executive)).status,200);
+  await start();
+  assert.deepEqual((await request(interviews,{token:interviewer})).body.items[0].assessment,assessment);
+  assert.deepEqual((await view('A01',applicant)).body.application.summary.result,{decision:'pass',publishedAt:clock});
+  assert.equal((await view('A02',applicant)).body.application.summary.result.decision,'fail');
+  const list = await request(applications,{token:applicant});
+  assert.deepEqual(list.body.items.map(row=>[row.id,row.result.decision]),[['A02','fail'],['A01','pass']]);
+  for (const key of ['assessment','internalNote','resultDraft']) {
+    assert.equal(Object.hasOwn((await view('A01',applicant)).body.application,key),false);
+  }
+  const notices = await request(notifications,{token:applicant});
+  assert.equal(notices.status,200);
+  assert.deepEqual(notices.body.items, [
+    {id:'N-A01',applicationId:'A01',type:'result_published',message:'Your result for Content is available.',createdAt:clock},
+    {id:'N-A02',applicationId:'A02',type:'result_published',message:'Your result for Communications is available.',createdAt:clock},
+  ]);
+  assert.deepEqual((await request(notifications,{token:otherApplicant})).body,{items:[]});
+});
