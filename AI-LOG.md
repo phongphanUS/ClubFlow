@@ -444,3 +444,12 @@ Final package tracking: OpenSpec confirmed 27/30 tasks complete; only 2.3, 5.1 a
 - Changed: Commit 763c463 added red HTTP cases. Commit 246bddc added assignment edits, draft save, schedule CSV and atomic confirmation with placement revalidation and stable interview IDs. The same write transaction locks the campaign and publishes the persisted assignment projection used by authorized readers.
 - Rejected: Accepting an overlapping draft, allowing stale writes, or treating changes in the test clock as permission to submit to a locked campaign.
 - Checks: Both tests failed on missing routes and passed after implementation. Backend 40/40, PA3 mock 8/8, both format and lint gates and production build passed. Strict replay passed 6/6 scheduling examples and 15/15 workflow examples. Standard workflow replay passed 16/16, with confirmed CSV headers and exact bytes checked separately. Interviewer listing, assessments and results remain pending.
+
+### 2026-12-04 — Complete the interview-to-result workflow
+
+- Tool: Codex, Git, Node 22, PostgreSQL 17 and the course contract checker.
+- Asked for: Implement assigned interview listings, one assessment per confirmed interview, independent Executive outcomes and owner notifications, with test-first commits and local contract checks.
+- Kept: The API contract, PA3 mock, seed and prior test assertions.
+- Changed: Added the R8 HTTP test at ee993a8 and implemented the routes and application projections at e4e4c3e. Assessment and publication writes use the existing campaign transaction. Publishing merges the result and notification into the same application row.
+- Rejected: Accepting assessments before confirmation, exposing drafts to applicants or delivering duplicate notices on concurrent publication.
+- Checks: The HTTP test failed with 404 on the missing interviewer listing and passed with the same assertions. Backend 41/41, PA3 mock 8/8, both format and lint gates and Vite build passed. Standard contract replay passed 68/68 across 29 endpoints. Strict per-file replay passed 64/64 JSON examples, including 26 workflow examples. Four successful PDF or CSV responses ran in standard mode. No post-checkpoint Actions run was claimed.
