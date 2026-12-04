@@ -123,3 +123,20 @@ The production browser check in `d513fe6` initially received 404 when opening th
 ### Grader-style PA4 browser rehearsal
 
 The check in `c0433d3` passed against the production React build served by Vite Preview on a separate loopback port from Express. PostgreSQL 17.12 ran in a disposable cluster. The default seed supplied the initial public campaign and sign-in checks. A second schema with only fictional identities and rooms supplied the empty state needed to create a new campaign. All workflow data in the second schema was created through Express using the browser. The rehearsal passed all 14 checkpoints across C1–C11, including visible field errors, three overlap types, four confirmation blocker types, both final outcomes and a restart without reseeding. Rotating the test JWT secret reproduced the grader-style 401 and sign-in recovery. The checks were local and no remote browser run is claimed. [Run output](checks/pa4-grader-rehearsal.txt) · [Grading guide](BACKEND.md#grader-style-browser-rehearsal)
+
+### Archived AI logs
+
+On 2026-12-04 we read the two team-supplied archives without running their contents. We compared each milestone log with the current root log after converting CRLF to LF. All other bytes had to match from the first byte through the last line of the archived log.
+
+| Archive | SHA-256 of supplied ZIP | Archived log | Result |
+| --- | --- | --- | --- |
+| PA2.zip | `6e391c3536217639f91604fdc8dcacec8d5b5d7cbdd88e59c011a16e6f4be256` | `PA2/AI-LOG.md`, 229 lines | Matches the log at `3a9ee0d` and the current prefix. |
+| PA3.zip | `a150c041263ef5eedd382c3604f2f13558be6bab735f6921daf32b7e6f708e0d` | `WAD-PA/AI-LOG.md`, 346 lines | The first 338 lines match `ffcdced`. The archive's separate child commit `bbebfed` contains one further entry on workspace cleanup and log exports. Its Git log blob `52f6a6bd1fb8b36231aad71bd4bc09f3fdb6fc7f` matches the archived file. Restoration in `a7d3275` makes all 346 lines a prefix of today's log. |
+
+Git records 44 changes to the log through `d266f9c`, spanning both members' Git identities. Three spot checks connect the entries to concrete work. The PA2 staged-review correction appears in `2a07523`. The PA3 role redirect and schedule-window fix appears in `3505573`. The PA4 authentication review produced the middleware composition test at `6da4bc9` and the removal of the mock runtime dependency at `3688019`. The older PA2 log identifies its reconstructed planning entries. Archive contents establish what was supplied for comparison. Classroom receipt and the final PA4 archive are outside this check.
+
+### Fresh-clone score review
+
+At `01cac88`, a fresh local clone passed both offline locked installs and all seven documented gates. The client used Node 24.11.1 and passed 8/8 mock tests. The backend used Node 22.23.5 and disposable PostgreSQL 17 and passed 44/44 with zero skips. The production build and both projects' formatting and lint checks passed. The transcript contains the command outputs and exit codes. [Fresh-clone gate output](checks/gates-score-review.txt)
+
+The preceding local attempt passed 43/44 backend tests. The R5 fixture reported `ENOENT` while copying the tracked sample PDF into a temporary upload directory before the scheduling assertion. npm also reported using Node 24 for the backend install. The successful retry explicitly launched npm with Node 22 and used a dedicated temporary directory. The trace cannot identify which path disappeared or establish the cause. No application, test or CI change intervened. The inspected Actions runs across PA3 and PA4 are green. A red Actions run, its screenshot and the final-tag transcript remain outstanding.
