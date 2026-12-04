@@ -28,14 +28,16 @@ export function AuthProvider({ children }) {
   const currentSession = useRef(session);
   const [verifiedToken, setVerifiedToken] = useState(null);
   const [verificationError, setVerificationError] = useState(null);
+  const [sessionExpired, setSessionExpired] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const token = session?.token;
 
-  const updateSession = useCallback((next) => {
+  const updateSession = useCallback((next, expired = false) => {
     currentSession.current = next;
     setSession(next);
     setVerifiedToken(next?.token ?? null);
     setVerificationError(null);
+    setSessionExpired(expired);
     try {
       if (next) sessionStorage.setItem(storageKey, JSON.stringify(next));
       else sessionStorage.removeItem(storageKey);
@@ -48,7 +50,7 @@ export function AuthProvider({ children }) {
     try {
       return await requestJson(path, { ...options, token });
     } catch (error) {
-      if (error.status === 401 && token && currentSession.current?.token === token) updateSession(null);
+      if (error.status === 401 && token && currentSession.current?.token === token) updateSession(null, true);
       throw error;
     }
   }, [token, updateSession]);
@@ -89,7 +91,7 @@ export function AuthProvider({ children }) {
     <AuthContext.Provider value={{
       user: session?.user,
       checking: Boolean(token && token !== verifiedToken && !verificationError),
-      verificationError, retryVerification, signIn,
+      verificationError, retryVerification, signIn, sessionExpired,
       signOut: () => updateSession(null),
       authorizedRequest,
     }}>

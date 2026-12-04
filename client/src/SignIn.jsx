@@ -27,7 +27,7 @@ function validate({ email, password }) {
   return issues;
 }
 
-function SignInForm({ signIn, returning }) {
+function SignInForm({ signIn, returning, sessionExpired }) {
   usePageTitle('Sign in');
   const [credentials, setCredentials] = useState({ email: '', password: '' });
   const [errors, setErrors] = useState({});
@@ -88,6 +88,7 @@ function SignInForm({ signIn, returning }) {
         <p>{returning
           ? 'Sign in to continue to the page you were trying to open.'
           : 'Use your ClubFlow account to open your workspace.'}</p>
+        {sessionExpired && <p className="notice" role="status">Your session has expired. Sign in again to continue.</p>}
       </div>
       <div className="auth-body">
       <form className="sign-in-form" ref={form} noValidate onSubmit={submit} aria-busy={pending}>
@@ -127,12 +128,12 @@ function SignInForm({ signIn, returning }) {
 
 export function SignIn() {
   const { search } = useLocation();
-  const { user, checking, signIn } = useAuth();
+  const { user, checking, signIn, sessionExpired } = useAuth();
   const returning = returnDestination(search);
   if (checking) return <PageState title="Checking session" kind="loading" />;
   if (user) {
     if (returning?.role === user.role) return <Navigate to={returning.to} replace />;
     return <Navigate to={roleHomes[user.role]} replace state={returning ? { restrictedRoute: true } : undefined} />;
   }
-  return <SignInForm signIn={signIn} returning={Boolean(returning)} />;
+  return <SignInForm signIn={signIn} returning={Boolean(returning)} sessionExpired={sessionExpired} />;
 }
