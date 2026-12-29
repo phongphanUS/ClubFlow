@@ -141,3 +141,11 @@ These excerpts from the team's original requests are in conversation order. They
 > Review the remaining rubric deductions and strengthen the supporting evidence wherever possible. Propose criterion-level scores above 90, clearly identifying any weaker claims or remaining risks.
 >
 > Preserve genuine Git and CI history. Do not fabricate evidence or alter tests merely to justify higher scores. Don't push or package yet.
+
+## PA6 W4.3 supplementary evidence request — 29 December 2026
+
+Original user authorization, preserved in Vietnamese:
+
+> Ok, vậy bạn bổ sung bằng chứng W4.3 đúng như hai đứa đã làm, ghi rõ là xác nhận bổ sung hôm nay. Commit tài liệu riêng rồi push bình thường và kiểm tra CI nhé, giữ nguyên tag final.
+
+Scope: record the human-performed PA6 rehearsal with accurate attribution and today's confirmation date; use a separate documentation commit and a normal push; verify CI on that exact commit. Preserve all application code, tests, earlier history and the existing `final` tag. Completion requires reviewing the documentation-only diff and checking the pushed commit, CI jobs and unchanged tag. Do not invent historical decisions, failures or approvals.

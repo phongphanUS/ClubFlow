@@ -144,3 +144,9 @@ The preceding local attempt passed 43/44 backend tests. The R5 fixture reported 
 ### Pre-submission verification
 
 The team selected 91/100 for each assessment. A clean checkout at `085312f` passed seven local gates, 44 backend tests, eight client tests and the complete 68-example standard contract replay. Each of the eight example files also passed independently after reseeding and restarting Express. The authenticated Actions history showed five successful runs spanning PA3 and PA4. The newest remote run is the earlier checkpoint at `e12e808`. The screenshot requirement for a genuine red run remains unmet. Final-tag evidence awaits the team's release decision. [Candidate transcript](checks/pre-submission-replay.txt) · [All workflows](checks/ci-runs.png) · [PA4 checkpoint jobs](checks/ci-pa4-checkpoint.png)
+
+## PA6 supplementary human-task evidence — 29 December 2026
+
+For W4.3, the team has now authorized a [dated supplementary confirmation](docs/pa6-workflow-evidence.md) of the UI rehearsal and oral preparation personally performed by Phước and Phong. It separates their actions and understanding from Codex's instructions, checklist updates, persistence checks and automated browser work. This is a later PA6 record, not evidence that a Tool: none entry existed in the original PA4 history. Earlier dossier statements describe what was known at their own dates and are retained.
+
+The source remains the behavior released at `30870f0`; `final` must stay on that commit. This documentation update is independently committed and requires CI on its new SHA. The proposed PA6 total remains 98, with W1.3 Partial 2/4; the supplementary record does not guarantee an examiner's score.

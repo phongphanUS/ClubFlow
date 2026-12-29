@@ -522,3 +522,15 @@ Final package tracking: OpenSpec confirmed 27/30 tasks complete; only 2.3, 5.1 a
 - Tool and request: Codex, Git, npm, PostgreSQL, the course checker and an authenticated Brave session. Keep both assessments at 91 and prepare genuine local and remote evidence.
 - Changed: Saved the unfiltered Actions history and checkpoint screenshots and the fresh-checkout transcript in `549c39d`. The real seven-gate run and all standard contract examples passed. The earlier R5 setup failure did not recur.
 - Rejected: Counting any of the five successful GitHub runs as a historical failure or identifying candidate output as final-tag evidence.
+
+## PA#6
+
+### 2026-12-29 — Supplement W4.3 with today's team confirmation
+
+- Tool: Codex, local document/Git tools and GitHub Actions verification. Tool: none applies only to the human-owned task described below, not to this assistant-written documentation.
+- Asked for: The user authorized an accurate W4.3 supplementary record dated today, a separate documentation commit, a normal push and CI verification, while preserving the final tag. The exact request is appended to `brief.md`.
+- Changed: Added `docs/pa6-workflow-evidence.md` and a HARNESS reference. Recorded the team's confirmation that Phước and Phong personally operated the UI and prepared to explain the system. Identified Codex's separate guidance, checklist, data read-back and automated-test work.
+- Rejected: Backdating this confirmation; attributing every click to an individual without evidence; labeling the whole rehearsal AI-free; treating assistant browser automation as a student's manual work; changing tests or code to support a score; inventing a historical red CI run.
+- Checks before editing: Worktree clean; HEAD and actual remote master both `30870f0e05cde0782b6f19b816e4f40ed4443179`; local and remote annotated final tag object `a4bdd937e14b40e90edbc862111a5ebbbde39247` resolves to that commit. The restricted network attempt could not connect; the permitted network retry verified those refs. This was not an application or CI failure.
+- Verification boundary: Local diff/documentation checks and the new exact-SHA CI will be verified after writing this entry. This entry does not preclaim their outcome. The report remains 98/100, W1.3 Partial 2/4, shares 50/50. The new commit is a documentation-only addition after the final source tag.
+- Local checks: Client format/lint passed (36 files each) and backend format/lint passed (20 files each), using Node 24 and Node 22 respectively. Git whitespace passed and the application/test/workflow diff is empty. Full regression jobs will run on GitHub after the authorized push.
